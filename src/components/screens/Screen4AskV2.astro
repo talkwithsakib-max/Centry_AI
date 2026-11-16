@@ -1,0 +1,382 @@
+---
+/**
+ * Screen 4 "Just ask" — AI cancel finder, redesign (light + dark) (2026-11-16).
+ * Same family as the other redesigned screens (styles/app-screen.css + shared kit
+ * classes below). A short chat: the question, CentryAI's answer as a result card
+ * (where it's billed, the steps, the direct link — the screen's one indigo CTA),
+ * the yearly saving in mint, then suggestions + the ask field above the tab bar.
+ * Data: Headspace $12.99/mo billed via the App Store → $155.88 a year (as Features).
+ * Previous screen: ./Screen4Ask.astro.
+ */
+import AppIcon from '../brand/AppIcon.astro';
+import CentryMark from '../brand/CentryMark.astro';
+import AppStatus from './app/AppStatus.astro';
+import AppTabBar from './app/AppTabBar.astro';
+import '../../styles/app-screen.css';
+
+const steps = ['Open Settings, tap your name', 'Subscriptions → Headspace', 'Tap Cancel subscription'];
+---
+
+<div class="mg ask-s">
+  <AppStatus />
+
+  <div class="body">
+    <header class="top">
+      <div>
+        <span class="title">Ask</span>
+        <p class="sub">Cancel finder</p>
+      </div>
+      <span class="iconbtn" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.8" /><path d="M2.6 2.6v2.6h2.6" /><path d="M8 5.4V8l1.8 1.2" /></svg>
+      </span>
+    </header>
+
+    <p class="q">How do I cancel Headspace?</p>
+
+    <div class="a">
+      <span class="who"><CentryMark size={14} /></span>
+      <p class="a-txt">Headspace is billed through the <b>App Store</b>, so it’s cancelled there. Here’s the direct way:</p>
+    </div>
+
+    <div class="card res">
+      <div class="res-top">
+        <AppIcon brand="headspace" size={28} radius={8} bg="#fff" />
+        <div class="txt">
+          <p class="n">Headspace</p>
+          <p class="m">$12.99/mo · App Store</p>
+        </div>
+        <span class="chip n">0.8s</span>
+      </div>
+      <ol class="steps">
+        {steps.map((t, i) => <li><span class="sn">{i + 1}</span>{t}</li>)}
+      </ol>
+      <span class="cta">Open cancel page
+        <svg viewBox="0 0 12 12"><path d="M4 8 8 4M4.6 4H8v3.4" /></svg>
+      </span>
+    </div>
+
+    <p class="save">
+      <span class="chip ok">
+        <svg viewBox="0 0 10 10"><path d="M5 2v6M2.5 5.5 5 8l2.5-2.5" /></svg>$155.88 a year
+      </span>
+      saved once it’s cancelled
+    </p>
+  </div>
+
+  <div class="composer">
+    <div class="sugg">
+      <span>Cancel Duolingo</span><span>What can I cut?</span>
+    </div>
+    <div class="field">
+      <span>Ask how to cancel anything…</span>
+      <span class="send" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 9.5v-7M3 5.5 6 2.5l3 3" /></svg></span>
+    </div>
+  </div>
+
+  <span class="fade"></span>
+  <AppTabBar active="ask" />
+</div>
+
+<style>
+  .body {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 44px;
+    display: flex;
+    flex-direction: column;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .sub {
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+  .iconbtn {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 13px;
+    background: var(--btn-bg);
+    box-shadow: var(--btn-shadow);
+  }
+  .iconbtn svg {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card {
+    border-radius: 14px;
+    background: var(--card-bg, var(--glass));
+    border: 0.5px solid var(--glass-line);
+    box-shadow: var(--card-shadow);
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    margin: 16px 2px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .label span {
+    margin-left: auto;
+    font-size: 8.6px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 40px;
+    padding: 0 10px;
+  }
+  .row + .row {
+    border-top: 0.5px solid var(--sep);
+  }
+  .row :global(.app-icon) {
+    box-shadow: 0 0 0 0.5px var(--sep);
+  }
+  .txt {
+    flex: 1;
+    min-width: 0;
+  }
+  .n,
+  .p {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .p {
+    font-variant-numeric: tabular-nums;
+  }
+  .m {
+    margin-top: 2px;
+    font-size: 8.6px;
+    color: var(--ink-3);
+  }
+  .val {
+    text-align: right;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, var(--color-brand-light) 0%, var(--color-brand) 100%);
+    box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.5), 0 4px 12px -2px rgb(var(--brand-rgb) / 0.45);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .cta svg {
+    width: 10px;
+    height: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 9px;
+    font-size: 8.4px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip.ok {
+    background: rgb(var(--success-rgb) / 0.14);
+    color: var(--mint-ink);
+  }
+  .chip.z {
+    background: rgb(var(--zombie-rgb) / 0.14);
+    color: var(--red-text);
+  }
+  .chip.n {
+    background: var(--meter);
+    color: var(--ink-2);
+  }
+  .fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 78px;
+    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 70%, transparent) 45%, var(--bg) 85%);
+    pointer-events: none;
+  }
+
+  /* question: neutral bubble on the right */
+  .q {
+    align-self: flex-end;
+    max-width: 78%;
+    margin-top: 16px;
+    padding: 8px 11px;
+    border-radius: 14px 14px 4px 14px;
+    background: var(--meter);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .a {
+    display: flex;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .who {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    background: var(--btn-bg);
+    box-shadow: var(--btn-shadow);
+  }
+  .a-txt {
+    font-size: 10px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .a-txt b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .res {
+    margin: 9px 0 0 29px;
+    padding: 10px;
+  }
+  .res-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .res-top .m {
+    white-space: nowrap;
+  }
+  .res-top :global(.app-icon) {
+    box-shadow: 0 0 0 0.5px var(--sep);
+  }
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 10px 0 10px;
+    padding: 9px 0 0;
+    border-top: 0.5px solid var(--sep);
+    list-style: none;
+  }
+  .steps li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 9.4px;
+    color: var(--ink-2);
+  }
+  .sn {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    background: var(--meter);
+    font-size: 7.4px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .save {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0 0 29px;
+    font-size: 9px;
+    color: var(--ink-3);
+  }
+  .save svg {
+    width: 8px;
+    height: 8px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .composer {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 444px;
+    z-index: 2;
+  }
+  .sugg {
+    display: flex;
+    gap: 5px;
+  }
+  .sugg span {
+    padding: 5px 9px;
+    border-radius: 11px;
+    background: var(--card-bg, var(--glass));
+    box-shadow: var(--card-shadow);
+    font-size: 8.6px;
+    font-weight: 500;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 36px;
+    margin-top: 8px;
+    padding: 0 5px 0 12px;
+    border-radius: 18px;
+    background: var(--card-bg, var(--glass));
+    box-shadow: var(--card-shadow);
+    font-size: 9.6px;
+    color: var(--ink-3);
+  }
+  .send {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 13px;
+    background: var(--ink);
+  }
+  .send svg {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
+

@@ -182,11 +182,11 @@ const Tag = href ? 'a' : 'button';
   .btn :global(img) {
     flex: none;
   }
-  /* white icons on the dark button turn near-black with it (dark theme) */
-  :global([data-theme='dark']) .dark :global(img.on-dark) {
-    filter: brightness(0) invert(0.07);
-  }
+  /* (removed 2026-11-16: in dark theme this button is indigo with white text now,
+     so its white icons stay white — the old near-black filter made them vanish) */
 </style>
+
+
 
 
 

@@ -93,7 +93,7 @@ import { waitlistEndpoint } from '../config/links';
     background: var(--color-ink);
   }
   .tick.mint {
-    background: var(--color-mint-ink);
+    background: var(--color-ink-3); /* 60/30/10: neutral (was indigo) */
   }
   .icon-glow {
     position: absolute;
@@ -101,7 +101,7 @@ import { waitlistEndpoint } from '../config/links';
     top: 50px;
     width: 200px;
     height: 90px;
-    background: radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.18), rgb(var(--brand-rgb) / 0.07) 60%, rgb(var(--brand-rgb) / 0));
+    background: radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.09), rgb(var(--brand-rgb) / 0.035) 60%, rgb(var(--brand-rgb) / 0)); /* 60/30/10: halved */
     transform: scale(1.5);
   }
   .backdrop,
@@ -175,7 +175,7 @@ import { waitlistEndpoint } from '../config/links';
 
   /* ---- Dark theme (Figma "Home 2 — Dark": glass app icon, glow, input) ---- */
   :global([data-theme='dark']) .icon-glow {
-    background: radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.3), rgb(var(--brand-rgb) / 0.12) 60%, rgb(var(--brand-rgb) / 0));
+    background: radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.15), rgb(var(--brand-rgb) / 0.06) 60%, rgb(var(--brand-rgb) / 0)); /* 60/30/10: halved */
   }
   :global([data-theme='dark']) .b1 {
     opacity: 0.7;
@@ -374,3 +374,4 @@ import { waitlistEndpoint } from '../config/links';
     }
   }
 </style>
+

@@ -39,7 +39,7 @@ const bars = [
   { m: 'Aug', x: 104.78, h: 118, c: 'var(--bar-past)' },
   { m: 'Sep', x: 143.89, h: 109, c: 'var(--bar-past)' },
   { m: 'Oct', x: 183, h: 129, c: 'var(--bar-past)' },
-  { m: 'Nov', x: 222.11, h: 113, c: '#0b1020', on: true },
+  { m: 'Nov', x: 222.11, h: 113, c: 'var(--color-ink)', on: true }, // ink: black in light, near-white in dark (was #0b1020: invisible in dark)
   { m: 'Dec', x: 261.22, h: 96, c: 'rgba(103, 93, 249, .55)' },
   { m: 'Jan', x: 300.33, h: 96, c: 'rgba(103, 93, 249, .55)' },
   { m: 'Feb', x: 339.44, h: 103, c: 'rgba(103, 93, 249, .55)' },
@@ -470,9 +470,6 @@ const bars = [
     border-radius: 18px;
     transform: rotate(3deg);
   }
-  :global([data-theme='dark']) .on-dark-btn {
-    filter: brightness(0) invert(0.07);
-  }
   :global([data-theme='dark']) .muted {
     color: var(--color-ink-2);
   }
@@ -613,3 +610,6 @@ const bars = [
     to { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
   }
 </style>
+
+
+

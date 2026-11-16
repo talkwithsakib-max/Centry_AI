@@ -14,7 +14,7 @@
 import Navbar from '../components/nav/Navbar.astro';
 import StoreBadge from '../components/ui/StoreBadge.astro';
 import IPhone from '../components/devices/IPhone.astro';
-import HomeScreen from '../components/screens/HomeScreen.astro';
+import HomeScreen from '../components/screens/HomeScreenV7.astro';
 import SubTile from '../components/brand/SubTile.astro';
 import CancelBadge from '../components/brand/CancelBadge.astro';
 import HeroScene from './HeroScene.astro';
@@ -87,7 +87,7 @@ import HeroScene from './HeroScene.astro';
     height: calc(1008px * var(--hs));
     border-radius: 24px;
     overflow: hidden;
-    background: linear-gradient(180deg, #e6e4fb 0%, #efeefb 20%, var(--color-page) 33%, var(--color-page) 100%);
+    background: linear-gradient(180deg, #ecebf8 0%, #f2f1fa 20%, var(--color-page) 33%, var(--color-page) 100%); /* 60/30/10: calmer lavender top (was #e6e4fb / #efeefb) */
   }
   .stage,
   .copy-layer {
@@ -105,8 +105,9 @@ import HeroScene from './HeroScene.astro';
      from the top centre that fades into the page well above the tile pile */
   :global([data-theme='dark']) .hero-card {
     background:
-      radial-gradient(120% 55% at 50% 0%, #2b2670 0%, #1c1a4f 30%, rgba(13, 15, 34, 0) 70%),
-      linear-gradient(180deg, #141433 0%, #0b0d1c 45%, var(--color-page) 70%);
+      /* 60/30/10: a quieter indigo top (was #2b2670 / #1c1a4f / #141433) */
+      radial-gradient(120% 55% at 50% 0%, #211e57 0%, #17163f 30%, rgba(13, 15, 34, 0) 70%),
+      linear-gradient(180deg, #11122b 0%, #0b0d1c 45%, var(--color-page) 70%);
   }
   :global([data-theme='dark']) .title {
     color: var(--color-ink-1);
@@ -398,3 +399,7 @@ import HeroScene from './HeroScene.astro';
     padding-right: 0.04em;
   }
 </style>
+
+
+
+

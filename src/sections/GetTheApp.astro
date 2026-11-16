@@ -15,7 +15,6 @@ import StoreBadge from '../components/ui/StoreBadge.astro';
 import SubTile from '../components/brand/SubTile.astro';
 import PriceTag from '../components/brand/PriceTag.astro';
 import CancelBadge from '../components/brand/CancelBadge.astro';
-import CancelledBubble from '../components/brand/CancelledBubble.astro';
 import IPhone from '../components/devices/IPhone.astro';
 import Screen2Subscriptions from '../components/screens/Screen2Subscriptions.astro';
 import field from '../assets/textures/cta-field.webp';
@@ -121,7 +120,7 @@ const drop = (x: number, y: number) => `--fx:${(PHONE.x - (PILE.x + x + 29)).toF
           </IPhone>
         </div>
 
-        <CancelledBubble scale={1.125} class="cta-bubble only-light" style="left:851px;top:632.7px;transform:rotate(4deg)" />
+        <!-- "Canceled" bubble removed (user, 2026-11-16) -->
       </div>
     </div>
   </div>
@@ -207,8 +206,9 @@ const drop = (x: number, y: number) => `--fx:${(PHONE.x - (PILE.x + x + 29)).toF
   :global([data-theme='dark']) .field-img {
     mix-blend-mode: screen;
     /* bluer than --tex-indigo (196°), which reads mauve on dark */
-    filter: grayscale(1) sepia(1) saturate(5) hue-rotate(184deg) brightness(0.85) blur(0.4px);
-    opacity: 0.85;
+    /* 60/30/10: calmer, less saturated rays (were saturate 5, opacity .85) */
+    filter: grayscale(1) sepia(1) saturate(2.2) hue-rotate(184deg) brightness(0.85) blur(0.4px);
+    opacity: 0.6;
   }
   :global([data-theme='dark']) .field {
     -webkit-mask-image:
@@ -224,7 +224,8 @@ const drop = (x: number, y: number) => `--fx:${(PHONE.x - (PILE.x + x + 29)).toF
      around the phone and fading out toward the edges, so they read as a soft
      glow on the cream page instead of a faint wash. */
   :global(:root:not([data-theme='dark'])) .field-img {
-    filter: var(--tex-indigo) brightness(0.9);
+    filter: var(--tex-indigo) brightness(0.9) saturate(0.6);
+    opacity: 0.75; /* 60/30/10 */
   }
   :global(:root:not([data-theme='dark'])) .field {
     -webkit-mask-image:
@@ -244,8 +245,8 @@ const drop = (x: number, y: number) => `--fx:${(PHONE.x - (PILE.x + x + 29)).toF
     height: 792px;
     background: radial-gradient(
       closest-side,
-      rgb(var(--brand-rgb) / 0.42) 0%,
-      rgb(var(--brand-rgb) / 0.16) 52%,
+      rgb(var(--brand-rgb) / 0.22) 0%,
+      rgb(var(--brand-rgb) / 0.08) 52%,
       rgb(var(--brand-rgb) / 0) 92%
     );
     pointer-events: none;
@@ -254,8 +255,8 @@ const drop = (x: number, y: number) => `--fx:${(PHONE.x - (PILE.x + x + 29)).toF
     mix-blend-mode: screen;
     background: radial-gradient(
       closest-side,
-      rgb(var(--brand-rgb) / 0.55) 0%,
-      rgb(var(--brand-rgb) / 0.22) 52%,
+      rgb(var(--brand-rgb) / 0.28) 0%,
+      rgb(var(--brand-rgb) / 0.1) 52%,
       rgb(var(--brand-rgb) / 0) 92%
     );
   }
@@ -550,3 +551,4 @@ const drop = (x: number, y: number) => `--fx:${(PHONE.x - (PILE.x + x + 29)).toF
   }
 
 </style>
+

@@ -1,0 +1,359 @@
+---
+/**
+ * Screen 5 "Inbox, scanned" — scan result, redesign (light + dark) (2026-11-16).
+ * Same family as the other redesigned screens. Hero: a "scan complete" card — the
+ * mailbox, a full progress track, the three scan steps ticked (as on the Features
+ * mock) and three stats. Then what was found, scored, and the one indigo CTA.
+ * Numbers tie to the site: 1,284 emails, 41 seconds, 9 found, 3 zombies $29.97/mo.
+ * Previous screen: ./Screen5Scan.astro.
+ */
+import AppIcon from '../brand/AppIcon.astro';
+import AppStatus from './app/AppStatus.astro';
+import AppTabBar from './app/AppTabBar.astro';
+import type { Brand } from '../brand/brands';
+import gmail from '../../assets/icons/features/gmail-36.svg?url';
+import '../../styles/app-screen.css';
+
+const found: { b: Brand; bg?: string; n: string; m: string; p: string; z?: boolean }[] = [
+  { b: 'headspace', bg: '#fff', n: 'Headspace', m: 'Last receipt Mar 2023', p: '$12.99', z: true },
+  { b: 'duolingo', n: 'Duolingo', m: 'Unused for 62 days', p: '$6.99', z: true },
+  { b: 'netflix', n: 'Netflix', m: 'Renews Dec 5', p: '$15.49' },
+  { b: 'spotify', n: 'Spotify', m: 'Unused for 47 days', p: '$9.99', z: true },
+];
+---
+
+<div class="mg scan-s">
+  <AppStatus />
+
+  <div class="body">
+    <header class="top">
+      <div>
+        <span class="title">Inbox scan</span>
+        <p class="sub">Read-only · nothing stored</p>
+      </div>
+      <span class="iconbtn" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.6" /><path d="M13 2.8v2.6h-2.6" /></svg>
+      </span>
+    </header>
+
+    <div class="card hero">
+      <div class="mbx">
+        <span class="gm"><img src={gmail} alt="" /></span>
+        <div class="txt">
+          <p class="n">Scan complete</p>
+          <p class="m">you@gmail.com</p>
+        </div>
+        <span class="chip ok">
+          <svg viewBox="0 0 10 10"><path d="m2.6 5.2 1.6 1.6 3.2-3.4" /></svg>Done
+        </span>
+      </div>
+      <span class="track"><i></i></span>
+      <ul class="steps">
+        <li><i></i>Receipts read</li>
+        <li><i></i>Services matched</li>
+        <li><i></i>Zombies scored</li>
+      </ul>
+      <div class="stats">
+        <div><p class="sv">1,284</p><p class="sk">emails read</p></div>
+        <div><p class="sv">41<span>s</span></p><p class="sk">scan time</p></div>
+        <div><p class="sv">9</p><p class="sk">subscriptions</p></div>
+      </div>
+    </div>
+
+    <p class="label">Found<span>3 zombies · $29.97/mo</span></p>
+    <div class="card list">
+      {found.map((f) => (
+        <div class="row">
+          <AppIcon brand={f.b} size={26} radius={7.5} bg={f.bg} />
+          <div class="txt">
+            <p class="n">{f.n}</p>
+            <p class:list={['m', f.z && 'zt']}>{f.m}</p>
+          </div>
+          <div class="val">
+            <p class="p">{f.p}</p>
+            <span class:list={['chip', f.z ? 'z' : 'n']}>{f.z ? 'Zombie' : 'Active'}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <span class="cta go">Review 3 zombies
+      <svg viewBox="0 0 12 12"><path d="M4.5 2.5 8 6l-3.5 3.5" /></svg>
+    </span>
+  </div>
+
+  <span class="fade"></span>
+  <AppTabBar active="subs" />
+</div>
+
+<style>
+  .body {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 44px;
+    display: flex;
+    flex-direction: column;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .sub {
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+  .iconbtn {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 13px;
+    background: var(--btn-bg);
+    box-shadow: var(--btn-shadow);
+  }
+  .iconbtn svg {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card {
+    border-radius: 14px;
+    background: var(--card-bg, var(--glass));
+    border: 0.5px solid var(--glass-line);
+    box-shadow: var(--card-shadow);
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    margin: 16px 2px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .label span {
+    margin-left: auto;
+    font-size: 8.6px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 40px;
+    padding: 0 10px;
+  }
+  .row + .row {
+    border-top: 0.5px solid var(--sep);
+  }
+  .row :global(.app-icon) {
+    box-shadow: 0 0 0 0.5px var(--sep);
+  }
+  .txt {
+    flex: 1;
+    min-width: 0;
+  }
+  .n,
+  .p {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .p {
+    font-variant-numeric: tabular-nums;
+  }
+  .m {
+    margin-top: 2px;
+    font-size: 8.6px;
+    color: var(--ink-3);
+  }
+  .val {
+    text-align: right;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, var(--color-brand-light) 0%, var(--color-brand) 100%);
+    box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.5), 0 4px 12px -2px rgb(var(--brand-rgb) / 0.45);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .cta svg {
+    width: 10px;
+    height: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 9px;
+    font-size: 8.4px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip.ok {
+    background: rgb(var(--success-rgb) / 0.14);
+    color: var(--mint-ink);
+  }
+  .chip.z {
+    background: rgb(var(--zombie-rgb) / 0.14);
+    color: var(--red-text);
+  }
+  .chip.n {
+    background: var(--meter);
+    color: var(--ink-2);
+  }
+  .fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 78px;
+    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 70%, transparent) 45%, var(--bg) 85%);
+    pointer-events: none;
+  }
+
+  .hero {
+    margin-top: 12px;
+    padding: 11px 11px 10px;
+  }
+  .mbx {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .gm {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 0 0 0.5px var(--sep);
+  }
+  .gm img {
+    width: 16px;
+    height: 16px;
+  }
+  .chip svg {
+    width: 8px;
+    height: 8px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .track {
+    display: block;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 2px;
+    background: var(--meter);
+    overflow: hidden;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-brand) 0%, var(--color-brand-light) 100%);
+  }
+  .steps {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    list-style: none;
+  }
+  .steps li {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 7.6px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .steps i {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background: rgb(var(--success-rgb) / 0.16)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2.8 5.2 1.5 1.5 2.9-3.1' fill='none' stroke='%2334d399' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 0.5px solid var(--sep);
+  }
+  .stats > div + div {
+    border-left: 0.5px solid var(--sep);
+    padding-left: 10px;
+  }
+  .sv {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .sv span {
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .sk {
+    margin-top: 2px;
+    font-size: 8px;
+    color: var(--ink-3);
+  }
+  .list {
+    overflow: hidden;
+  }
+  .m.zt {
+    color: var(--red-text);
+  }
+  .val {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+  }
+  .val .chip {
+    padding: 1px 6px;
+    font-size: 7.4px;
+  }
+  .go {
+    margin-top: 12px;
+  }
+</style>
+

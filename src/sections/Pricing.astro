@@ -140,7 +140,7 @@ const { free, pro } = plans;
   }
   .pro {
     --pro-shadow:
-      0 20px 44px -12px rgba(18, 16, 56, 0.25), inset 0 -30px 60px 0 rgb(var(--brand-rgb) / 0.18),
+      0 20px 44px -12px rgba(18, 16, 56, 0.25), inset 0 -30px 60px 0 rgb(var(--brand-rgb) / 0.08),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
     color: #fff;
     background: linear-gradient(126.1deg, #131a2e 0%, #0a0d17 71.43%);
@@ -163,7 +163,7 @@ const { free, pro } = plans;
       0 0 0 0.5px rgba(255, 255, 255, 0.04),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
     background:
-      radial-gradient(75% 45% at 78% 0%, rgb(var(--brand-rgb) / 0.16) 0%, rgb(var(--brand-light-rgb) / 0.05) 50%, transparent 80%),
+      radial-gradient(75% 45% at 78% 0%, rgb(var(--brand-rgb) / 0.08) 0%, rgb(var(--brand-light-rgb) / 0.02) 50%, transparent 80%),
       linear-gradient(180deg, #0e1424 0%, #0c1120 60%, #0a0d17 100%);
   }
   :global([data-theme='dark']) .pro::before {
@@ -172,7 +172,8 @@ const { free, pro } = plans;
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(180deg, rgb(var(--brand-rgb) / 0.55) 0%, rgb(var(--brand-light-rgb) / 0.18) 28%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.03) 100%);
+    /* 60/30/10: a thin indigo edge only at the top, no glow */
+    background: linear-gradient(180deg, rgb(var(--brand-rgb) / 0.35) 0%, rgba(255, 255, 255, 0.08) 30%, rgba(255, 255, 255, 0.04) 100%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -216,8 +217,10 @@ const { free, pro } = plans;
   .badge {
     padding: 4px 10px;
     border-radius: var(--radius-pill);
-    background: linear-gradient(90deg, var(--color-brand) 0%, var(--color-brand-deep) 100%);
-    color: var(--color-on-brand, #fff);
+    /* 60/30/10: neutral glass badge, the CTA is the card's only indigo */
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.18);
+    color: #fff;
     font-size: 12px;
     font-weight: var(--fw-semibold);
   }
@@ -315,8 +318,9 @@ const { free, pro } = plans;
     box-shadow: var(--elevation-small);
   }
   .pro-check {
-    background: var(--gradient-mint);
-    box-shadow: 0 2px 6px 0 rgb(var(--brand-rgb) / 0.35);
+    /* 60/30/10: neutral checks (were indigo) */
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
   }
   .tile {
     position: absolute !important;
@@ -391,7 +395,7 @@ const { free, pro } = plans;
     width: 6px;
     height: 6px;
     border-radius: 3px;
-    background: var(--color-mint-2);
+    background: var(--color-ink-3); /* 60/30/10: neutral (was indigo) */
   }
 
   @media (max-width: 1023px) {
@@ -461,7 +465,7 @@ const { free, pro } = plans;
     box-shadow:
       inset 0 0 0 1px rgb(var(--brand-rgb) / 0.28),
       0 0 0 0 rgb(var(--brand-rgb) / 0);
-    animation: pro-glow 4.5s ease-in-out 1s infinite;
+    /* 60/30/10: static thin edge, no pulsing indigo */
   }
   @keyframes pro-glow {
     50% {
@@ -480,9 +484,8 @@ const { free, pro } = plans;
   }
   @keyframes pro-halo {
     50% {
-      box-shadow:
-        var(--pro-shadow),
-        0 0 46px -6px rgb(var(--brand-rgb) / 0.38);
+      /* 60/30/10: no indigo halo around the card any more */
+      box-shadow: var(--pro-shadow);
     }
   }
   :global(.fx) .pricing:global(.is-in) .tile,
@@ -494,5 +497,6 @@ const { free, pro } = plans;
   }
 
 </style>
+
 
 

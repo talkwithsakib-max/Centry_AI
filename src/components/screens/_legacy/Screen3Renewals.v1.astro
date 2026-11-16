@@ -1,0 +1,508 @@
+---
+/**
+ * Screen 3 "Never surprised" — renewal calendar, redesign (light + dark, follows site
+ * theme) (2026-11-16). Same family as Home / Subscriptions / Insights: shared tokens and
+ * chrome in styles/app-screen.css, glass cards, indigo = brand, coral = zombie only.
+ * Hero: a "Next up" card — a 7-segment countdown ring (one pill per day of the week
+ * ahead, 2 lit = 2 days left) beside the renewal and its reminder switch.
+ * Calendar: renewal days carry the app icon under the date (like the hero week strip);
+ * paid days are dimmed, zombie days carry a coral dot, today is a lens, next renewal glows.
+ * Data ties to Subscriptions: HBO Max $15.99 renews Nov 27; Netflix $15.49, Prime Video
+ * $8.99; zombies Spotify $9.99, Headspace $12.99, Duolingo $6.99. Today = Wed, Nov 25.
+ * Previous screen: ./Screen3Calendar.astro.
+ */
+import AppIcon from '../brand/AppIcon.astro';
+import AppStatus from './app/AppStatus.astro';
+import AppTabBar from './app/AppTabBar.astro';
+import type { Brand } from '../brand/brands';
+import '../../styles/app-screen.css';
+
+const TODAY = 25, NEXT = 27;
+type Ren = { b: Brand; bg?: string; z?: boolean };
+const ren: Record<number, Ren> = {
+  5: { b: 'netflix' },
+  8: { b: 'prime-video' },
+  13: { b: 'spotify', z: true },
+  19: { b: 'headspace', bg: '#fff', z: true },
+  22: { b: 'duolingo', z: true },
+  27: { b: 'hbo-max', bg: '#5a17d6' },
+};
+// Nov 2026 starts on a Sunday: 30 days, 5 rows
+const cells = Array.from({ length: 35 }, (_, i) => (i < 30 ? i + 1 : 0));
+
+/* countdown ring: 7 pills (days ahead), the first 2 lit */
+const RC = 30, RR = 25, SEG = 7, LIT = 2, GAP = 9; // GAP in degrees
+const pt = (a: number) => {
+  const t = ((a - 90) * Math.PI) / 180;
+  return `${+(RC + RR * Math.cos(t)).toFixed(2)} ${+(RC + RR * Math.sin(t)).toFixed(2)}`;
+};
+const ring = Array.from({ length: SEG }, (_, i) => {
+  const a0 = (i * 360) / SEG + GAP / 2, a1 = ((i + 1) * 360) / SEG - GAP / 2;
+  return { d: `M${pt(a0)} A${RR} ${RR} 0 0 1 ${pt(a1)}`, lit: i < LIT };
+});
+
+const upcoming = [
+  { b: 'hbo-max' as Brand, bg: '#5a17d6', name: 'HBO Max', date: 'Fri, Nov 27', when: 'In 2 days', price: '$15.99', soon: true },
+  { b: 'netflix' as Brand, name: 'Netflix', date: 'Sat, Dec 5', when: 'In 10 days', price: '$15.49' },
+];
+---
+
+<div class="mg renew">
+  <AppStatus />
+
+  <div class="body">
+    <header class="top">
+      <div>
+        <span class="title">Calendar</span>
+        <p class="sub">November 2026</p>
+      </div>
+      <span class="nav" aria-hidden="true">
+        <span class="iconbtn"><svg viewBox="0 0 16 16"><path d="M9.8 4 5.8 8l4 4" /></svg></span>
+        <span class="iconbtn"><svg viewBox="0 0 16 16"><path d="m6.2 4 4 4-4 4" /></svg></span>
+      </span>
+    </header>
+
+    <!-- hero: next renewal + countdown ring + reminder -->
+    <div class="card upnext">
+      <div class="cd">
+        <svg viewBox="0 0 60 60" aria-hidden="true">
+          {ring.map((s) => <path d={s.d} class:list={['seg', s.lit && 'lit']} />)}
+        </svg>
+        <p class="cd-n">2<span>days</span></p>
+      </div>
+      <div class="next-txt">
+        <p class="eyebrow">Next up</p>
+        <p class="nn">
+          <AppIcon brand="hbo-max" size={16} radius={4.5} bg="#5a17d6" />HBO Max <b>$15.99</b>
+        </p>
+        <p class="nm">Renews Fri, Nov 27</p>
+        <p class="remind"><span class="tg" aria-hidden="true"><i></i></span>Remind me 1 day before</p>
+      </div>
+    </div>
+
+    <!-- month -->
+    <div class="card cal">
+      <div class="wk">{'SMTWTFS'.split('').map((d) => <span>{d}</span>)}</div>
+      <div class="grid">
+        {cells.map((n) => {
+          const r = n ? ren[n] : undefined;
+          return (
+            <div
+              class:list={[
+                'c',
+                !n && 'blank',
+                n && n < TODAY && 'past',
+                n === TODAY && 'today',
+                n === NEXT && 'next',
+                r && 'has',
+                r?.z && 'z',
+              ]}
+            >
+              {n ? <span class="d">{n}</span> : null}
+              {r && <AppIcon brand={r.b} size={13} radius={3.6} bg={r.bg} />}
+            </div>
+          );
+        })}
+      </div>
+      <p class="sum">
+        <span><b>6</b> renewals · <b>$70.44</b></span>
+        <span class="zs"><i></i>3 zombies</span>
+      </p>
+    </div>
+
+    <p class="label">Upcoming<span>See all</span></p>
+    <div class="card list">
+      {upcoming.map((u) => (
+        <div class="row">
+          <AppIcon brand={u.b} size={26} radius={7.5} bg={u.bg} />
+          <div class="txt">
+            <p class="n">{u.name}</p>
+            <p class="m">{u.date}</p>
+          </div>
+          <div class="val">
+            <p class="p">{u.price}</p>
+            <p class:list={['w', u.soon && 'soon']}>{u.when}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <span class="fade" aria-hidden="true"></span>
+  <AppTabBar active="calendar" />
+</div>
+
+<style>
+  .renew {
+    --track: rgba(11, 16, 32, 0.08);
+    --lens: #ffffff;
+    --lens-shadow: 0 1px 2px rgba(28, 36, 70, 0.14), 0 3px 8px -3px rgba(28, 36, 70, 0.16);
+    --off: rgba(11, 16, 32, 0.14);
+  }
+  :global([data-theme='dark']) .renew {
+    --track: rgba(255, 255, 255, 0.08);
+    --lens: rgba(255, 255, 255, 0.12);
+    --lens-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.22), 0 1px 3px rgba(0, 0, 0, 0.45);
+    --off: rgba(255, 255, 255, 0.16);
+  }
+
+  .body {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 44px;
+    display: flex;
+    flex-direction: column;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .sub {
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+  .nav {
+    display: flex;
+    gap: 6px;
+  }
+  .iconbtn {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 13px;
+    background: var(--btn-bg);
+    box-shadow: var(--btn-shadow);
+  }
+  .iconbtn svg {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .card {
+    border-radius: 14px;
+    background: var(--glass);
+    border: 0.5px solid var(--glass-line);
+    box-shadow: var(--card-shadow);
+  }
+
+  /* ---- next up ---- */
+  .upnext {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 11px 12px;
+    overflow: hidden;
+  }
+  .upnext::before {
+    /* soft brand light pooled behind the ring */
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: -30px;
+    width: 130px;
+    height: 130px;
+    background: radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.16), transparent);
+    pointer-events: none;
+  }
+  .cd {
+    position: relative;
+    flex: none;
+    width: 60px;
+    height: 60px;
+  }
+  .cd svg {
+    position: absolute;
+    inset: 0;
+    width: 60px;
+    height: 60px;
+    overflow: visible;
+  }
+  .seg {
+    fill: none;
+    stroke: var(--track);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .seg.lit {
+    stroke: var(--color-brand);
+    filter: drop-shadow(0 0 3px rgb(var(--brand-rgb) / 0.7));
+  }
+  .cd-n {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .cd-n span {
+    margin-top: 1px;
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+  .next-txt {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .eyebrow {
+    font-size: 7.6px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .nn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .nn b {
+    margin-left: auto;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .nm {
+    margin-top: 2px;
+    font-size: 8.6px;
+    color: var(--ink-3);
+  }
+  .remind {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 0.5px solid var(--sep);
+    font-size: 8.6px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .tg {
+    position: relative;
+    flex: none;
+    width: 20px;
+    height: 12px;
+    border-radius: 6px;
+    background: var(--color-brand);
+    box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.3);
+  }
+  .tg i {
+    position: absolute;
+    right: 1.5px;
+    top: 1.5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  /* ---- month ---- */
+  .cal {
+    margin-top: 10px;
+    padding: 9px 8px 0;
+  }
+  .wk,
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .wk span {
+    text-align: center;
+    font-size: 7.4px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .grid {
+    row-gap: 2px;
+    margin-top: 5px;
+  }
+  .c {
+    position: relative;
+    height: 31px;
+    margin: 0 1.5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 9px;
+  }
+  .c.has {
+    justify-content: flex-start;
+    padding-top: 4px;
+  }
+  .d {
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 10px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .past .d {
+    color: var(--ink-3);
+  }
+  .past :global(.app-icon) {
+    opacity: 0.45;
+    filter: grayscale(0.6);
+  }
+  .c :global(.app-icon) {
+    box-shadow: 0 0 0 0.5px var(--sep);
+  }
+  /* zombie renewal: coral dot on the icon */
+  .z::after {
+    content: '';
+    position: absolute;
+    left: calc(50% + 3px);
+    top: 14px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 1.2px var(--glass);
+  }
+  .today {
+    background: var(--lens);
+    box-shadow: var(--lens-shadow);
+  }
+  .today .d {
+    font-weight: 700;
+  }
+  /* next renewal: brand ring + soft glow */
+  .c.next {
+    background: rgb(var(--brand-rgb) / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(var(--brand-rgb) / 0.55), 0 0 10px rgb(var(--brand-rgb) / 0.3);
+  }
+  .c.next .d {
+    font-weight: 700;
+    color: var(--color-brand-text);
+  }
+  .sum {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 6px -8px 0;
+    padding: 8px 10px;
+    border-top: 0.5px solid var(--sep);
+    font-size: 8.6px;
+    color: var(--ink-3);
+  }
+  .sum b {
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .zs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--red-text);
+    font-weight: 500;
+  }
+  .zs i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  /* ---- upcoming ---- */
+  .label {
+    display: flex;
+    align-items: center;
+    margin: 14px 2px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .label span {
+    margin-left: auto;
+    font-size: 8.6px;
+    font-weight: 600;
+    color: var(--color-brand-text);
+  }
+  .list {
+    overflow: hidden;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 40px;
+    padding: 0 10px;
+  }
+  .row + .row {
+    border-top: 0.5px solid var(--sep);
+  }
+  .row :global(.app-icon) {
+    box-shadow: 0 0 0 0.5px var(--sep);
+  }
+  .txt {
+    flex: 1;
+    min-width: 0;
+  }
+  .n,
+  .p {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .p {
+    font-variant-numeric: tabular-nums;
+  }
+  .m,
+  .w {
+    margin-top: 2px;
+    font-size: 8.6px;
+    color: var(--ink-3);
+  }
+  .val {
+    text-align: right;
+  }
+  .w.soon {
+    font-weight: 600;
+    color: var(--color-brand-text);
+  }
+  .fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 78px;
+    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 70%, transparent) 45%, var(--bg) 85%);
+    pointer-events: none;
+  }
+</style>

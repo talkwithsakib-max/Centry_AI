@@ -1,0 +1,420 @@
+---
+/**
+ * Screen 6 "Worth knowing" — subscription detail, redesign (light + dark) (2026-11-16).
+ * Same family as the other redesigned screens. Hero: the zombie score as a 180° arc
+ * in the score scale (mint → amber → coral, as on the Features card), 99/100 for
+ * Headspace. Then key facts, a 6-month usage strip that runs down to zero, the price
+ * history in one line, and the one indigo CTA.
+ * Data ties to the site: Headspace $12.99/mo, not opened in 91 days, score 99.
+ * Previous screen: ./Screen6Detail.astro.
+ */
+import AppIcon from '../brand/AppIcon.astro';
+import AppStatus from './app/AppStatus.astro';
+import AppTabBar from './app/AppTabBar.astro';
+import '../../styles/app-screen.css';
+
+/* 180° arc, r 70, centre (90, 84); score 99 → the knob sits near the right end */
+const CX = 90, CY = 84, R = 70, SCORE = 99;
+const pt = (deg: number) => {
+  const t = (deg * Math.PI) / 180;
+  return [+(CX + R * Math.cos(t)).toFixed(2), +(CY + R * Math.sin(t)).toFixed(2)];
+};
+const [sx, sy] = pt(180), [ex, ey] = pt(360);
+const [kx, ky] = pt(180 + (SCORE / 100) * 180);
+const usage = [
+  { m: 'Jun', v: 9 },
+  { m: 'Jul', v: 6 },
+  { m: 'Aug', v: 2 },
+  { m: 'Sep', v: 0 },
+  { m: 'Oct', v: 0 },
+  { m: 'Nov', v: 0 },
+];
+---
+
+<div class="mg detail-s">
+  <AppStatus />
+
+  <div class="body">
+    <header class="top">
+      <span class="iconbtn" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M9.8 4 5.8 8l4 4" /></svg></span>
+      <span class="head">
+        <AppIcon brand="headspace" size={20} radius={6} bg="#fff" />
+        <span>Headspace</span>
+      </span>
+      <span class="iconbtn" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="4" cy="8" r=".6" /><circle cx="8" cy="8" r=".6" /><circle cx="12" cy="8" r=".6" /></svg></span>
+    </header>
+
+    <!-- hero: zombie score -->
+    <div class="score">
+      <svg viewBox="0 0 180 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="zs-g" x1="20" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#34d399" />
+            <stop offset="0.5" stop-color="#f5b54a" />
+            <stop offset="1" stop-color="#ff6b5a" />
+          </linearGradient>
+        </defs>
+        <path d={`M${sx} ${sy} A${R} ${R} 0 0 1 ${ex} ${ey}`} class="trk" />
+        <path d={`M${sx} ${sy} A${R} ${R} 0 0 1 ${kx} ${ky}`} class="arc" />
+        <circle cx={kx} cy={ky} r="5" class="knob" />
+      </svg>
+      <div class="sc">
+        <p class="sc-n">{SCORE}<span>/100</span></p>
+        <p class="sc-k">Zombie score</p>
+      </div>
+    </div>
+    <p class="verdict"><span class="chip z">Not opened in 91 days</span></p>
+
+    <div class="card facts">
+      <div><p class="fk">Price</p><p class="fv">$12.99<span>/mo</span></p></div>
+      <div><p class="fk">Next charge</p><p class="fv">Dec 3</p></div>
+      <div><p class="fk">Member since</p><p class="fv">Mar 2023</p></div>
+    </div>
+
+    <p class="label">Opens per month<span>Jun – Nov</span></p>
+    <div class="card use">
+      {usage.map((u) => (
+        <div class="uc">
+          <span class="ub"><i style={`height:${u.v ? (u.v / 9) * 100 : 0}%`}></i></span>
+          <span class="un">{u.v}</span>
+          <span class="um">{u.m}</span>
+        </div>
+      ))}
+    </div>
+
+    <p class="hist">
+      <svg viewBox="0 0 12 12"><path d="M2 8.5 5 5.5l2 2L10 4" /><path d="M7.4 4H10v2.6" /></svg>
+      Price went up <b>30%</b> since 2023 ($9.99 → $12.99)
+    </p>
+
+    <span class="cta go">Cancel Headspace</span>
+  </div>
+
+  <span class="fade"></span>
+  <AppTabBar active="subs" />
+</div>
+
+<style>
+  .body {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 44px;
+    display: flex;
+    flex-direction: column;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .sub {
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+  .iconbtn {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 13px;
+    background: var(--btn-bg);
+    box-shadow: var(--btn-shadow);
+  }
+  .iconbtn svg {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card {
+    border-radius: 14px;
+    background: var(--card-bg, var(--glass));
+    border: 0.5px solid var(--glass-line);
+    box-shadow: var(--card-shadow);
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    margin: 16px 2px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .label span {
+    margin-left: auto;
+    font-size: 8.6px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 40px;
+    padding: 0 10px;
+  }
+  .row + .row {
+    border-top: 0.5px solid var(--sep);
+  }
+  .row :global(.app-icon) {
+    box-shadow: 0 0 0 0.5px var(--sep);
+  }
+  .txt {
+    flex: 1;
+    min-width: 0;
+  }
+  .n,
+  .p {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .p {
+    font-variant-numeric: tabular-nums;
+  }
+  .m {
+    margin-top: 2px;
+    font-size: 8.6px;
+    color: var(--ink-3);
+  }
+  .val {
+    text-align: right;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, var(--color-brand-light) 0%, var(--color-brand) 100%);
+    box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.5), 0 4px 12px -2px rgb(var(--brand-rgb) / 0.45);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .cta svg {
+    width: 10px;
+    height: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 9px;
+    font-size: 8.4px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chip.ok {
+    background: rgb(var(--success-rgb) / 0.14);
+    color: var(--mint-ink);
+  }
+  .chip.z {
+    background: rgb(var(--zombie-rgb) / 0.14);
+    color: var(--red-text);
+  }
+  .chip.n {
+    background: var(--meter);
+    color: var(--ink-2);
+  }
+  .fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 78px;
+    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 70%, transparent) 45%, var(--bg) 85%);
+    pointer-events: none;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .head :global(.app-icon) {
+    box-shadow: 0 0 0 0.5px var(--sep);
+  }
+  .iconbtn circle {
+    fill: var(--ink);
+    stroke: none;
+  }
+  .score {
+    position: relative;
+    width: 180px;
+    height: 96px;
+    margin: 14px auto 0;
+  }
+  .score svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+  .trk,
+  .arc {
+    fill: none;
+    stroke-width: 10;
+    stroke-linecap: round;
+  }
+  .trk {
+    stroke: var(--meter);
+  }
+  .arc {
+    stroke: url(#zs-g);
+    filter: drop-shadow(0 0 6px rgb(var(--zombie-rgb) / 0.35));
+  }
+  .knob {
+    fill: var(--bg);
+    stroke: #ff6b5a;
+    stroke-width: 2.5;
+  }
+  .sc {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    text-align: center;
+  }
+  .sc-n {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--red-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .sc-n span {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink-3);
+  }
+  .sc-k {
+    margin-top: 3px;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .verdict {
+    display: flex;
+    justify-content: center;
+    margin-top: 9px;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 14px;
+    padding: 10px 11px;
+  }
+  .facts > div + div {
+    border-left: 0.5px solid var(--sep);
+    padding-left: 10px;
+  }
+  .fk {
+    font-size: 8px;
+    color: var(--ink-3);
+  }
+  .fv {
+    margin-top: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .fv span {
+    font-size: 9px;
+    color: var(--ink-3);
+  }
+  .use {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px 8px;
+  }
+  .uc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .ub {
+    position: relative;
+    display: block;
+    width: 16px;
+    height: 34px;
+    border-radius: 5px;
+    background: var(--meter);
+    overflow: hidden;
+  }
+  .ub i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 5px;
+    background: var(--ink-3);
+    opacity: 0.6;
+  }
+  .un {
+    font-size: 8.6px;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .um {
+    font-size: 7.4px;
+    color: var(--ink-3);
+  }
+  .hist {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 10px 2px 0;
+    font-size: 8.6px;
+    color: var(--ink-3);
+  }
+  .hist b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .hist svg {
+    width: 11px;
+    height: 11px;
+    flex: none;
+    fill: none;
+    stroke: var(--ink-2);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .go {
+    margin-top: 12px;
+  }
+</style>

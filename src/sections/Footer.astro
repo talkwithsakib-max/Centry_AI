@@ -329,14 +329,14 @@ const wisps = [
     color: transparent;
     background: linear-gradient(
       180deg,
-      rgb(var(--brand-rgb) / 0.95) 10%,
-      rgb(var(--brand-rgb) / 0.82) 42%,
-      rgb(var(--brand-light-rgb) / 0.5) 72%,
-      rgba(255, 255, 255, 0) 97%
+      /* 60/30/10: neutral ink wordmark (was an indigo gradient) */
+      rgb(11 16 32 / 0.9) 10%,
+      rgb(11 16 32 / 0.7) 42%,
+      rgb(11 16 32 / 0.3) 72%,
+      rgba(11, 16, 32, 0) 97%
     );
     -webkit-background-clip: text;
     background-clip: text;
-    text-shadow: 0 10px 30px rgb(var(--brand-rgb) / 0.18);
     user-select: none;
     pointer-events: none;
   }
@@ -429,7 +429,7 @@ const wisps = [
     height: 620px;
     transform: translateX(-50%);
     background:
-      radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.28) 0%, rgb(var(--brand-rgb) / 0.1) 45%, transparent 100%);
+      radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.12) 0%, rgb(var(--brand-rgb) / 0.04) 45%, transparent 100%); /* 60/30/10: was .28 */
     filter: blur(24px);
   }
   .sheen-top {
@@ -453,11 +453,12 @@ const wisps = [
        text painted a box-shaped glow) */
     background: linear-gradient(
       180deg,
-      #a49dff 0%,
-      #7c73fb 24%,
-      #675df9 48%,
-      #4a3fd6 72%,
-      rgb(74 63 214 / 0) 96%
+      /* 60/30/10: soft white → navy wordmark (was indigo) */
+      #eceef4 0%,
+      #b9bfd2 26%,
+      #7a84a6 52%,
+      #3a4260 76%,
+      rgb(58 66 96 / 0) 96%
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -465,3 +466,4 @@ const wisps = [
     filter: none;
   }
 </style>
+

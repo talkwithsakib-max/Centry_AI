@@ -5,3 +5,7 @@ dist/
 
 # headless-Chrome profiles left by design-review capture scripts
 .cdp-*/
+
+# local helpers / backups (not for the repo)
+.chk.mjs
+_backup/

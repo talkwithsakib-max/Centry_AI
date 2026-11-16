@@ -108,6 +108,45 @@ const tiles = [
   }
   :global([data-theme='dark']) .tile {
     --panel-edge: none;
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.035) 0%, rgb(255 255 255 / 0) 55%), var(--color-surface);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.06),
+      var(--elevation-large);
+    transition: box-shadow var(--dur-base) var(--ease-out);
+  }
+  /* dark polish (2026-11-16, Mobbin: Attio dot-grid behind each visual, Linear top
+     edge light): a fine dot grid fading out from behind the mock-up, and a hairline
+     of light along the top edge. Neutral white only, no extra blue. */
+  :global([data-theme='dark']) .tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: radial-gradient(rgb(255 255 255 / 0.08) 0.8px, transparent 1.2px);
+    background-size: 14px 14px;
+    -webkit-mask-image: radial-gradient(85% 60% at 50% 32%, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 80%);
+    mask-image: radial-gradient(85% 60% at 50% 32%, #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 80%);
+    pointer-events: none;
+  }
+  :global([data-theme='dark']) .tile::after {
+    content: '';
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.22), rgb(255 255 255 / 0));
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    :global([data-theme='dark']) .tile:hover {
+      box-shadow:
+        inset 0 0 0 1px rgb(255 255 255 / 0.1),
+        var(--elevation-large);
+    }
   }
   :global([data-theme='dark']) .tile :global(.dpb.cine) {
     background: none;
@@ -217,3 +256,6 @@ const tiles = [
     }
   }
 </style>
+
+
+

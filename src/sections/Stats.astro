@@ -138,8 +138,8 @@ const stack: { brand: Brand; left: number; rot: number }[] = [
     color: var(--color-ink-2);
   }
   .chip.mint-chip {
-    background: var(--color-mint-soft);
-    color: var(--color-mint-ink);
+    /* 60/30/10: neutral like its sibling chips (was indigo) */
+    color: var(--color-ink-2);
   }
   .chip.on-dark {
     background: rgba(255, 255, 255, 0.1);
@@ -157,7 +157,7 @@ const stack: { brand: Brand; left: number; rot: number }[] = [
     color: var(--color-ink);
   }
   .mint {
-    color: var(--color-brand-text);
+    color: var(--color-ink-3); /* 60/30/10: neutral "+" (was indigo) */
   }
   .dim {
     color: var(--color-ink-3);
@@ -204,9 +204,7 @@ const stack: { brand: Brand; left: number; rot: number }[] = [
     }
   }
   /* important numbers: a soft glow flares once the count lands, then stays faint */
-  :global(.fx) .stats:global(.is-in) .glow-mint {
-    animation: glow-mint 2.4s ease-out 1.5s both;
-  }
+  /* 60/30/10: no indigo glow on "90+" any more */
   :global(.fx) .stats:global(.is-in) .glow-red {
     animation: glow-red 2.4s ease-out 1.6s both;
   }
@@ -256,3 +254,4 @@ const stack: { brand: Brand; left: number; rot: number }[] = [
     }
   }
 </style>
+

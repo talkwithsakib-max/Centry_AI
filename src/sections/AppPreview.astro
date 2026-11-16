@@ -8,10 +8,10 @@ import IconBadge from '../components/ui/IconBadge.astro';
 import IPhone from '../components/devices/IPhone.astro';
 import Screen1Glance from '../components/screens/Screen1Glance.astro';
 import Screen2Subscriptions from '../components/screens/Screen2Subscriptions.astro';
-import Screen3Calendar from '../components/screens/Screen3Calendar.astro';
-import Screen4Ask from '../components/screens/Screen4Ask.astro';
-import Screen5Scan from '../components/screens/Screen5Scan.astro';
-import Screen6Detail from '../components/screens/Screen6Detail.astro';
+import Screen3Renewals from '../components/screens/Screen3Renewals.astro';
+import Screen4Ask from '../components/screens/Screen4AskV2.astro';
+import Screen5Scan from '../components/screens/Screen5ScanV2.astro';
+import Screen6Detail from '../components/screens/Screen6DetailV2.astro';
 import smokeB from '../assets/textures/panel-smoke-b-app.webp';
 import badge from '../assets/icons/badges/sparkle-24.svg?url';
 import sparkleBtn from '../assets/icons/sparkle-btn.svg?url';
@@ -25,7 +25,7 @@ const tabs = [
   { label: 'Inbox, scanned', meta: 'Inbox scanner', big: '60', small: 'sec', desc: 'Connect Gmail or iCloud and every receipt is found in under a minute.', cta: 'Scan my inbox', note: 'Read-only. Nothing is stored.' },
   { label: 'Worth knowing', meta: 'Subscription detail', big: '99', small: '/100', desc: 'Zombie score, price history and the next charge for every single service.', cta: 'Check my zombie scores', note: 'Scores update as you use your apps.' },
 ];
-const screens = [Screen1Glance, Screen2Subscriptions, Screen3Calendar, Screen4Ask, Screen5Scan, Screen6Detail];
+const screens = [Screen1Glance, Screen2Subscriptions, Screen3Renewals, Screen4Ask, Screen5Scan, Screen6Detail];
 ---
 
 <section class="app-preview" id="app-preview" aria-labelledby="ap-title">
@@ -340,3 +340,4 @@ const screens = [Screen1Glance, Screen2Subscriptions, Screen3Calendar, Screen4As
     }
   }
 </style>
+

@@ -16,7 +16,7 @@ import type { Brand } from '../brand/brands';
 import { scoreTone } from '../../data/score';
 import badge from '../../assets/icons/badges/sparkle-24.svg?url';
 import { getImage } from 'astro:assets';
-import markPng from '../../assets/images/centry-mark.png';
+import markPng from '../../assets/images/centry-mark-indigo.png';
 const mark = await getImage({ src: markPng, width: 88, format: 'webp' });
 
 type Row = { b: Brand; name: string; meta: string; price: string; score: number; bg?: string };
@@ -455,7 +455,7 @@ const blips: { b?: Brand; x: number; y: number; z?: boolean; bg?: string }[] = [
     margin-top: 16px;
     padding: 10px 10px 10px 11px;
     border-radius: 14px;
-    background: var(--glass);
+    background: var(--card-bg, var(--glass));
     box-shadow: var(--card-shadow);
   }
   .badge {
@@ -491,7 +491,7 @@ const blips: { b?: Brand; x: number; y: number; z?: boolean; bg?: string }[] = [
     display: flex;
     align-items: center;
     gap: 6px;
-    margin: 18px 2px 8px;
+    margin: 16px 2px 8px;
     font-size: 10.5px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -513,7 +513,7 @@ const blips: { b?: Brand; x: number; y: number; z?: boolean; bg?: string }[] = [
 
   .list {
     border-radius: 14px;
-    background: var(--glass);
+    background: var(--card-bg, var(--glass));
     border: 0.5px solid var(--glass-line);
     box-shadow: var(--card-shadow);
     overflow: hidden;
@@ -686,6 +686,7 @@ const blips: { b?: Brand; x: number; y: number; z?: boolean; bg?: string }[] = [
     color: var(--ink-3);
   }
 </style>
+
 
 
 

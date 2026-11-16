@@ -329,7 +329,7 @@ const wisps = [
     width: calc(1504px + 2 * var(--b));
   }
   .scene :global(.mist) {
-    opacity: 0.4;
+    opacity: 0.3; /* 60/30/10: was .4 (light; dark sets its own) */
   }
   /* Wide screens: the smoke stays at exact Figma size in the centre; mirrored copies
      continue it into the extra width on each side (edges meet pixel-for-pixel). */
@@ -956,7 +956,7 @@ const wisps = [
   :global([data-theme='dark']) .scene .mist.smoke-gl {
     filter: var(--tex-indigo) brightness(1.05) blur(1px);
     mix-blend-mode: screen;
-    opacity: 0.5;
+    opacity: 0.38; /* 60/30/10: was .5 */
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 62%);
     mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 62%);
   }
@@ -971,8 +971,10 @@ const wisps = [
     display: block !important;
     filter: var(--tex-indigo) brightness(1.05);
     mix-blend-mode: screen;
-    opacity: 0.5;
+    opacity: 0.38; /* 60/30/10: was .5 */
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 62%);
     mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 62%);
   }
 </style>
+
+

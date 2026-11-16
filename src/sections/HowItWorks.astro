@@ -316,10 +316,11 @@ const steps = [
     color: transparent;
     background: linear-gradient(
       180deg,
-      rgb(var(--brand-rgb) / 0) 0%,
-      rgb(var(--brand-rgb) / 0.55) 22%,
-      rgb(var(--brand-light-rgb) / 0.28) 62%,
-      rgba(255, 255, 255, 0) 86%
+      /* 60/30/10: neutral numeral (was an indigo gradient) */
+      rgba(var(--mock-ink-rgb), 0) 0%,
+      rgba(var(--mock-ink-rgb), 0.16) 22%,
+      rgba(var(--mock-ink-rgb), 0.07) 62%,
+      rgba(var(--mock-ink-rgb), 0) 86%
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -391,3 +392,4 @@ const steps = [
     }
   }
 </style>
+
