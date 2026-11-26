@@ -140,10 +140,10 @@ const { free, pro } = plans;
   }
   .pro {
     --pro-shadow:
-      0 20px 44px -12px rgba(18, 16, 56, 0.25), inset 0 -30px 60px 0 rgb(var(--brand-rgb) / 0.08),
+      0 20px 44px -12px rgba(0, 0, 0, 0.25), inset 0 -30px 60px 0 rgb(var(--brand-rgb) / 0.08),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
     color: #fff;
-    background: linear-gradient(126.1deg, #131a2e 0%, #0a0d17 71.43%);
+    background: linear-gradient(126.1deg, #16171b 0%, #0a0a0c 71.43%);
     box-shadow: var(--pro-shadow);
   }
   /* ---- Dark theme (Figma "Home 2 — Dark") ---- */
@@ -164,7 +164,7 @@ const { free, pro } = plans;
       inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
     background:
       radial-gradient(75% 45% at 78% 0%, rgb(var(--brand-rgb) / 0.08) 0%, rgb(var(--brand-light-rgb) / 0.02) 50%, transparent 80%),
-      linear-gradient(180deg, #0e1424 0%, #0c1120 60%, #0a0d17 100%);
+      linear-gradient(180deg, #121317 0%, #0b0c0e 60%, #0a0a0c 100%);
   }
   :global([data-theme='dark']) .pro::before {
     content: '';
@@ -188,7 +188,7 @@ const { free, pro } = plans;
     box-shadow: none;
   }
   :global([data-theme='dark']) .free-check {
-    background: linear-gradient(180deg, #0e1424 0%, #131a2e 100%);
+    background: linear-gradient(180deg, #121317 0%, #16171b 100%);
   }
   :global([data-theme='dark']) .free-check img {
     filter: brightness(0) invert(0.96);
@@ -263,7 +263,7 @@ const { free, pro } = plans;
     color: var(--color-ink-3);
   }
   .save {
-    color: #9aa3be;
+    color: #acafb9;
   }
   .save strong {
     font-weight: var(--fw-semibold);
@@ -276,10 +276,10 @@ const { free, pro } = plans;
   }
   .list-title {
     margin-top: 28px;
+    font-family: var(--font-sans);
     font-size: 11px;
-    font-weight: var(--fw-semibold);
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
+    font-weight: var(--fw-medium);
+    letter-spacing: 0;
     color: var(--color-ink-3);
   }
   .pro .list-title {

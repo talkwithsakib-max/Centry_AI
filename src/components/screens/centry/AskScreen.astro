@@ -1,0 +1,334 @@
+---
+/**
+ * Figma "App / Ask" (Dark 1038:3139 · Light 1038:3240) — App preview tab 04.
+ * Cancel finder chat: question, AI answer with the cancel steps + CTA, savings,
+ * and the suggestions + input fixed above the tab-bar scrim (.ca-float).
+ */
+import AppScreen from './AppScreen.astro';
+import TabBar from './TabBar.astro';
+import SubTile from '../../brand/SubTile.astro';
+
+const steps = ['Open Settings, tap your name', 'Subscriptions → Headspace', 'Tap Cancel subscription'];
+---
+
+<AppScreen class="ask">
+  <header class="head">
+    <span class="back card">
+      <svg viewBox="0 0 14 14" fill="none"><path d="M8.5 3 4.5 7l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </span>
+    <span class="h-t">
+      <span class="h-k">Ask <span class="serif">Centry</span></span>
+      <span class="h-s t2"><i class="dot"></i>Cancel finder</span>
+    </span>
+  </header>
+
+  <p class="me">How do I cancel Headspace?</p>
+
+  <div class="ai">
+    <span class="ai-av">
+      <svg viewBox="0 0 13 13"><path d="M6.5 0c.42 3.2 1.6 4.4 6.5 6.5C8.1 8.6 6.92 9.8 6.5 13 6.08 9.8 4.9 8.6 0 6.5 4.9 4.4 6.08 3.2 6.5 0Z" fill="#fff" /></svg>
+    </span>
+    <p class="ai-t">Headspace is billed through the App Store, so it’s cancelled there. Here’s the direct way:</p>
+  </div>
+
+  <div class="cancel card" data-rows>
+    <div class="c-row">
+      <SubTile brand="headspace" size={40} />
+      <span class="c-t">
+        <span class="c-n">Headspace</span>
+        <span class="c-s t2">$12.99/mo · App Store</span>
+      </span>
+      <span class="time">0.8s</span>
+    </div>
+    <span class="div"></span>
+    {
+      steps.map((s, i) => (
+        <p class="step">
+          <b>{i + 1}</b>
+          {s}
+        </p>
+      ))
+    }
+    <span class="cta">
+      Open cancel page
+      <svg viewBox="0 0 12 12" fill="none"><path d="M4 8 8 4M5 4h3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </span>
+  </div>
+
+  <p class="save">
+    <span class="delta">
+      <svg viewBox="0 0 10 10" fill="none"><path d="M5 1.667v6.666M7.917 5.417 5 8.333 2.083 5.417" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      $155.88 a year
+    </span>
+    <span class="t2">saved once it’s cancelled</span>
+  </p>
+
+  <p class="sugg ca-float">
+    <span class="chip card">Cancel Duolingo</span>
+    <span class="chip card">What can I cut?</span>
+  </p>
+  <p class="input card ca-float">
+    <span class="t2">Ask how to cancel anything…</span>
+    <span class="send">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M8 12.5v-9M4.5 7 8 3.5 11.5 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </span>
+  </p>
+
+  <TabBar active="insights" />
+</AppScreen>
+
+<style>
+  :global(.ask) {
+    --chip: #f4f4f1;
+    --chip-lip: #deded9;
+    --ask-div: rgba(20, 20, 20, 0.08);
+  }
+  :global(:root[data-theme='dark'] .ask) {
+    --chip: #262626;
+    --chip-lip: #0d0d0d;
+    --ask-div: rgba(255, 255, 255, 0.08);
+  }
+
+  .head {
+    position: absolute;
+    left: 24px;
+    top: 60px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .back {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 19px;
+  }
+  .back svg {
+    width: 14px;
+    height: 14px;
+  }
+  .h-t {
+    display: flex;
+    flex-direction: column;
+  }
+  .h-k {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.78px;
+  }
+  .h-k .serif {
+    font-size: 30px;
+    margin-left: 1px;
+  }
+  .h-s {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 12px;
+  }
+
+  /* user bubble — button tokens */
+  .me {
+    position: absolute;
+    right: 24px;
+    top: 126px;
+    padding: 11px 14px 12px;
+    border-radius: 18px 18px 6px 18px;
+    background: var(--ca-btn-bg);
+    color: var(--ca-btn-text);
+    font-size: 14px;
+    box-shadow: inset 0 -3px 0 var(--ca-btn-lip);
+  }
+
+  .ai {
+    position: absolute;
+    left: 24px;
+    top: 186px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .ai-av {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border-radius: 14px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 55%),
+      var(--ca-indigo);
+    box-shadow:
+      inset 0 -3px 0 rgba(31, 99, 224, 0.7),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+      0 6px 16px rgba(47, 123, 255, 0.45);
+  }
+  .ai-av svg {
+    position: absolute;
+    left: 7.5px;
+    top: 7.5px;
+    width: 13px;
+    height: 13px;
+  }
+  .ai-t {
+    width: 300px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+  }
+
+  /* cancel card */
+  .cancel {
+    position: absolute;
+    left: 62px;
+    top: 240px;
+    width: 307px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 24px;
+  }
+  .c-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .c-t {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .c-n {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.15px;
+  }
+  .c-s {
+    font-size: 12px;
+  }
+  .time {
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--ca-text-2);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .div {
+    height: 1px;
+    background: var(--ask-div);
+  }
+  .step {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+  }
+  .step b {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    padding-bottom: 2px;
+    border-radius: 8px;
+    background: var(--chip);
+    box-shadow: inset 0 -2px 0 var(--chip-lip);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .cta {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding-bottom: 3px;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.15px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 55%),
+      var(--ca-indigo);
+    box-shadow:
+      inset 0 -3px 0 rgba(31, 99, 224, 0.7),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+      0 6px 16px rgba(47, 123, 255, 0.45);
+  }
+  .cta svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .save {
+    position: absolute;
+    left: 62px;
+    top: 515px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+  }
+  .delta {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: var(--ca-mint-tint);
+    color: var(--ca-mint-text);
+    font-weight: 600;
+  }
+  .delta svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* fixed bottom: suggestions + input (above the scrim) */
+  .sugg {
+    left: 24px;
+    top: 648px;
+    display: flex;
+    gap: 8px;
+  }
+  .chip {
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+  }
+  .input {
+    left: 24px;
+    top: 690px;
+    width: 345px;
+    height: 52px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 0 6px 0 18px;
+    border-radius: 26px;
+    font-size: 14px;
+  }
+  .input .t2 {
+    flex: 1;
+  }
+  .send {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding-bottom: 2px;
+    border-radius: 20px;
+    background: var(--ca-btn-bg);
+    color: var(--ca-btn-text);
+    box-shadow: inset 0 -3px 0 var(--ca-btn-lip);
+  }
+  .send svg {
+    width: 16px;
+    height: 16px;
+  }
+</style>

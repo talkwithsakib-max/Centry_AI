@@ -28,7 +28,7 @@ const product = [
 const resources = Object.values(links.resources);
 const company = [links.support, links.feedback, links.privacyPolicy, links.termsOfUse];
 // Figma front wisps: horizontal bleed (%) each side, bottom bleed (%)
-// Dark theme: the same wisps stroked #2e334d (navy, 2026-11-14 rebrand; was #334542).
+// Dark theme: the same wisps stroked #333438 (navy, 2026-11-14 rebrand; was #334542).
 const wisps = [
   { src: w1, dark: w1d, x: 11.69, b: 0 },
   { src: w2, dark: w2d, x: 11.39, b: 0 },
@@ -168,7 +168,7 @@ const wisps = [
      separates from the page by tone alone — no edge stroke, softer divider. */
   :global([data-theme='dark']) .card {
     --footer-divider: rgba(255, 255, 255, 0.06);
-    background: linear-gradient(180deg, #0f1428 0%, #0b0f1f 55%, #080b16 100%);
+    background: linear-gradient(180deg, #131418 0%, #0e0f13 55%, #0a0b0f 100%);
     box-shadow: none;
   }
   :global([data-theme='dark']) .lang img {
@@ -280,7 +280,7 @@ const wisps = [
     align-items: center;
     margin-top: 52px;
     padding-top: 22px;
-    border-top: 1px solid var(--footer-divider, rgba(11, 16, 32, 0.1));
+    border-top: 1px solid var(--footer-divider, rgba(10, 10, 12, 0.1));
   }
   .copy {
     font-size: 13px;
@@ -330,10 +330,10 @@ const wisps = [
     background: linear-gradient(
       180deg,
       /* 60/30/10: neutral ink wordmark (was an indigo gradient) */
-      rgb(11 16 32 / 0.9) 10%,
-      rgb(11 16 32 / 0.7) 42%,
-      rgb(11 16 32 / 0.3) 72%,
-      rgba(11, 16, 32, 0) 97%
+      rgb(10 10 12 / 0.9) 10%,
+      rgb(10 10 12 / 0.7) 42%,
+      rgb(10 10 12 / 0.3) 72%,
+      rgba(10, 10, 12, 0) 97%
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -408,7 +408,7 @@ const wisps = [
      indigo (screen) behind the wordmark, an aurora from below, a lit wordmark. */
   :global([data-theme='dark']) .smoke .smoke-gl {
     /* bluer, deeper indigo than --tex-indigo (which reads grey-mauve on dark) */
-    filter: grayscale(1) sepia(1) saturate(6) hue-rotate(186deg) brightness(0.7);
+    filter: grayscale(1) sepia(1) saturate(6) hue-rotate(176deg) brightness(0.7);
     mix-blend-mode: screen;
     opacity: 0.45;
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 38%, #000 70%, #000 100%);
@@ -454,11 +454,11 @@ const wisps = [
     background: linear-gradient(
       180deg,
       /* 60/30/10: soft white → navy wordmark (was indigo) */
-      #eceef4 0%,
-      #b9bfd2 26%,
-      #7a84a6 52%,
-      #3a4260 76%,
-      rgb(58 66 96 / 0) 96%
+      #f2f2f2 0%,
+      #c7c9d1 26%,
+      #6e717b 52%,
+      #414246 76%,
+      rgb(65 66 70 / 0) 96%
     );
     -webkit-background-clip: text;
     background-clip: text;

@@ -1,0 +1,465 @@
+---
+/**
+ * Figma "App / Calendar" (Dark 1037:2770 · Light 1037:3020) — App preview tab 03.
+ * Next renewal countdown, November month grid with each renewal's Sub tile
+ * (zombies marked coral), and the "Coming up" list under the tab bar scrim.
+ */
+import AppScreen from './AppScreen.astro';
+import TabBar from './TabBar.astro';
+import SubTile from '../../brand/SubTile.astro';
+import type { Brand } from '../../brand/brands';
+
+const TODAY = 25;
+const NEXT = 27;
+const renewals: Record<number, { b: Brand; zombie?: boolean }> = {
+  5: { b: 'netflix' },
+  8: { b: 'prime-video' },
+  13: { b: 'spotify', zombie: true },
+  19: { b: 'headspace', zombie: true },
+  22: { b: 'duolingo', zombie: true },
+  27: { b: 'hbo-max' },
+};
+/* November 2026 starts on a Sunday: 5 rows of 7, 30 days */
+const weeks = Array.from({ length: 5 }, (_, w) => Array.from({ length: 7 }, (_, d) => w * 7 + d + 1).map((n) => (n <= 30 ? n : 0)));
+const coming: { b: Brand; n: string; d: string; p: string; when: string; soon?: boolean }[] = [
+  { b: 'hbo-max', n: 'HBO Max', d: 'Fri, Nov 27', p: '$15.99', when: 'In 2 days', soon: true },
+  { b: 'netflix', n: 'Netflix', d: 'Sat, Dec 5', p: '$15.49', when: 'In 10 days' },
+];
+---
+
+<AppScreen class="calendar">
+  <header class="head">
+    <p class="title">Your <span class="serif">calendar</span></p>
+    <span class="avatar">SI</span>
+  </header>
+
+  <div class="month">
+    <span class="m-k">November 2026</span>
+    <span class="m-nav">
+      <span class="nav card"><svg viewBox="0 0 12 12" fill="none"><path d="M7.5 3 4.5 6l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+      <span class="nav card"><svg viewBox="0 0 12 12" fill="none"><path d="m4.5 3 3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+    </span>
+  </div>
+
+  <div class="nextup">
+    <span class="count">
+      <svg viewBox="0 0 78 78" fill="none">
+        <circle cx="39" cy="39" r="33" stroke="#fff" stroke-opacity=".18" stroke-width="7" />
+        <path d="M39 6a33 33 0 0 1 28.58 16.5" stroke="#fff" stroke-width="7" stroke-linecap="round" />
+      </svg>
+      <b>2</b>
+      <span>days</span>
+    </span>
+    <span class="n-body">
+      <span class="n-k">NEXT UP</span>
+      <span class="n-row">
+        <SubTile brand="hbo-max" size={26} />
+        <span class="n-name">HBO Max</span>
+        <b>$15.99</b>
+      </span>
+      <span class="n-d">Renews Fri, Nov 27</span>
+      <span class="remind">
+        <svg viewBox="0 0 30 18" class="toggle">
+          <rect width="30" height="18" rx="9" fill="#34D399" />
+          <circle cx="21" cy="9" r="7" fill="#fff" />
+        </svg>
+        Remind me 1 day before
+      </span>
+    </span>
+  </div>
+
+  <div class="cal card">
+    <p class="wk">{['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => <span>{d}</span>)}</p>
+    {
+      weeks.map((w) => (
+        <p class="wk">
+          {w.map((n) => {
+            if (!n) return <span class="day empty" />;
+            const r = renewals[n];
+            return (
+              <span class:list={['day', r && 'has', n === TODAY && 'today', n === NEXT && 'renew-next']}>
+                <span class="num">{n}</span>
+                {r && <SubTile brand={r.b} size={18} class="d-tile" />}
+                {r?.zombie && <i class="zm" />}
+              </span>
+            );
+          })}
+        </p>
+      ))
+    }
+    <span class="div"></span>
+    <p class="foot">
+      <span class="t2"><b>6</b> renewals · <b>$70.44</b></span>
+      <span class="z"><i></i>3 zombies</span>
+    </p>
+  </div>
+
+  <p class="c-head">
+    <span class="c-k">Coming <span class="serif">up</span></span>
+    <span class="see">See all</span>
+  </p>
+  <div class="list card" data-rows>
+    {
+      coming.map((c) => (
+        <div class="row">
+          <SubTile brand={c.b} size={40} />
+          <span class="r-t">
+            <span class="r-n">{c.n}</span>
+            <span class="r-s t2">{c.d}</span>
+          </span>
+          <span class="r-v">
+            <b>{c.p}</b>
+            <span class:list={['r-w', c.soon ? 'soon' : 't2']}>{c.when}</span>
+          </span>
+        </div>
+      ))
+    }
+  </div>
+
+  <TabBar active="calendar" />
+</AppScreen>
+
+<style>
+  :global(.calendar) {
+    --cell: #f4f4f1;
+    --cell-lip: #deded9;
+    --cal-div: rgba(20, 20, 20, 0.08);
+  }
+  :global(:root[data-theme='dark'] .calendar) {
+    --cell: #262626;
+    --cell-lip: rgba(13, 13, 13, 0.9);
+    --cal-div: rgba(255, 255, 255, 0.08);
+  }
+  .head {
+    position: absolute;
+    left: 24px;
+    top: 62px;
+    width: 345px;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* November 2026  ‹ › */
+  .month {
+    position: absolute;
+    left: 24px;
+    top: 112px;
+    width: 345px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .m-k {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.15px;
+  }
+  .m-nav {
+    display: flex;
+    gap: 8px;
+  }
+  .nav {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+  }
+  .nav svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* next-up card */
+  .nextup {
+    position: absolute;
+    left: 24px;
+    top: 158px;
+    width: 345px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+    border-radius: 28px;
+    color: #fff;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 50%),
+      var(--ca-indigo);
+    box-shadow:
+      inset 0 -4px 0 var(--ca-indigo-lip),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+      var(--ca-hero-drop);
+  }
+  .count {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    flex: none;
+  }
+  .count svg {
+    position: absolute;
+    inset: 0;
+    width: 78px;
+    height: 78px;
+  }
+  .count b {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 18px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -1.04px;
+  }
+  .count span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 48px;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .n-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .n-k {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .n-row {
+    align-self: stretch;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .n-name {
+    flex: 1;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.17px;
+  }
+  .n-row b {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.34px;
+  }
+  .n-d {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .remind {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 10px 6px 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 12px;
+  }
+  .toggle {
+    width: 30px;
+    height: 18px;
+    border-radius: 9px;
+    box-shadow: inset 0 -1.5px 0 rgba(15, 138, 95, 0.8);
+  }
+  .toggle circle {
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+  }
+
+  /* month grid */
+  .cal {
+    position: absolute;
+    left: 24px;
+    top: 305px;
+    width: 345px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border-radius: 26px;
+  }
+  .wk {
+    display: flex;
+    gap: 5px;
+  }
+  .wk:first-child span {
+    width: 41px;
+    height: 14px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ca-text-2);
+  }
+  .day {
+    position: relative;
+    width: 41px;
+    height: 42px;
+    flex: none;
+    border-radius: 12px;
+    background: var(--cell);
+    box-shadow: inset 0 -2px 0 var(--cell-lip);
+    font-size: 12px;
+    color: var(--ca-text-2);
+  }
+  .day.empty {
+    background: none;
+    box-shadow: none;
+  }
+  .num {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 13.5px;
+    text-align: center;
+  }
+  .day.has .num {
+    top: 4px;
+    font-weight: 700;
+    color: var(--ca-text);
+  }
+  .day :global(.d-tile) {
+    position: absolute;
+    left: 11.5px;
+    top: 20px;
+  }
+  .zm {
+    position: absolute;
+    left: 26px;
+    top: 18px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ca-coral);
+    box-shadow: 0 0 0 1.5px var(--cell);
+  }
+  .day.today {
+    background: var(--ca-btn-bg);
+    box-shadow: inset 0 -3px 0 var(--ca-btn-lip), 0 4px 10px rgba(0, 0, 0, 0.25);
+  }
+  .day.today .num {
+    font-weight: 700;
+    color: var(--ca-btn-text);
+  }
+  .day.renew-next {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 60%),
+      var(--ca-indigo);
+    box-shadow:
+      inset 0 -3px 0 rgba(31, 99, 224, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 4px 12px rgba(47, 123, 255, 0.5);
+  }
+  .day.renew-next .num {
+    color: #fff;
+  }
+  .div {
+    height: 1px;
+    background: var(--cal-div);
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+  .foot b {
+    font-weight: 700;
+    color: var(--ca-text);
+  }
+  .z {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-weight: 600;
+    color: var(--ca-coral-text);
+  }
+  .z i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ca-coral);
+  }
+
+  /* coming up */
+  .c-head {
+    position: absolute;
+    left: 24px;
+    top: 649px;
+    width: 345px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .c-k {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.36px;
+  }
+  .c-k .serif {
+    font-size: 22px;
+  }
+  .see {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .list {
+    position: absolute;
+    left: 24px;
+    top: 688px;
+    width: 345px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 24px;
+  }
+  .row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .r-t,
+  .r-v {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .r-t {
+    flex: 1;
+    min-width: 0;
+  }
+  .r-v {
+    align-items: flex-end;
+  }
+  .r-n {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.15px;
+  }
+  .r-s {
+    font-size: 12px;
+  }
+  .r-v b {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .r-w {
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .r-w.soon {
+    color: var(--ca-coral-text);
+  }
+</style>

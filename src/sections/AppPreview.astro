@@ -6,12 +6,12 @@
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import IconBadge from '../components/ui/IconBadge.astro';
 import IPhone from '../components/devices/IPhone.astro';
-import Screen1Glance from '../components/screens/Screen1Glance.astro';
-import Screen2Subscriptions from '../components/screens/Screen2Subscriptions.astro';
-import Screen3Renewals from '../components/screens/Screen3Renewals.astro';
-import Screen4Ask from '../components/screens/Screen4AskV2.astro';
-import Screen5Scan from '../components/screens/Screen5ScanV2.astro';
-import Screen6Detail from '../components/screens/Screen6DetailV2.astro';
+import InsightsScreen from '../components/screens/centry/InsightsScreen.astro';
+import SubscriptionsScreen from '../components/screens/centry/SubscriptionsScreen.astro';
+import CalendarScreen from '../components/screens/centry/CalendarScreen.astro';
+import AskScreen from '../components/screens/centry/AskScreen.astro';
+import ScanScreen from '../components/screens/centry/ScanScreen.astro';
+import DetailScreen from '../components/screens/centry/DetailScreen.astro';
 import smokeB from '../assets/textures/panel-smoke-b-app.webp';
 import badge from '../assets/icons/badges/sparkle-24.svg?url';
 import sparkleBtn from '../assets/icons/sparkle-btn.svg?url';
@@ -25,10 +25,14 @@ const tabs = [
   { label: 'Inbox, scanned', meta: 'Inbox scanner', big: '60', small: 'sec', desc: 'Connect Gmail or iCloud and every receipt is found in under a minute.', cta: 'Scan my inbox', note: 'Read-only. Nothing is stored.' },
   { label: 'Worth knowing', meta: 'Subscription detail', big: '99', small: '/100', desc: 'Zombie score, price history and the next charge for every single service.', cta: 'Check my zombie scores', note: 'Scores update as you use your apps.' },
 ];
-const screens = [Screen1Glance, Screen2Subscriptions, Screen3Renewals, Screen4Ask, Screen5Scan, Screen6Detail];
+const screens = [InsightsScreen, SubscriptionsScreen, CalendarScreen, AskScreen, ScanScreen, DetailScreen];
 ---
 
 <section class="app-preview" id="app-preview" aria-labelledby="ap-title">
+  <!-- Scroll-driven tabs (user, 2026-11-17): on desktop the .pin sticks while you
+       scroll through .track, and each step reveals the next tab (scripts/tabs.ts).
+       Clicking a tab scrolls to its step, so scroll and tab always agree. -->
+  <div class="pin">
   <!-- Smoke spans the full screen width (user, 2026-11-10); the content stays centred -->
   <div class="smoke-bleed" aria-hidden="true" data-smoke-root>
     <img class="smoke only-light" src={smokeB.src} alt="" />
@@ -36,7 +40,7 @@ const screens = [Screen1Glance, Screen2Subscriptions, Screen3Renewals, Screen4As
     <!-- drifting smoke (WebGL, scripts/smoke.ts, calm motion); replaces the two layers above once drawing -->
     <canvas class="smoke smoke-gl" data-smoke data-motion="calm" data-src={smokeB.src}></canvas>
   </div>
-  <div class="card" data-tabs>
+  <div class="card" data-tabs data-scroll-tabs>
 
     <div class="left">
       <SectionHeading eyebrow="App preview" line1="See CentryAI" line2="in action." id="ap-title" />
@@ -96,6 +100,8 @@ const screens = [Screen1Glance, Screen2Subscriptions, Screen3Renewals, Screen4As
       }
     </div>
   </div>
+  </div>
+  <div class="track" aria-hidden="true"></div>
 </section>
 
 <script>
@@ -107,7 +113,33 @@ const screens = [Screen1Glance, Screen2Subscriptions, Screen3Renewals, Screen4As
   .app-preview {
     position: relative;
     padding: var(--section-inset);
-    overflow: hidden;
+    /* clip (not hidden): hidden would make a scroll container and break the sticky pin */
+    overflow: clip;
+    --steps: 6;
+    --step: 55vh; /* scroll distance per tab */
+  }
+  .pin {
+    position: relative;
+  }
+  .track {
+    display: none;
+  }
+  /* desktop with room for the whole card: pin it and scroll through the tabs */
+  @media (min-width: 1200px) and (min-height: 760px) {
+    .pin {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .pin > .card {
+      height: 100%;
+      min-height: 0;
+      padding-block: 0;
+    }
+    .track {
+      display: block;
+      height: calc(var(--steps) * var(--step));
+    }
   }
   .card {
     position: relative;

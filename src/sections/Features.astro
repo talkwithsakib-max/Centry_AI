@@ -67,13 +67,13 @@ const tiles = [
     gap: 32px;
   }
   .eyebrow {
-    font-size: 13px;
+    /* Inter Medium 14, sentence case, no tracking (DESIGN_SPEC §3) */
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
     font-weight: var(--fw-medium);
-    letter-spacing: 1px;
-    line-height: 16px;
-    text-transform: uppercase;
-    /* neutral grey, not brand: less blue across the page (2026-11-14) */
-    color: var(--color-ink-3);
+    letter-spacing: var(--tracking-eyebrow);
+    line-height: var(--text-eyebrow-lh);
+    color: var(--color-eyebrow);
     margin-bottom: 16px;
   }
   .title {
@@ -188,11 +188,11 @@ const tiles = [
     padding: 4px 10px;
     border-radius: var(--radius-pill);
     background: rgb(var(--brand-rgb) / 0.12);
+    font-family: var(--font-sans);
     font-size: 11px;
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-medium);
     line-height: 14px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    letter-spacing: 0;
     /* neutral grey, not brand: less blue across the page (2026-11-14) */
     color: var(--color-ink-3);
   }

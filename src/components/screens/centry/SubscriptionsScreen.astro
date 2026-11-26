@@ -1,0 +1,426 @@
+---
+/**
+ * Figma "App / Subscriptions":
+ *  - default  (Dark 1026:1603 · Light 1026:1839) — App preview tab 02: radar, 3 zombies, Cut all
+ *  - canceled (Dark 1029:2393 · Light 1029:2655) — the 3 zombies canceled
+ *  - story    — Get the app CTA: both states render (.s0 before / .s1 after) and the
+ *    3.6s story in centry.css swaps them, played by scripts/attract.ts. Without
+ *    motion (.fx off) it shows the canceled state.
+ */
+import AppScreen from './AppScreen.astro';
+import TabBar from './TabBar.astro';
+import Radar from './Radar.astro';
+import SubTile from '../../brand/SubTile.astro';
+import type { Brand } from '../../brand/brands';
+
+interface Props {
+  canceled?: boolean;
+  story?: boolean;
+}
+const { canceled = false, story = false } = Astro.props;
+
+const zombies: { b: Brand; n: string; idle: number; p: string; meter: number }[] = [
+  { b: 'headspace', n: 'Headspace', idle: 91, p: '$12.99', meter: 48 },
+  { b: 'duolingo', n: 'Duolingo', idle: 62, p: '$6.99', meter: 33.6 },
+  { b: 'spotify', n: 'Spotify', idle: 47, p: '$9.99', meter: 24 },
+];
+/* which states to render: 0 = before (zombies), 1 = after (canceled) */
+const phases = story ? [0, 1] : canceled ? [1] : [0];
+/* in the story each state is a layer: .s0 / .s1 (keyframes in centry.css) */
+const layer = (p: number) => (story ? (p ? 's1' : 's0') : undefined);
+const stats = [
+  { count: '9', year: '$1,042', dec: '.56' },
+  { count: '6', year: '$682', dec: '.92' },
+];
+---
+
+<AppScreen class="subs" story={story}>
+  <header class="head">
+    <p class="title">Your <span class="serif">subscriptions</span></p>
+    <span class="avatar">SI</span>
+  </header>
+
+  <Radar cancelled={canceled ? zombies.map((z) => z.b) : []} story={story} />
+
+  <div class="stats">
+    <span class="st-l">
+      <b class:list={[story && 'sw']}>{phases.map((p) => <span class={layer(p)}>{stats[p].count}</span>)}</b>
+      <span class="t2">Subscriptions</span>
+    </span>
+    <span class="st-r">
+      <b class:list={[story && 'sw']}>
+        {phases.map((p) => <span class={layer(p)}>{stats[p].year}<span class="dec">{stats[p].dec}</span></span>)}
+      </b>
+      <span class="t2">Per year</span>
+    </span>
+  </div>
+
+  <div class="banner card">
+    {phases.map((p) => <span class:list={['tint', p ? 'after' : 'before', layer(p)]} />)}
+    <span class="b-tile">
+      {
+        phases.map((p) => (
+          <span class:list={['bt', p ? 'after' : 'before', layer(p)]}>
+            {p ? (
+              <svg viewBox="0 0 20 20" fill="none" class="ic-check"><path d="M4.5 10.5 8.1 14.1 15.5 6.1" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            ) : (
+              <svg viewBox="0 0 22 22" fill="none" class="ic-ghost">
+                <path d="M4.5 19v-9a6.5 6.5 0 0 1 13 0v9l-2.2-1.6L13 19l-2-1.6L9 19l-2.3-1.6L4.5 19Z" fill="#fff" />
+                <circle cx="8.6" cy="10" r="1.4" fill="#FF6B5A" />
+                <circle cx="13.4" cy="10" r="1.4" fill="#FF6B5A" />
+              </svg>
+            )}
+          </span>
+        ))
+      }
+    </span>
+    <p class:list={['b-t t2', story && 'sw']}>
+      {
+        phases.map((p) =>
+          p ? (
+            <span class={layer(p)}><b>3 zombies canceled.</b><br />You’re saving <em>$360/yr</em></span>
+          ) : (
+            <span class={layer(p)}><b>3 zombies</b> are costing you<br /><b>$360 a year.</b></span>
+          ),
+        )
+      }
+    </p>
+    <span class="btn">
+      <span class:list={['b-l', story && 'sw']}>
+        {
+          phases.map((p) => (
+            <span class={layer(p)}>
+              {p ? 'Done' : 'Cut all'}
+              {p ? <svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.3 4.7 8.5l4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg> : null}
+            </span>
+          ))
+        }
+      </span>
+    </span>
+  </div>
+
+  <p class:list={['z-head', story && 'sw']}>
+    {
+      phases.map((p) => (
+        <span class:list={['z-row', layer(p)]}>
+          <span class:list={['z-k', p ? 'after' : 'before']}><i></i>{p ? 'Zombies' : 'Zombie'} <span class="serif">{p ? 'canceled' : 'subs'}</span></span>
+          <span class="t2">{p ? 'Saving $29.97/mo' : '3 · $29.97/mo'}</span>
+        </span>
+      ))
+    }
+  </p>
+  <div class="list card" data-rows>
+    {
+      zombies.map((z) => (
+        <div class="row">
+          <span class="ic">
+            {phases.map((p) => <SubTile brand={z.b} size={40} state={p ? 'cancelled' : 'active'} class={layer(p)} />)}
+          </span>
+          <span class="r-t">
+            <span class:list={['r-n', story && 'sw']}>{phases.map((p) => <span class:list={[p ? 'after' : 'before', layer(p)]}>{z.n}</span>)}</span>
+            <span class:list={['r-s', story && 'sw']}>
+              {phases.map((p) => <span class:list={[p ? 'after' : 'before', layer(p)]}>{p ? `Canceled · saving ${z.p}/mo` : `Unused for ${z.idle} days`}</span>)}
+            </span>
+          </span>
+          <span class="r-v">
+            <b class:list={[story && 'sw']}>
+              {phases.map((p) => <span class:list={[p ? 'after strike' : 'before', layer(p)]}>{z.p}</span>)}
+            </b>
+            {phases.includes(0) && (
+              <span class:list={['meter', layer(0)]}>
+                <i style={`width:${z.meter}px`} />
+              </span>
+            )}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+
+  <TabBar active="subs" />
+</AppScreen>
+
+<style>
+  .head {
+    position: absolute;
+    left: 24px;
+    top: 62px;
+    width: 345px;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* 9 subscriptions · $1,042.56 per year */
+  .stats {
+    position: absolute;
+    left: 24px;
+    top: 378px;
+    width: 345px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 13px;
+  }
+  .st-l,
+  .st-r {
+    display: flex;
+    flex-direction: column;
+  }
+  .st-r {
+    align-items: flex-end;
+  }
+  .st-l b {
+    font-size: 52px;
+    line-height: 56px;
+    font-weight: 700;
+    letter-spacing: -2.08px;
+  }
+  .st-r b {
+    font-size: 40px;
+    line-height: 56px;
+    font-weight: 700;
+    letter-spacing: -1.6px;
+  }
+
+  /* zombie banner (coral) / canceled banner (mint) */
+  .banner {
+    position: absolute;
+    left: 24px;
+    top: 468px;
+    width: 345px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    overflow: hidden;
+    border-radius: 22px;
+  }
+  .banner > * {
+    position: relative;
+  }
+  /* coral (zombies) / mint (canceled) wash across the card */
+  .banner > .tint {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(255, 107, 90, 0.14) 0%, transparent 60%);
+  }
+  .banner > .tint.after {
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.16) 0%, transparent 60%);
+  }
+  .b-tile {
+    width: 42px;
+    height: 42px;
+    flex: none;
+  }
+  .bt {
+    position: absolute;
+    inset: 0;
+    border-radius: 13px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 50%), var(--ca-coral);
+    box-shadow:
+      inset 0 -3px 0 rgba(184, 56, 42, 0.8),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
+      0 6px 14px rgba(255, 107, 90, 0.4);
+  }
+  .bt.after {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 50%), #2fbf8a;
+    box-shadow:
+      inset 0 -3px 0 rgba(22, 128, 90, 0.8),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
+      0 6px 14px rgba(52, 211, 153, 0.4);
+  }
+  .ic-ghost {
+    position: absolute;
+    left: 10px;
+    top: 9px;
+    width: 22px;
+    height: 22px;
+  }
+  .ic-check {
+    position: absolute;
+    left: 11px;
+    top: 10px;
+    width: 20px;
+    height: 20px;
+  }
+  .b-t {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 19px;
+  }
+  .b-t b {
+    font-weight: 600;
+    color: var(--ca-text);
+  }
+  .b-t em {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ca-mint-text);
+  }
+  /* the button never shrinks or wraps: label + icon stay on one line */
+  .banner .btn {
+    flex: none;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 9px 14px 12px;
+    box-shadow: inset 0 -3px 0 var(--ca-btn-lip), 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  /* zombie list */
+  .z-head {
+    position: absolute;
+    left: 24px;
+    top: 556px;
+    width: 345px;
+    font-size: 13px;
+  }
+  .z-head.sw {
+    display: grid;
+  }
+  .z-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ic {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    flex: none;
+  }
+  .ic > :global(.tile) {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .r-n,
+  .r-s,
+  .b-t,
+  .st-l b,
+  .st-r b {
+    display: grid;
+  }
+  .r-v b {
+    display: grid;
+    justify-items: end;
+  }
+  /* each banner line stays on one line (both states share the cell in the story) */
+  .b-t > span {
+    white-space: nowrap;
+  }
+  .b-l {
+    display: inline-grid;
+    justify-items: center;
+  }
+  .b-l > span {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .b-l svg {
+    flex: none;
+  }
+  .b-l.sw > span {
+    justify-content: center;
+  }
+  .z-k {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.36px;
+  }
+  .z-k i {
+    align-self: center;
+    width: 7px;
+    height: 7px;
+    margin-right: 0;
+    border-radius: 50%;
+    background: var(--ca-coral);
+    box-shadow: 0 0 6px rgba(255, 107, 90, 0.8);
+  }
+  .z-k.after i {
+    background: var(--ca-mint);
+    box-shadow: 0 0 6px rgba(52, 211, 153, 0.8);
+  }
+  .z-k .serif {
+    font-size: 22px;
+    margin-left: -1px;
+  }
+  .list {
+    position: absolute;
+    left: 24px;
+    top: 595px;
+    width: 345px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 24px;
+  }
+  .row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .r-t {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-weight: 600;
+  }
+  .r-n {
+    font-size: 15px;
+    letter-spacing: -0.15px;
+  }
+  .r-s {
+    font-size: 12px;
+    color: var(--ca-coral-text);
+  }
+  .r-n .after {
+    color: color-mix(in srgb, var(--ca-text) 70%, transparent);
+  }
+  .r-s .after {
+    color: var(--ca-mint-text);
+  }
+  .r-v {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+  }
+  .r-v b {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .r-v b .after {
+    color: var(--ca-text-2);
+  }
+  /* static canceled: plain line-through; the story draws it with .strike::after */
+  :global(.ca:not([data-story])) .r-v b .after {
+    text-decoration: line-through;
+  }
+  .meter {
+    width: 48px;
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--ca-track);
+  }
+  .meter i {
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--ca-coral);
+  }
+</style>

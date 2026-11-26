@@ -72,7 +72,7 @@ const facts = [
     height: 560px;
     border-radius: var(--radius-section);
     overflow: hidden;
-    background: linear-gradient(155.7deg, #131a2e 0%, #0a0d17 71.43%);
+    background: linear-gradient(155.7deg, #16171b 0%, #0a0a0c 71.43%);
     box-shadow: var(--elevation-large);
     display: grid;
     place-items: center;
@@ -94,7 +94,7 @@ const facts = [
     width: 1300px;
     height: 596.69px;
     opacity: 0.8;
-    background: linear-gradient(90deg, #2e334d 0%, #252a42 50%, #353354 100%);
+    background: linear-gradient(90deg, #333438 0%, #2a2b2f 50%, #35363a 100%);
     mask-image: var(--mask);
     mask-size: 1300px 596.69px;
     mask-repeat: no-repeat;
@@ -141,13 +141,14 @@ const facts = [
     padding-inline: 24px;
   }
   .eyebrow {
-    font-size: 13px;
+    /* Inter Medium 14, sentence case, no tracking (DESIGN_SPEC §3).
+       The privacy panel is dark in both themes: dark-theme eyebrow grey. */
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
     font-weight: var(--fw-medium);
-    letter-spacing: 1px;
-    line-height: 16px;
-    text-transform: uppercase;
-    /* the privacy panel is dark in both themes: dark-theme muted grey (2026-11-14) */
-    color: #8a93b1;
+    letter-spacing: var(--tracking-eyebrow);
+    line-height: var(--text-eyebrow-lh);
+    color: #6e717b;
   }
   .title {
     margin-top: 16px;
@@ -155,13 +156,13 @@ const facts = [
     font-weight: var(--fw-semibold);
     line-height: 1.04;
     letter-spacing: -0.028em;
-    color: #eceef4;
+    color: #f2f2f2;
   }
   .lede {
     margin-top: 20px;
     font-size: var(--text-body);
     line-height: var(--text-body-lh);
-    color: #9aa3be;
+    color: #acafb9;
   }
   .card::after {
     content: '';
@@ -170,7 +171,7 @@ const facts = [
     border-radius: inherit;
     pointer-events: none;
     box-shadow:
-      inset 0 -3px 6px 0 rgba(28, 36, 70, 0.04),
+      inset 0 -3px 6px 0 rgba(0, 0, 0, 0.04),
       inset 0 1px 0 0 var(--hl-100);
   }
 

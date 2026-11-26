@@ -162,7 +162,7 @@ const midSparks = fallingTiles.map((t, i) => sparkAt(t.cx, t.cy, midBase(t, i), 
 const beamOff = (Math.max(pileEnd, ...midDrops.map((_, i) => midBase(mids[i], i) + glideMotion(mids[i].cy).t)) + 0.25).toFixed(2);
 // Per-tile bob timing — deterministic so SSR output is stable.
 const bob = (i: number) => `--bob-dur:${(5.2 + ((i * 7) % 6) * 0.5).toFixed(1)}s;--bob-delay:-${((i * 1.37) % 5).toFixed(2)}s;--bob-amp:${4 + (i % 3)}px`;
-// Dark theme: same wisps stroked #2e334d (navy, 2026-11-14 rebrand; was #334542).
+// Dark theme: same wisps stroked #333438 (navy, 2026-11-14 rebrand; was #334542).
 const wisps = [
   { src: wisp1, dark: wisp1d, style: 'left:-13.95px;width:1437.95px' },
   { src: wisp2, dark: wisp2d, style: 'left:0;width:1424px' },

@@ -1,8 +1,8 @@
 ---
 /**
  * Eyebrow + two-tone headline (ink line, grey line) + optional subtitle.
- * Figma: eyebrow 13/Semibold +1.8 tracking #4a3fd6; headline 48/Semibold
- * line-height 1.04, -0.96 tracking; second line #6b7391.
+ * Figma: eyebrow 13/Semibold +1.8 tracking #1f63e0; headline 48/Semibold
+ * line-height 1.04, -0.96 tracking; second line #6e717b.
  */
 interface Props {
   eyebrow?: string;
@@ -52,13 +52,13 @@ const { eyebrow, line1, line2, inline = false, align = 'left', as: Tag = 'h2', i
     text-align: center;
   }
   .eyebrow {
-    font-size: 13px;
+    /* Inter Medium 14, sentence case, no tracking (DESIGN_SPEC §3) */
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
     font-weight: var(--fw-medium);
-    letter-spacing: 1px;
-    line-height: 16px;
-    text-transform: uppercase;
-    /* neutral grey, not brand: less blue across the page (2026-11-14) */
-    color: var(--color-ink-3);
+    letter-spacing: var(--tracking-eyebrow);
+    line-height: var(--text-eyebrow-lh);
+    color: var(--color-eyebrow);
     margin-bottom: 16px;
   }
   .title {

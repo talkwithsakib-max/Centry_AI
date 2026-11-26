@@ -1,3 +1,3 @@
-/* Fonts now load from Google Fonts in layouts/BaseLayout.astro (2026-11-14):
-   Geist (headings + body), Geist Mono (zombie scores / figures),
-   Instrument Serif Italic (only the hero H1 accent word). */
+/* Fonts load from Google Fonts in layouts/BaseLayout.astro (Nov 2026 redesign):
+   Plus Jakarta Sans 300/500/600 (headings, big numbers), Inter 400/500/600 (UI + body),
+   JetBrains Mono (small figure labels only). Geist and Instrument Serif removed. */

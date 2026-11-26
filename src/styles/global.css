@@ -68,6 +68,15 @@ h4 {
   font-weight: inherit;
   font-size: inherit;
 }
+/* Headings: Plus Jakarta Sans (DESIGN_SPEC §3); body/UI stays Inter */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
 
 /* ---------- Page ---------- */
 .page {
@@ -185,7 +194,7 @@ h4 {
 /* 2026-11-14 rebrand: dark smoke tinted navy (was green-grey #334542 / #293838 / #334047),
    matching the WebGL tint in scripts/smoke.ts */
 .dark-smoke {
-  background: linear-gradient(90deg, #2e334d 0%, #252a42 50%, #353354 100%);
+  background: linear-gradient(90deg, #333438 0%, #2a2b2f 50%, #35363a 100%);
   -webkit-mask: var(--mask) center / cover no-repeat;
   mask: var(--mask) center / cover no-repeat;
 }
@@ -199,7 +208,7 @@ h4 {
 html:root[data-theme='dark'] .cine {
   background:
     radial-gradient(70% 42% at 50% 0%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 50%, rgba(255, 255, 255, 0) 100%),
-    linear-gradient(180deg, #0c1120 0%, #0a0d17 100%);
+    linear-gradient(180deg, #0b0c0e 0%, #0a0a0c 100%);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.07),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
@@ -274,7 +283,7 @@ html:not(.fx) .fx-loop {
      in dark they use the navy tint from smoke.ts, so they are not rotated.
    - .dark-smoke mask layers use the navy gradient above, not rotated. */
 :root {
-  --tex-indigo: grayscale(1) sepia(1) saturate(5) hue-rotate(196deg);
+  --tex-indigo: grayscale(1) sepia(1) saturate(5) hue-rotate(178deg); /* re-tinted to brand azure (Nov 2026) */
 }
 img[src*='smoke'],
 img[src*='mist'],
