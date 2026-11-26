@@ -163,6 +163,13 @@
   --app-success: #5ee0a8;
   --app-success-soft: rgba(94, 224, 168, 0.12);
   --app-brand: linear-gradient(135deg, #7dd8ff 0%, #2f7bff 100%);
+  /* card base + vortex / card accents (§6): sky, teal, rose, coral, amber */
+  --app-card: #0e0e10;
+  --app-sky: #7dd8ff;
+  --app-teal: #14c2b3;
+  --app-rose: #ff3d8c;
+  --app-coral: #ff6b59;
+  --app-amber: #ffb861;
   --app-top-shade: linear-gradient(
     180deg,
     #202125 0%,

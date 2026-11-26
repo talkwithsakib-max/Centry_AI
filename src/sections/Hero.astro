@@ -1,6 +1,9 @@
 ---
 /**
- * Figma "Hero" (378:1587) + the floating "iPhone (realistic)" (420:2457).
+ * Figma "Hero" — Light 1338:33315 / Dark 1113:5768 (Nov 2026 redesign, DESIGN_SPEC §10 #1)
+ * + the floating "iPhone (realistic)".
+ * Colours come from tokens.css only: page background, hero H1 ink gradient,
+ * cool / warm glows (§5, clipped by the card), store badges (§4).
  *
  * ≥1024px: the 1424×1008 card is rendered at design size and scaled as one
  * unit (--hs) so the composition is exact. The phone sits outside the card and
@@ -14,7 +17,7 @@
 import Navbar from '../components/nav/Navbar.astro';
 import StoreBadge from '../components/ui/StoreBadge.astro';
 import IPhone from '../components/devices/IPhone.astro';
-import HomeScreen from '../components/screens/centry/HomeScreen.astro';
+import AppHome from '../components/screens/app/AppHome.astro';
 import SubTile from '../components/brand/SubTile.astro';
 import CancelBadge from '../components/brand/CancelBadge.astro';
 import HeroScene from './HeroScene.astro';
@@ -22,13 +25,22 @@ import HeroScene from './HeroScene.astro';
 
 <section class="hero-wrap" data-hero data-motion="running" aria-labelledby="hero-title">
   <div class="hero-card">
+    <!-- Glows (DESIGN_SPEC §5): solid token colour × radial alpha ramp, clipped by the card.
+         Light: cool wash at the top + cool left of the phone, warm right of it.
+         Dark: no cool glow — warm amber either side of the phone. -->
+    <div class="glows" aria-hidden="true">
+      <span class="glow g-top only-light"></span>
+      <span class="glow g-cool-l only-light"></span>
+      <span class="glow g-warm-r"></span>
+      <span class="glow g-warm-l only-dark"></span>
+    </div>
     <div class="stage">
       <HeroScene />
     </div>
 
     <div class="copy-layer">
       <div class="copy">
-        <h1 id="hero-title" class="title"><em class="accent">Forgotten</em> subscriptions?<br />Never again.</h1>
+        <h1 id="hero-title" class="title">Forgotten subscriptions?<br />Never again.</h1>
         <p class="lede">
           CentryAI scans your Gmail or iCloud inbox, finds every<br class="br-lg" /> subscription you’re paying for, and
           tells you which ones to cut.
@@ -46,17 +58,18 @@ import HeroScene from './HeroScene.astro';
   </div>
 
   <div class="phone">
-    <IPhone label="CentryAI home screen showing $86.94 spent this month and subscriptions renewing soon">
-      <HomeScreen />
+    <IPhone label="CentryAI home screen: $86.94 spent this month, 8 active subscriptions and 3 zombies, Netflix renewing in 4 days">
+      <AppHome />
     </IPhone>
-    <!-- Two icons on the phone's top corners (user, 2026-11-12): left active,
-         right cancelled. They drop in with the load intro, then float. -->
+    <!-- Two icons on the phone's top corners: left active (Netflix), right a
+         cancelled zombie (Headspace — no HBO Max / Prime Video, DESIGN_SPEC §10).
+         They drop in with the load intro, then float. -->
     <div class="corner-icons" aria-hidden="true">
       <span class="ci ci-l" style="--bob-dur:5.6s;--bob-delay:-1.2s">
         <SubTile brand="netflix" size={64} class="tile" style="--rot:-14deg" />
       </span>
       <span class="ci ci-r" style="--bob-dur:6.2s;--bob-delay:-3.1s">
-        <SubTile brand="hbo-max" state="cancelled" size={64} class="tile" style="--rot:16deg" />
+        <SubTile brand="headspace" state="cancelled" size={64} class="tile" style="--rot:16deg" />
         <CancelBadge class="badge" />
       </span>
     </div>
@@ -87,7 +100,55 @@ import HeroScene from './HeroScene.astro';
     height: calc(1008px * var(--hs));
     border-radius: 24px;
     overflow: hidden;
-    background: linear-gradient(180deg, #ebf1f8 0%, #f1f5fa 20%, var(--color-page) 33%, var(--color-page) 100%); /* 60/30/10: calmer lavender top (was #e4eefb / #eef4fb) */
+    background: var(--color-page);
+    isolation: isolate;
+  }
+  /* ---- Glows (§5) — positioned in the 1424px design space, scaled with --hs ---- */
+  .glows {
+    position: absolute;
+    left: calc(50% - 712px * var(--hs));
+    top: 0;
+    width: 1424px;
+    height: 1008px;
+    transform: scale(var(--hs));
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+  .glow {
+    position: absolute;
+    background: var(--glow-cool);
+  }
+  .g-top {
+    left: 120px;
+    top: -360px;
+    width: 1500px;
+    height: 640px;
+  }
+  .g-cool-l {
+    left: 20px;
+    top: 420px;
+    width: 760px;
+    height: 620px;
+  }
+  .g-warm-r,
+  .g-warm-l {
+    background: var(--glow-warm);
+  }
+  .g-warm-r {
+    left: 620px;
+    top: 470px;
+    width: 700px;
+    height: 560px;
+  }
+  .g-warm-l {
+    left: 120px;
+    top: 470px;
+    width: 680px;
+    height: 560px;
+  }
+  /* dark: the warm amber is a low ember, not a light leak */
+  :global([data-theme='dark']) .glow {
+    opacity: 0.55;
   }
   .stage,
   .copy-layer {
@@ -99,19 +160,7 @@ import HeroScene from './HeroScene.astro';
     transform: scale(var(--hs));
     transform-origin: 0 0;
   }
-  /* Dark (Figma "Home 2 — Dark" hero fill) */
-  /* Dark: no grey wash — the hero sits on the clean black page (user, 2026-11-11) */
-  /* Dark (2026-11-14): the light hero's soft lavender top, in indigo — a smooth glow
-     from the top centre that fades into the page well above the tile pile */
-  :global([data-theme='dark']) .hero-card {
-    background:
-      /* 60/30/10: a quieter indigo top (was #2b2c30 / #1d1e22 / #15161a) */
-      radial-gradient(120% 55% at 50% 0%, #222327 0%, #18191d 30%, rgba(15, 16, 20, 0) 70%),
-      linear-gradient(180deg, #131418 0%, #0d0e12 45%, var(--color-page) 70%);
-  }
-  :global([data-theme='dark']) .title {
-    color: var(--color-ink-1);
-  }
+  /* Dark: page #060606; the grey smoke (HeroScene) and warm glows carry the atmosphere */
   .copy-layer {
     pointer-events: none;
   }
@@ -135,18 +184,27 @@ import HeroScene from './HeroScene.astro';
     gap: 24px;
     text-align: center;
   }
+  /* Hero H1 — Plus Jakarta Sans SemiBold 64/68, −3.5%, ink gradient top→bottom (§2–§3) */
   .title {
-    font-size: 64px;
-    font-weight: 600;
-    line-height: 1.06;
-    letter-spacing: -0.03em;
+    font-family: var(--font-heading);
+    font-size: var(--text-h1);
+    font-weight: var(--fw-semibold);
+    line-height: var(--text-h1-lh);
+    letter-spacing: var(--tracking-h1);
     color: var(--color-ink);
+    background: var(--gradient-hero-ink);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
     white-space: nowrap;
+    padding-bottom: 0.06em; /* keep descenders inside the clipped gradient */
   }
+  /* Lede — Inter Regular 21/27, Ink 2 */
   .lede {
-    font-size: 21px;
-    line-height: 1.3;
-    color: var(--color-ink-soft);
+    font-family: var(--font-sans);
+    font-size: var(--text-lede);
+    line-height: var(--text-lede-lh);
+    color: var(--color-ink-2);
     white-space: nowrap;
   }
   .cta {
@@ -161,9 +219,18 @@ import HeroScene from './HeroScene.astro';
     gap: 12px;
     align-items: center;
   }
+  /* Store badges in the hero: h54 pills (DESIGN_SPEC §4); colours from tokens */
+  .badges :global(.badge) {
+    box-sizing: border-box;
+    height: calc(54px * var(--s));
+    padding-block: 0;
+    padding-inline: calc(14px * var(--s)) calc(20px * var(--s));
+    border-radius: var(--radius-pill);
+  }
   .fine {
+    font-family: var(--font-sans);
     font-size: 12px;
-    color: var(--color-ink-soft);
+    color: var(--color-ink-3);
     white-space: pre;
   }
 
@@ -282,6 +349,14 @@ import HeroScene from './HeroScene.astro';
       transform: translateX(-50%) scale(var(--band-scale));
       transform-origin: 50% 100%;
     }
+    /* glows follow the pile band */
+    .glows {
+      top: auto;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) scale(var(--band-scale));
+      transform-origin: 50% 100%;
+    }
     /* Floating stage tiles are replaced by the edge set below */
     .stage :global(.active) {
       display: none;
@@ -308,11 +383,12 @@ import HeroScene from './HeroScene.astro';
     }
     .title {
       font-size: clamp(38px, 6.4vw, 56px);
-      line-height: 1.02;
+      line-height: 1.06;
       white-space: normal;
     }
     .lede {
       font-size: clamp(17px, 2.5vw, 20px);
+      line-height: 1.3;
       white-space: normal;
       max-width: 600px;
     }
@@ -389,16 +465,4 @@ import HeroScene from './HeroScene.astro';
   :global([data-motion='paused']) .edge {
     animation-play-state: paused;
   }
-
-  /* Nov 2026: no serif-italic accent words — the accent word matches the rest of the H1 */
-  .accent {
-    font-family: inherit;
-    font-style: normal;
-    font-weight: inherit;
-    letter-spacing: inherit;
-  }
 </style>
-
-
-
-

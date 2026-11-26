@@ -1,0 +1,546 @@
+---
+/**
+ * Figma "App / Home" (component 1249:6100, ring hero v2) — the dark app Home screen
+ * shown in the hero phone (instance 1346:8829). Laid out at the IPhone slot's
+ * 281 × 609.3 screen size, so Figma instance coordinates are used directly.
+ *
+ * Sample data follows DESIGN_SPEC §7: $86.94/mo, 8 subscriptions (5 active + 3 zombies),
+ * Netflix $15.49 renews in 4 days (today = 24 Nov), Headspace $12.99 renews Nov 30,
+ * zombies cost $359.76/yr.
+ * Colours: app tokens from tokens.css only (§2 "Colour roles", §6 vortex accents).
+ * Raster assets are Figma renders of the design's own layers (assets/app-home/).
+ */
+import SubTile from '../../brand/SubTile.astro';
+import CentryMark from '../../brand/CentryMark.astro';
+import dotsHealthy from '../../../assets/app-home/dots-healthy.png';
+import dotsZombie from '../../../assets/app-home/dots-zombie-arc.png';
+import dotActive from '../../../assets/app-home/dot-active.png';
+import dotZombie from '../../../assets/app-home/dot-zombie.png';
+import chevron from '../../../assets/app-home/chevron.png';
+import tabHome from '../../../assets/app-home/tab-home.png';
+import tabAnalytics from '../../../assets/app-home/tab-analytics.png';
+import tabCalendar from '../../../assets/app-home/tab-calendar.png';
+import tabSettings from '../../../assets/app-home/tab-settings.png';
+import btnAdd from '../../../assets/app-home/btn-add.png';
+import statusIcons from '../../../assets/app-home/status-icons.png';
+import btnBell from '../../../assets/app-home/btn-notifications.png';
+
+const cards = [
+  { cls: 'side warm', x: -157.66, brand: 'headspace', name: 'Headspace', price: '$12.99', note: 'Renews Nov 30, not opened in 91 days' },
+  { cls: 'main rose', x: 43.97, brand: 'netflix', name: 'Netflix', price: '$15.49', note: 'Renews in 4 days' },
+  { cls: 'side teal', x: 245.61, brand: 'spotify', name: 'Spotify', price: '$10.99', note: 'Renews in 7 days' },
+] as const;
+const tabs = [
+  { x: 4.29, icon: tabHome, label: 'Home', on: true },
+  { x: 52.91, icon: tabAnalytics, label: 'Analytics' },
+  { x: 147.29, icon: tabCalendar, label: 'Calendar' },
+  { x: 195.91, icon: tabSettings, label: 'Settings' },
+];
+---
+
+<div class="ah" aria-hidden="true">
+  <span class="shade"></span>
+
+  <!-- dot ring: healthy dots + zombie arc, total in the middle -->
+  <div class="ring">
+    <img class="dots" src={dotsHealthy.src} alt="" />
+    <img class="dots" src={dotsZombie.src} alt="" />
+    <p class="total"><span class="dim">$</span>86<span class="cents">.94</span></p>
+    <p class="caption">spent this month</p>
+    <span class="legend">
+      <span class="lg"><img class="ld" src={dotActive.src} alt="" />8 active</span>
+      <span class="lg"><span class="ld-wrap"><img src={dotZombie.src} alt="" /></span>3 zombies</span>
+    </span>
+  </div>
+
+  <!-- subscription carousel -->
+  <div class="carousel">
+    <span class="rose-glow"></span>
+    {
+      cards.map((c) => (
+        <div class:list={['card', c.cls]} style={`left:${c.x}px`}>
+          <SubTile brand={c.brand} size={21.45} class="ctile" />
+          <p class="cname">{c.name}</p>
+          <p class="cprice">
+            {c.price}
+            <span> /mo</span>
+          </p>
+          <p class="cnote">{c.note}</p>
+        </div>
+      ))
+    }
+  </div>
+  <span class="pager">
+    <i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i>
+  </span>
+
+  <!-- zombie review row -->
+  <div class="zrow">
+    <span class="ztiles">
+      <SubTile brand="midjourney" size={21.45} class="zt" style="left:0" />
+      <SubTile brand="duolingo" size={21.45} class="zt" style="left:11.44px" />
+      <SubTile brand="headspace" size={21.45} class="zt" style="left:22.88px" />
+    </span>
+    <p class="zt1">Review 3 zombies</p>
+    <p class="zt2">Save up to $359.76 a year</p>
+    <img class="chev" src={chevron.src} alt="" />
+  </div>
+
+  <span class="scrim-b"></span>
+  <nav class="tabbar">
+    {
+      tabs.map((t) => (
+        <span class:list={['tab', t.on && 'on']} style={`left:${t.x}px`}>
+          {t.on && <span class="ind"></span>}
+          <img src={t.icon.src} alt="" />
+          <span class="tl">{t.label}</span>
+        </span>
+      ))
+    }
+    <img class="add" src={btnAdd.src} alt="" />
+  </nav>
+  <span class="home-ind"></span>
+
+  <span class="scrim-t"></span>
+  <span class="time">9:41</span>
+  <img class="status" src={statusIcons.src} alt="" />
+  <span class="brand">
+    <CentryMark size={17.16} />
+    <span class="word">CentryAI</span>
+  </span>
+  <img class="bell" src={btnBell.src} alt="" />
+</div>
+
+<style>
+  .ah {
+    position: absolute;
+    inset: 0;
+    width: 281px;
+    height: 609.3px;
+    overflow: hidden;
+    background: var(--app-bg);
+    color: var(--app-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .ah > *,
+  .ah p {
+    position: absolute;
+    margin: 0;
+  }
+  .ah img {
+    display: block;
+    max-width: none;
+  }
+  /* neutral top shade (DESIGN_SPEC §6) */
+  .shade {
+    left: 0;
+    top: 0;
+    width: 281px;
+    height: 271.7px;
+    background: var(--app-top-shade);
+  }
+
+  /* ---- dot ring ---- */
+  .ring {
+    left: 46.12px;
+    top: 74.36px;
+    width: 188.76px;
+    height: 188.76px;
+  }
+  .ring .dots {
+    position: absolute;
+    inset: 0;
+    width: 188.76px;
+    height: 188.76px;
+  }
+  .ring p {
+    position: absolute;
+    white-space: nowrap;
+  }
+  .total {
+    left: 52.2px;
+    top: 56.49px;
+    font-size: 31.46px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: -0.94px;
+    line-height: normal;
+    color: var(--app-text);
+  }
+  .total .dim {
+    color: var(--app-text-2);
+  }
+  .total .cents {
+    font-size: 17.16px;
+    color: var(--app-text-2);
+  }
+  .caption {
+    left: 56.49px;
+    top: 95.81px;
+    font-size: 9.3px;
+    font-weight: var(--fw-medium);
+    color: var(--app-text-2);
+  }
+  .legend {
+    position: absolute;
+    left: 40.76px;
+    top: 114.4px;
+    display: flex;
+    gap: 7.15px;
+    align-items: center;
+    padding: 3.58px 7.15px 3.58px 5.72px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--app-primary) 6%, transparent);
+    box-shadow: inset 0 0 0 0.715px color-mix(in srgb, var(--app-primary) 8%, transparent);
+  }
+  .lg {
+    display: flex;
+    gap: 4.29px;
+    align-items: center;
+    font-size: 7.87px;
+    font-weight: var(--fw-medium);
+    line-height: normal;
+    color: color-mix(in srgb, var(--app-text) 88%, transparent);
+    white-space: nowrap;
+  }
+  .ld {
+    width: 4.29px;
+    height: 4.29px;
+  }
+  .ld-wrap {
+    position: relative;
+    width: 4.29px;
+    height: 4.29px;
+    flex: none;
+  }
+  /* zombie dot carries its glow: the render is 1.67× the dot each side (Figma inset −83.33%) */
+  .ld-wrap img {
+    position: absolute;
+    inset: -83.33%;
+    width: calc(100% * 2.6667);
+    height: calc(100% * 2.6667);
+  }
+
+  /* ---- carousel ---- */
+  .carousel {
+    left: 0;
+    top: 283.15px;
+    width: 281px;
+    height: 194.48px;
+    overflow: hidden;
+  }
+  .rose-glow {
+    position: absolute;
+    left: 58.27px;
+    top: 140.14px;
+    width: 164.45px;
+    height: 42.9px;
+    border-radius: 21.45px;
+    background: color-mix(in srgb, var(--app-rose) 40%, transparent);
+    filter: blur(10.7px);
+  }
+  .card {
+    --tone: var(--app-rose);
+    position: absolute;
+    top: 8.58px;
+    width: 193.05px;
+    height: 165.88px;
+    border-radius: 20.02px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 0.715px color-mix(in srgb, var(--app-primary) 14%, transparent);
+    /* Figma: radial bloom from below the card bottom — pale core → accent → fade */
+    background:
+      radial-gradient(
+        183.4px 129.4px at 106.18px 179.15px,
+        color-mix(in srgb, var(--tone) 45%, var(--app-primary)) 0%,
+        color-mix(in srgb, var(--tone) 70%, var(--app-primary)) 8%,
+        color-mix(in srgb, var(--tone) 85%, var(--app-primary)) 16%,
+        color-mix(in srgb, var(--tone) 95%, transparent) 38%,
+        color-mix(in srgb, color-mix(in srgb, var(--tone) 74%, var(--app-card)) 70%, transparent) 52%,
+        color-mix(in srgb, color-mix(in srgb, var(--tone) 48%, var(--app-card)) 45%, transparent) 66%,
+        color-mix(in srgb, color-mix(in srgb, var(--tone) 27%, var(--app-card)) 22%, transparent) 83%,
+        transparent 100%
+      ),
+      var(--app-card);
+  }
+  .card.side {
+    opacity: 0.55;
+  }
+  .card.teal {
+    --tone: var(--app-teal);
+  }
+  /* Headspace (zombie): amber core → coral → deep rose, plus a coral corner glow */
+  .card.warm {
+    background:
+      radial-gradient(115.8px 82.9px at 173.75px 33.18px, color-mix(in srgb, var(--app-coral) 25%, transparent), transparent),
+      radial-gradient(
+        183.4px 129.4px at 106.18px 179.15px,
+        color-mix(in srgb, var(--app-amber) 45%, var(--app-primary)) 0%,
+        color-mix(in srgb, var(--app-amber) 70%, var(--app-primary)) 8%,
+        var(--app-amber) 16%,
+        color-mix(in srgb, color-mix(in srgb, var(--app-amber) 50%, var(--app-coral)) 97%, transparent) 27%,
+        color-mix(in srgb, var(--app-coral) 95%, transparent) 38%,
+        color-mix(in srgb, color-mix(in srgb, var(--app-coral) 75%, var(--app-card)) 75%, transparent) 52%,
+        color-mix(in srgb, color-mix(in srgb, var(--app-coral) 55%, var(--app-card)) 55%, transparent) 66%,
+        color-mix(in srgb, color-mix(in srgb, var(--app-coral) 35%, var(--app-card)) 27%, transparent) 83%,
+        transparent 100%
+      ),
+      var(--app-card);
+  }
+  .card :global(.ctile) {
+    position: absolute;
+    left: 12.16px;
+    top: 12.16px;
+  }
+  .cname {
+    left: 40.76px;
+    top: 16.45px;
+    font-size: 10.73px;
+    font-weight: var(--fw-semibold);
+    line-height: normal;
+    color: var(--app-text);
+    white-space: nowrap;
+  }
+  .cprice {
+    left: 12.16px;
+    top: 103.68px;
+    font-size: 28.6px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: -0.86px;
+    line-height: normal;
+    color: var(--app-primary);
+    white-space: nowrap;
+  }
+  .cprice span {
+    font-size: 10.73px;
+    font-weight: var(--fw-medium);
+    letter-spacing: 0;
+    color: color-mix(in srgb, var(--app-primary) 70%, transparent);
+  }
+  .cnote {
+    left: 13.59px;
+    top: 139.43px;
+    font-size: 9.3px;
+    font-weight: var(--fw-medium);
+    line-height: normal;
+    white-space: nowrap;
+    color: color-mix(in srgb, color-mix(in srgb, var(--tone) 12%, var(--app-primary)) 85%, transparent);
+  }
+  .card.warm .cnote {
+    color: color-mix(in srgb, color-mix(in srgb, var(--app-coral) 12%, var(--app-primary)) 85%, transparent);
+  }
+
+  .pager {
+    left: 109.75px;
+    top: 464.76px;
+    display: flex;
+    gap: 3.58px;
+    align-items: center;
+  }
+  .pager i {
+    width: 3.58px;
+    height: 3.58px;
+    border-radius: 2.15px;
+    background: color-mix(in srgb, var(--app-primary) 22%, transparent);
+  }
+  .pager i.on {
+    width: 11.44px;
+    background: color-mix(in srgb, var(--app-primary) 90%, transparent);
+  }
+
+  /* ---- zombie row ---- */
+  .zrow {
+    left: 11.44px;
+    top: 482.63px;
+    width: 258.12px;
+    height: 48.62px;
+    border-radius: 11.44px;
+    overflow: hidden;
+    background: var(--app-elevated);
+  }
+  .ztiles {
+    position: absolute;
+    left: 10.01px;
+    top: 13.59px;
+    width: 45.76px;
+    height: 21.45px;
+  }
+  .ztiles :global(.zt) {
+    position: absolute;
+    top: 0;
+    filter: drop-shadow(-1.43px 0 0 var(--app-elevated));
+  }
+  .zt1 {
+    left: 62.92px;
+    top: 10.73px;
+    font-size: 11.44px;
+    font-weight: var(--fw-medium);
+    letter-spacing: -0.11px;
+    line-height: normal;
+    color: var(--app-text);
+    white-space: nowrap;
+  }
+  .zt2 {
+    left: 62.92px;
+    top: 26.46px;
+    font-size: 9.3px;
+    line-height: normal;
+    color: var(--app-text-2);
+    white-space: nowrap;
+  }
+  .chev {
+    position: absolute;
+    left: 240.39px;
+    top: 20.17px;
+    width: 4.72px;
+    height: 8.29px;
+  }
+
+  /* ---- bottom: scrim, tab bar, home indicator ---- */
+  .scrim-b {
+    left: 0;
+    top: 487.64px;
+    width: 281px;
+    height: 121.55px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      color-mix(in srgb, var(--app-bg) 45%, transparent) 45%,
+      color-mix(in srgb, var(--app-bg) 95%, transparent) 100%
+    );
+    backdrop-filter: blur(8.58px);
+    -webkit-backdrop-filter: blur(8.58px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
+  }
+  .tabbar {
+    left: 17.16px;
+    top: 544.84px;
+    width: 247.39px;
+    height: 47.19px;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--app-elevated) 88%, transparent) 0%,
+      color-mix(in srgb, var(--app-surface) 92%, transparent) 100%
+    );
+    box-shadow:
+      inset 0 0 0 0.715px color-mix(in srgb, var(--app-primary) 14%, transparent),
+      0 1.43px 4.29px 0 color-mix(in srgb, var(--app-bg) 40%, transparent),
+      0 11.44px 28.6px -5.72px color-mix(in srgb, var(--app-bg) 60%, transparent);
+    backdrop-filter: blur(8.58px);
+    -webkit-backdrop-filter: blur(8.58px);
+  }
+  .tab {
+    position: absolute;
+    top: 4.29px;
+    width: 45.76px;
+    height: 37.18px;
+  }
+  .tab .ind {
+    position: absolute;
+    left: 5.72px;
+    top: 2.15px;
+    width: 34.32px;
+    height: 21.45px;
+    border-radius: 10.73px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--app-primary) 13%, transparent),
+      color-mix(in srgb, var(--app-primary) 6%, transparent)
+    );
+    box-shadow: inset 0 0 0 0.715px color-mix(in srgb, var(--app-primary) 16%, transparent);
+  }
+  .tab img {
+    position: absolute;
+    left: 15.02px;
+    top: 5.01px;
+    width: 15.73px;
+    height: 15.73px;
+  }
+  .tl {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 25.74px;
+    text-align: center;
+    font-size: 7.87px;
+    font-weight: var(--fw-medium);
+    letter-spacing: 0.04px;
+    line-height: normal;
+    color: var(--app-text-2);
+  }
+  .tab.on .tl {
+    font-weight: var(--fw-semibold);
+    color: var(--app-text);
+  }
+  /* "+" primary button: render includes its shadow (Figma inset −16.67% −25% −33.33% −25%) */
+  .add {
+    position: absolute;
+    left: calc(105.82px - 34.32px * 0.25);
+    top: calc(5.72px - 34.32px * 0.1667);
+    width: calc(34.32px * 1.5);
+    height: calc(34.32px * 1.5);
+    object-fit: contain;
+    object-position: 50% 0;
+  }
+  .home-ind {
+    left: 92.59px;
+    top: 599.18px;
+    width: 95.81px;
+    height: 3.58px;
+    border-radius: 2.15px;
+    background: color-mix(in srgb, var(--app-text) 45%, transparent);
+  }
+
+  /* ---- top: scrim, status bar, header ---- */
+  .scrim-t {
+    left: 0;
+    top: 0;
+    width: 281px;
+    height: 88.66px;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--app-bg) 92%, transparent) 0%,
+      color-mix(in srgb, var(--app-bg) 37%, transparent) 55%,
+      transparent 100%
+    );
+  }
+  .time {
+    left: 27.17px;
+    top: 12.16px;
+    font-size: 12.16px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: -0.12px;
+    line-height: normal;
+    color: var(--app-text);
+  }
+  .status {
+    left: 208.78px;
+    top: 15.02px;
+    width: 55.77px;
+    height: 9.3px;
+  }
+  .brand {
+    left: 14.3px;
+    top: 47.19px;
+    display: flex;
+    align-items: center;
+    gap: 4.5px;
+    height: 17.16px;
+  }
+  .word {
+    font-size: 12.87px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: -0.26px;
+    line-height: normal;
+    color: var(--app-text);
+  }
+  .bell {
+    left: 240.96px;
+    top: 41.47px;
+    width: 28.6px;
+    height: 28.6px;
+  }
+</style>
