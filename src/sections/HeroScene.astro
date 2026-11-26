@@ -195,6 +195,15 @@ const wisps = [
   <!-- animated smoke (WebGL, scripts/smoke.ts); replaces the two layers above once drawing -->
   <canvas class="mist smoke-gl" data-smoke data-tint="light" data-box="1504,1088" data-src={mist.src}></canvas>
 
+  <!-- Glows — exact Figma layers (Light 1338:33315 / Dark 1113:5768): "glow / slash lights"
+       (top spotlight, warm corner, cool flare left) + "phone-glow (landing warm + cool)".
+       Each = solid colour × radial alpha mask 1 → .45 @35% → .12 @70% → 0 (scaled by --m). -->
+  <span class="glow g-top"></span>
+  <span class="glow g-corner"></span>
+  <span class="glow g-flare"></span>
+  <span class="glow g-phone-r"></span>
+  <span class="glow g-phone-l"></span>
+
   <!-- Scan beam (back) -->
   <div class="beam">
     <span class="wake"></span>
@@ -1011,6 +1020,74 @@ const wisps = [
     .scene .mist {
       display: none !important;
     }
+  }
+  /* ---- Glows (Figma "glow / slash lights" + "phone-glow (landing warm + cool)") ----
+     Centres / radii are Figma's radial mask gradientTransforms solved into the 1424×1008
+     card space; colours are the §5 tokens (--glow-cool-rgb is #2F7BFF light / #DEE8FF dark). */
+  /* defaults on .glow alone (same specificity as .g-*, which come later and win) */
+  .glow {
+    --c: var(--glow-cool-rgb);
+    --m: 1;
+    left: calc(-1 * var(--b));
+    top: 0;
+    width: calc(1424px + 2 * var(--b));
+    height: 1008px;
+    pointer-events: none;
+    background: radial-gradient(
+      var(--rx) var(--ry) at calc(var(--cx) + var(--b)) var(--cy),
+      rgb(var(--c) / calc(var(--a) * var(--m))) 0%,
+      rgb(var(--c) / calc(var(--a) * var(--m) * 0.45)) 35%,
+      rgb(var(--c) / calc(var(--a) * var(--m) * 0.12)) 70%,
+      rgb(var(--c) / 0) 100%
+    );
+  }
+  /* top spotlight — fill 14%, mask peak .9 */
+  .g-top {
+    --a: 0.14;
+    --m: 0.9;
+    --cx: 712px;
+    --cy: -59.8px;
+    --rx: 620.2px;
+    --ry: 360px;
+  }
+  /* warm corner — light: cool 16% · dark: warm 16% */
+  .g-corner {
+    --a: 0.16;
+    --cx: 1300.1px;
+    --cy: 39.8px;
+    --rx: 379.9px;
+    --ry: 280px;
+  }
+  :global([data-theme='dark']) .g-corner {
+    --c: var(--glow-warm-rgb);
+  }
+  /* cool flare left — fill 6%, mask peak .7 */
+  .g-flare {
+    --a: 0.06;
+    --m: 0.7;
+    --cx: 120px;
+    --cy: 140px;
+    --rx: 300px;
+    --ry: 200px;
+  }
+  /* phone glows — 660×600 ellipse masks, fill 45%: right warm (both themes);
+     left cool in light, warm in dark */
+  .g-phone-r,
+  .g-phone-l {
+    --a: 0.45;
+    --cy: 865.5px;
+    --rx: 330px;
+    --ry: 300px;
+  }
+  .g-phone-r {
+    --c: var(--glow-warm-rgb);
+    --cx: 792px;
+  }
+  .g-phone-l {
+    --cx: 632px;
+  }
+  :global([data-theme='dark']) .g-phone-l {
+    --c: var(--glow-warm-rgb);
   }
 </style>
 

@@ -3,7 +3,7 @@
  * Figma "Hero" — Light 1338:33315 / Dark 1113:5768 (Nov 2026 redesign, DESIGN_SPEC §10 #1)
  * + the floating "iPhone (realistic)".
  * Colours come from tokens.css only: page background, hero H1 ink gradient,
- * cool / warm glows (§5, clipped by the card), store badges (§4).
+ * glows (HeroScene, exact Figma layers), store badges (§4).
  *
  * ≥1024px: the 1424×1008 card is rendered at design size and scaled as one
  * unit (--hs) so the composition is exact. The phone sits outside the card and
@@ -25,15 +25,6 @@ import HeroScene from './HeroScene.astro';
 
 <section class="hero-wrap" data-hero data-motion="running" aria-labelledby="hero-title">
   <div class="hero-card">
-    <!-- Glows (DESIGN_SPEC §5): solid token colour × radial alpha ramp, clipped by the card.
-         Light: cool wash at the top + cool left of the phone, warm right of it.
-         Dark: no cool glow — warm amber either side of the phone. -->
-    <div class="glows" aria-hidden="true">
-      <span class="glow g-top only-light"></span>
-      <span class="glow g-cool-l only-light"></span>
-      <span class="glow g-warm-r"></span>
-      <span class="glow g-warm-l only-dark"></span>
-    </div>
     <div class="stage">
       <HeroScene />
     </div>
@@ -103,53 +94,7 @@ import HeroScene from './HeroScene.astro';
     background: var(--color-page);
     isolation: isolate;
   }
-  /* ---- Glows (§5) — positioned in the 1424px design space, scaled with --hs ---- */
-  .glows {
-    position: absolute;
-    left: calc(50% - 712px * var(--hs));
-    top: 0;
-    width: 1424px;
-    height: 1008px;
-    transform: scale(var(--hs));
-    transform-origin: 0 0;
-    pointer-events: none;
-  }
-  .glow {
-    position: absolute;
-    background: var(--glow-cool);
-  }
-  .g-top {
-    left: 120px;
-    top: -360px;
-    width: 1500px;
-    height: 640px;
-  }
-  .g-cool-l {
-    left: 20px;
-    top: 420px;
-    width: 760px;
-    height: 620px;
-  }
-  .g-warm-r,
-  .g-warm-l {
-    background: var(--glow-warm);
-  }
-  .g-warm-r {
-    left: 620px;
-    top: 470px;
-    width: 700px;
-    height: 560px;
-  }
-  .g-warm-l {
-    left: 120px;
-    top: 470px;
-    width: 680px;
-    height: 560px;
-  }
-  /* dark: the warm amber is a low ember, not a light leak */
-  :global([data-theme='dark']) .glow {
-    opacity: 0.55;
-  }
+
   .stage,
   .copy-layer {
     position: absolute;
@@ -343,14 +288,6 @@ import HeroScene from './HeroScene.astro';
     }
     /* Pile/beam band: the full stage, scaled, centred and anchored to the bottom */
     .stage {
-      top: auto;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%) scale(var(--band-scale));
-      transform-origin: 50% 100%;
-    }
-    /* glows follow the pile band */
-    .glows {
       top: auto;
       bottom: 0;
       left: 50%;
