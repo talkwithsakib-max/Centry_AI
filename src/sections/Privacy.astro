@@ -1,253 +1,391 @@
 ---
-/** Figma "Privacy" (661:17998): dark card with glass padlock, three fact cards, Limited Use note. */
-import IconBadge from '../components/ui/IconBadge.astro';
+/**
+ * Figma "Privacy" — Light 1382:10663, Dark 1113:7304.
+ * Heading, then a 600 × 520 visual card (10 × 10 "Privacy block" grid behind a glass
+ * padlock with a lit keyhole) beside a 3-item accordion. Opening an item swaps which
+ * blocks are lit (Figma component note: "Swap Type per cell to animate").
+ * Previous version: _legacy/Privacy.pre-figma-build.astro.
+ */
 import Fit from '../components/ui/Fit.astro';
-import smokeA from '../assets/textures/panel-smoke-a-mask.webp';
-import mintGlow from '../assets/icons/privacy/mint-glow.svg?url';
-import mintCore from '../assets/icons/privacy/mint-glow-core.svg?url';
-import padlock from '../assets/icons/privacy/glass-padlock.svg?url';
-import lock from '../assets/icons/badges/lock.svg?url';
-import receipt from '../assets/icons/badges/receipt.svg?url';
-import shield from '../assets/icons/badges/shield-fact.svg?url';
+import shackle from '../assets/icons/privacy/shackle.svg?url';
+import body from '../assets/icons/privacy/body.svg?url';
+import keyhole from '../assets/icons/privacy/keyhole.svg?url';
 import { links, linkAttrs } from '../config/links';
 
-const facts = [
-  { icon: lock, title: 'Read-only access', body: 'CentryAI asks for gmail.readonly. It can’t send, delete or change a single email.' },
-  { icon: receipt, title: 'Receipts, not conversations', body: 'We only scan billing and receipt emails. Your personal messages are skipped.' },
-  { icon: shield, title: 'Never stored, never sold', body: 'Email content isn’t kept on our servers, shared with anyone, or used to train AI.' },
+const items = [
+  { id: 'read-only', title: 'Read-only access', text: 'CentryAI asks for gmail.readonly. It can’t send, delete or change a single email.' },
+  { id: 'receipts', title: 'Receipts, not conversations', text: 'We only scan billing and receipt emails. Your personal messages are skipped.' },
+  { id: 'stored', title: 'Never stored, never sold', text: 'Email content isn’t kept on our servers, shared with anyone, or used to train AI.' },
 ];
+
+/* block types per cell (10 × 10, row-major). p = plain, h = hatch, w = white,
+   c = cool tint, k = warm (lit by the keyhole). Pattern read from the Figma grid. */
+const map = [
+  'pphhpppppp',
+  'pphwhpppwp',
+  'phcchpwppp',
+  'pccppppphp',
+  'pppphpppph',
+  'phppwpppph',
+  'kkpppppkkp',
+  'pppphphppp',
+  'pphphpppph',
+  'pppphpphpp',
+];
+const cells = map.flatMap((row, r) => [...row].map((t, c) => ({ t, r, c })));
 ---
 
-<section class="privacy" id="privacy" aria-labelledby="privacy-title">
+<section class="privacy" id="privacy" aria-labelledby="privacy-title" data-reveal>
   <div class="container">
-    <div class="card">
-      <div class="art" aria-hidden="true" data-smoke-root>
-        <Fit w={1240} h={560}>
-          <span class="smoke" style={`--mask:url(${smokeA.src})`}></span>
-          <!-- rising smoke (WebGL, scripts/smoke.ts); replaces the layer above once drawing -->
-          <canvas class="smoke-gl" data-smoke data-fit="fill" data-tint="dark" data-src={smokeA.src}></canvas>
-          <img class="glow" src={mintGlow} alt="" />
-          <img class="core" src={mintCore} alt="" />
-          <img class="lock" src={padlock} alt="" />
+    <header class="head">
+      <h2 class="title" id="privacy-title">Your inbox stays yours.</h2>
+      <p class="sub">
+        CentryAI reads only subscription receipts, with read-only Gmail access.<br class="br" /> We never sell your data, never
+        train AI on it, and never store your emails.
+      </p>
+    </header>
+
+    <div class="body" data-privacy>
+      <div class="card" data-state="read-only" aria-hidden="true">
+        <span class="glow g-cool"></span>
+        <Fit w={600} h={520}>
+          <div class="stage">
+            <div class="grid">
+              {cells.map((x) => <span class:list={['blk', `t-${x.t}`]} style={`--d:${Math.abs(x.r - 6) + Math.abs(x.c - 4.5)}`} />)}
+            </div>
+            <span class="fade"></span>
+            <img class="lock shackle" src={shackle} alt="" width="241" height="217" />
+            <img class="lock lbody" src={body} alt="" width="356" height="307" />
+            <img class="keyhole" src={keyhole} alt="" width="156" height="172" />
+          </div>
         </Fit>
       </div>
-      <div class="copy">
-        <p class="eyebrow">Privacy</p>
-        <h2 class="title" id="privacy-title">Your inbox stays yours.</h2>
-        <p class="lede">
-          CentryAI reads only subscription receipts, with read-only Gmail access.<br class="br" /> We never sell your data,
-          never train AI on it, and never store your emails.
-        </p>
+
+      <div class="acc">
+        {
+          items.map((it, i) => (
+            <details class="item" name="privacy-acc" data-id={it.id} open={i === 0}>
+              <summary>
+                <span>{it.title}</span>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <p class="panel">{it.text}</p>
+            </details>
+          ))
+        }
       </div>
     </div>
 
-    <ul class="facts">
-      {
-        facts.map((f) => (
-          <li class="fact">
-            <IconBadge src={f.icon} />
-            <h3>{f.title}</h3>
-            <p>{f.body}</p>
-          </li>
-        ))
-      }
-    </ul>
-
     <p class="note">
       CentryAI’s use of Google user data follows the Google API Services User Data Policy, including the Limited Use
-      requirements.&nbsp; <a {...linkAttrs(links.privacyPolicy)}>Read our privacy policy →</a>
+      requirements. <a {...linkAttrs(links.privacyPolicy)}>Read our privacy policy →</a>
     </p>
   </div>
 </section>
 
+<script>
+  /* one item open at a time (also via the details `name` attribute); the card's
+     lit blocks follow the open item */
+  document.querySelectorAll<HTMLElement>('[data-privacy]').forEach((root) => {
+    const card = root.querySelector<HTMLElement>('.card');
+    const items = [...root.querySelectorAll<HTMLDetailsElement>('details.item')];
+    items.forEach((d) =>
+      d.addEventListener('toggle', () => {
+        if (d.open) {
+          items.forEach((o) => o !== d && (o.open = false));
+          if (card) card.dataset.state = d.dataset.id;
+        } else if (!items.some((o) => o.open) && card) {
+          card.dataset.state = '';
+        }
+      }),
+    );
+  });
+</script>
+
 <style>
   .privacy {
-    padding: 120px 0;
+    --p-sub: #5c5f69;
+    --p-card: #f4f4f5;
+    --p-line: rgb(0 0 0 / 0.08);
+    --p-shadow: 0 1px 2px rgb(15 18 26 / 0.05), 0 4px 12px rgb(15 18 26 / 0.04), 0 16px 32px -12px rgb(15 18 26 / 0.05);
+    --blk: rgb(255 255 255 / 0.5);
+    --blk-line: rgb(0 0 0 / 0.1);
+    --blk-white: #ffffff;
+    --hatch: rgb(0 0 0 / 0.07);
+    --cool: rgb(47 123 255 / 0.06);
+    --warm: 255 167 80;
+    --fade: #f4f4f5;
+    --acc-ink: #0a0a0c;
+    --acc-text: #6e717b;
+    --acc-line: rgb(0 0 0 / 0.08);
+    --note: #6e717b;
+    --lock-filter: none;
+    padding: 112px 0;
+  }
+  :global([data-theme='dark']) .privacy {
+    --p-sub: #acafb9;
+    --p-card: #0e0e10;
+    --p-line: rgb(255 255 255 / 0.08);
+    --p-shadow: none;
+    --blk: rgb(255 255 255 / 0.015);
+    --blk-line: rgb(255 255 255 / 0.06);
+    --blk-white: rgb(255 255 255 / 0.05);
+    --hatch: rgb(255 255 255 / 0.05);
+    --cool: rgb(222 232 255 / 0.04);
+    --fade: #0e0e10;
+    --acc-ink: #ffffff;
+    --acc-text: #acafb9;
+    --acc-line: rgb(255 255 255 / 0.08);
+    --note: #6e717b;
+    /* the white glass padlock becomes dark glass; the keyhole stays lit */
+    --lock-filter: invert(0.9) brightness(0.95);
   }
   .container {
-    max-width: calc(1240px + 2 * var(--gutter));
+    max-width: calc(1114px + 2 * var(--gutter));
   }
-  .card {
-    position: relative;
-    height: 560px;
-    border-radius: var(--radius-section);
-    overflow: hidden;
-    background: linear-gradient(155.7deg, #16171b 0%, #0a0a0c 71.43%);
-    box-shadow: var(--elevation-large);
-    display: grid;
-    place-items: center;
-  }
-  .art {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    width: 1240px;
-    transform: translateX(-50%);
-  }
-  .art :global(.fit-stage) > * {
-    position: absolute;
-    max-width: none;
-  }
-  .smoke {
-    left: -30px;
-    top: 3.31px;
-    width: 1300px;
-    height: 596.69px;
-    opacity: 0.8;
-    background: linear-gradient(90deg, #333438 0%, #2a2b2f 50%, #35363a 100%);
-    mask-image: var(--mask);
-    mask-size: 1300px 596.69px;
-    mask-repeat: no-repeat;
-    -webkit-mask-image: var(--mask);
-    -webkit-mask-size: 1300px 596.69px;
-    -webkit-mask-repeat: no-repeat;
-  }
-  .smoke-gl {
-    display: none;
-    left: -30px;
-    top: 3.31px;
-    width: 1300px;
-    height: 596.69px;
-    opacity: 0.8;
-  }
-  .art.smoke-gl-on .smoke-gl {
-    display: block;
-  }
-  .art.smoke-gl-on .smoke {
-    display: none;
-  }
-  .glow {
-    left: -70px;
-    top: 300px;
-    width: 1380px;
-    height: 640px;
-  }
-  .core {
-    left: 270px;
-    top: 430px;
-    width: 700px;
-    height: 340px;
-  }
-  .lock {
-    left: 362px;
-    top: 18px;
-    width: 516px;
-    height: 628px;
-  }
-  .copy {
-    position: relative;
-    margin-top: 110px;
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
     text-align: center;
-    padding-inline: 24px;
-  }
-  .eyebrow {
-    /* Inter Medium 14, sentence case, no tracking (DESIGN_SPEC §3).
-       The privacy panel is dark in both themes: dark-theme eyebrow grey. */
-    font-family: var(--font-sans);
-    font-size: var(--text-eyebrow);
-    font-weight: var(--fw-medium);
-    letter-spacing: var(--tracking-eyebrow);
-    line-height: var(--text-eyebrow-lh);
-    color: #6e717b;
   }
   .title {
-    margin-top: 16px;
-    font-size: clamp(32px, 2rem + 1.2vw, 48px);
+    font-family: var(--font-heading);
+    font-size: clamp(34px, 1.6rem + 1.8vw, 48px);
     font-weight: var(--fw-semibold);
-    line-height: 1.04;
-    letter-spacing: -0.028em;
-    color: #f2f2f2;
+    line-height: 1.0834;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
   }
-  .lede {
-    margin-top: 20px;
-    font-size: var(--text-body);
-    line-height: var(--text-body-lh);
-    color: #acafb9;
-  }
-  .card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    box-shadow:
-      inset 0 -3px 6px 0 rgba(0, 0, 0, 0.04),
-      inset 0 1px 0 0 var(--hl-100);
+  .sub {
+    font-size: clamp(17px, 0.95rem + 0.3vw, 20px);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--p-sub);
   }
 
-  .facts {
+  .body {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 20px;
+    grid-template-columns: minmax(0, 600px) minmax(0, 434px);
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    margin-top: 64px;
   }
-  .fact {
-    min-height: 188px;
-    padding: 28px;
-    border-radius: 24px;
-    background: var(--color-surface);
-    box-shadow: var(--elevation-medium);
+
+  /* ---- visual card ---- */
+  .card {
+    position: relative;
+    border-radius: 16px;
+    background: var(--p-card);
+    box-shadow:
+      inset 0 0 0 1px var(--p-line),
+      var(--p-shadow);
+    overflow: hidden;
+    isolation: isolate;
   }
-  .fact h3 {
-    margin-top: 20px;
-    font-size: 17px;
-    font-weight: var(--fw-semibold);
-    letter-spacing: -0.17px;
+  .card :global(.fit) {
+    position: relative;
+    z-index: 1;
   }
-  .fact p {
-    margin-top: 6px;
-    font-size: var(--text-body);
-    line-height: var(--text-body-lh);
-    color: var(--color-ink-2);
+  .g-cool {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(40% 30% at 30% 20%, rgb(47 123 255 / 0.08), transparent 100%);
   }
+  :global([data-theme='dark']) .g-cool {
+    background: none;
+  }
+  .stage {
+    position: relative;
+    width: 600px;
+    height: 520px;
+  }
+  .grid {
+    position: absolute;
+    left: 0;
+    top: -40px;
+    display: grid;
+    grid-template-columns: repeat(10, 60px);
+    grid-template-rows: repeat(10, 60px);
+  }
+  .blk {
+    position: relative;
+    background: var(--blk);
+    box-shadow: inset 0 0 0 0.5px var(--blk-line);
+    transition:
+      background 500ms var(--ease-out) calc(var(--d) * 35ms),
+      box-shadow 500ms var(--ease-out) calc(var(--d) * 35ms);
+  }
+  .t-h {
+    background:
+      repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 6px),
+      var(--blk);
+  }
+  .t-w {
+    background: var(--blk-white);
+  }
+  .t-c {
+    background:
+      linear-gradient(var(--cool), var(--cool)),
+      var(--blk);
+  }
+  /* warm row: lit from the keyhole (state "Read-only access") */
+  .card[data-state='read-only'] .t-k {
+    background:
+      radial-gradient(closest-side, rgb(var(--warm) / 0.35), rgb(var(--warm) / 0.08) 70%, transparent),
+      var(--blk);
+    box-shadow: inset 0 0 0 0.5px rgb(var(--warm) / 0.35);
+  }
+  /* "Receipts": hatched blocks light up */
+  .card[data-state='receipts'] .t-h {
+    background:
+      repeating-linear-gradient(135deg, rgb(var(--warm) / 0.35) 0 1px, transparent 1px 6px),
+      radial-gradient(closest-side, rgb(var(--warm) / 0.14), transparent),
+      var(--blk);
+  }
+  /* "Never stored": white + cool blocks glow */
+  .card[data-state='stored'] .t-w,
+  .card[data-state='stored'] .t-c {
+    background:
+      radial-gradient(closest-side, rgb(var(--warm) / 0.3), rgb(var(--warm) / 0.06) 70%, transparent),
+      var(--blk);
+  }
+  .fade {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(62% 58% at 50% 50%, transparent 55%, var(--fade) 100%);
+    pointer-events: none;
+  }
+  .lock {
+    position: absolute;
+    filter: var(--lock-filter);
+  }
+  .shackle {
+    left: 179px;
+    top: 53px;
+    width: 241px;
+    height: 217px;
+  }
+  .lbody {
+    left: 122px;
+    top: 177px;
+    width: 356px;
+    height: 307px;
+  }
+  .keyhole {
+    position: absolute;
+    left: 222px;
+    top: 246px;
+    width: 156px;
+    height: 172px;
+  }
+
+  /* ---- accordion (Figma "Accordion", 434 wide) ---- */
+  .acc {
+    display: flex;
+    flex-direction: column;
+  }
+  .item {
+    box-shadow: inset 0 -1px 0 var(--acc-line);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: var(--fw-medium);
+    letter-spacing: -0.015em;
+    color: var(--acc-ink);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .chev {
+    flex: none;
+    transition: rotate 300ms var(--ease-out);
+  }
+  .item[open] .chev {
+    rotate: 180deg;
+  }
+  .panel {
+    padding: 0 32px 24px 0;
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: var(--acc-text);
+  }
+  .item[open] .panel {
+    animation: acc-in 400ms var(--ease-out);
+  }
+  @keyframes acc-in {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+
   .note {
     margin-top: 32px;
     text-align: center;
-    font-size: 13px;
-    color: var(--color-ink-2);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--note);
   }
   .note a {
     font-weight: var(--fw-medium);
     color: var(--color-ink);
-    white-space: nowrap;
-    border-radius: 4px;
-    transition: color var(--dur-base) var(--ease-out);
   }
-  .note a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+
+  @media (prefers-reduced-motion: reduce) {
+    .blk,
+    .chev {
+      transition: none;
+    }
+    .item[open] .panel {
+      animation: none;
+    }
   }
 
   @media (max-width: 1023px) {
     .privacy {
       padding: 88px 0;
     }
-    .card {
-      height: 480px;
-    }
-    .facts {
+    .body {
       grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 32px;
+      margin-top: 48px;
     }
-    .fact {
-      min-height: 0;
+    .card {
+      width: min(600px, 100%);
+    }
+    .acc {
+      width: min(600px, 100%);
     }
   }
   @media (max-width: 767px) {
     .privacy {
-      padding: 72px 0;
-    }
-    .card {
-      height: 440px;
-      border-radius: 24px;
-    }
-    .art {
-      width: 900px;
-    }
-    .copy {
-      margin-top: 60px;
+      padding: 64px 0;
     }
     .br {
       display: none;
+    }
+    summary {
+      font-size: 18px;
+      min-height: 44px;
+    }
+    .panel {
+      font-size: 16px;
+      padding-right: 0;
     }
   }
 </style>
