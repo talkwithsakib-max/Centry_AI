@@ -1,0 +1,468 @@
+---
+/**
+ * Figma "iPhone waitlist" (663:18671): tick arc, frosted-glass app icon,
+ * headline, email form. The form sends nothing until `waitlistEndpoint`
+ * (config/links.ts) is set — see scripts/waitlist.ts.
+ */
+import { ticks as arcTicks } from '../data/tick-arc';
+
+/* fill the gap under the icon so the arc runs all the way round (user, 2026-11-17):
+   same circle (centre 500,509.9, r 469.9), same 2.067° spacing, long tick every 5th */
+const R = 469.9, CX = 500, CY = 509.9, STEP = 24.8 / 12;
+const gap = Array.from({ length: 11 }, (_, k) => {
+  const a = (k - 5) * STEP;
+  const rad = (a * Math.PI) / 180;
+  const long = (k - 5) % 5 === 0;
+  return [+(CX + R * Math.sin(rad)).toFixed(1), +(CY - R * Math.cos(rad)).toFixed(1), long ? 20 : 11, +a.toFixed(1), 'm', long ? 0.42 : 0.38] as (typeof arcTicks)[number];
+});
+const ticks = [...arcTicks, ...gap].sort((p, q) => p[3] - q[3]);
+import { waitlistEndpoint } from '../config/links';
+---
+
+<section class="waitlist" aria-labelledby="waitlist-title">
+  <div class="stage" aria-hidden="true">
+    <div class="arc">
+      {
+        ticks.map(([cx, cy, len, rot, tone, op], i) => (
+          <span
+            class:list={['tick', tone === 'm' && 'mint']}
+            style={`left:${cx - 1}px;top:${cy - len / 2}px;height:${len}px;transform:rotate(${rot}deg);opacity:${op};--op:${op}`}
+          />
+        ))
+      }
+    </div>
+    <span class="icon-glow"></span>
+    <span class="backdrop"><i class="b1"></i><i class="b2"></i></span>
+    <span class="glass">
+      <i class="bloom"></i>
+      <i class="caustic"></i>
+      <!-- Centry mark as vector so its needle can turn like a clock hand (user, 2026-11-17) -->
+      <svg class="glass-mark" width="76" height="76" viewBox="-1.5 0 29 29" fill="none">
+        <defs>
+          <linearGradient id="wl-mark" x1="3.64" y1="1.56" x2="22.36" y2="27.04" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#5AAEFF" /><stop offset="1" stop-color="#2F7BFF" />
+          </linearGradient>
+          <linearGradient id="wl-needle" x1="11.96" y1="16.12" x2="24.96" y2="16.12" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2F7BFF" /><stop offset=".65" stop-color="#7DD8FF" /><stop offset="1" stop-color="#fff" stop-opacity=".9" />
+          </linearGradient>
+        </defs>
+        <path class="ln" d="M22.88 10.4V5.46L13 1.82 3.12 5.46V13c0 6.63 4.16 11.31 9.88 13.78 3.51-1.508 6.5-4.03 8.32-7.67" stroke="url(#wl-mark)" stroke-width="2.21" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="ln" d="M7.852 16.536a3.735 3.735 0 0 1 6.734-1.196" stroke="url(#wl-mark)" stroke-width="1.82" stroke-linecap="round" />
+        <path class="ln" d="M4.784 15.99a6.825 6.825 0 0 1 12.506-2.21" stroke="url(#wl-mark)" stroke-width="1.82" stroke-linecap="round" />
+        <g class="needle">
+          <path class="nd" d="M12.48 16.51 24.7 14.43v4.42l-12.22-.65v-1.69Z" fill="url(#wl-needle)" />
+        </g>
+        <circle class="hub" cx="11.44" cy="17.29" r="1.82" fill="#2F7BFF" />
+      </svg>
+    </span>
+  </div>
+
+  <div class="copy">
+    <h2 class="title" id="waitlist-title">Coming to iPhone.</h2>
+    <p class="sub">
+      CentryAI is on Android today. Leave your email and we’ll write once,<br class="br" /> the day the iPhone version is
+      ready.
+    </p>
+
+    <form class="form" data-waitlist data-endpoint={waitlistEndpoint ?? ''} novalidate>
+      <label class="visually-hidden" for="waitlist-email">Email address</label>
+      <input
+        class="input"
+        id="waitlist-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        placeholder="you@example.com"
+        required
+        aria-describedby="waitlist-status"
+      />
+      <button class="submit" type="submit">Notify me</button>
+    </form>
+    <p class="status" id="waitlist-status" role="status" aria-live="polite" data-waitlist-status></p>
+    <p class="fine" data-waitlist-fine>One email on launch day&nbsp;&nbsp;·&nbsp;&nbsp;No spam&nbsp;&nbsp;·&nbsp;&nbsp;Unsubscribe anytime</p>
+  </div>
+</section>
+
+<script>
+  // light the tick arc from the left as the section scrolls into view
+  const wl = document.querySelector<HTMLElement>('.waitlist');
+  const wlTicks = wl ? Array.from(wl.querySelectorAll<HTMLElement>('.tick')) : [];
+  let wlRaf = 0;
+  const wlUpdate = () => {
+    wlRaf = 0;
+    if (!wl) return;
+    const r = wl.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // starts once the section top is 65% down the screen, done when it reaches 10%
+    const p = Math.min(1, Math.max(0, (vh * 0.65 - r.top) / (vh * 0.55)));
+    const n = wlTicks.length;
+    const ease = (t: number) => t * t * (3 - 2 * t);
+    wlTicks.forEach((t, k) => {
+      // each tick fades over ~4 ticks' worth of scroll, left to right
+      const l = ease(Math.min(1, Math.max(0, (p * (n + 4) - k) / 4)));
+      t.classList.toggle('on', l > 0);
+      t.style.setProperty('--l', l.toFixed(3));
+    });
+  };
+  window.addEventListener('scroll', () => { if (!wlRaf) wlRaf = requestAnimationFrame(wlUpdate); }, { passive: true });
+  wlUpdate();
+  import { initWaitlist } from '../scripts/waitlist';
+  initWaitlist();
+</script>
+
+<style>
+  .waitlist {
+    position: relative;
+    padding: 120px 0 140px;
+    text-align: center;
+    overflow: hidden;
+  }
+  /* 1000×320 art box centred like Figma (x 220–1220) */
+  .stage {
+    position: absolute;
+    left: 50%;
+    top: 120px;
+    width: 1000px;
+    height: 340px;
+    margin-left: -500px;
+    pointer-events: none;
+  }
+  .arc {
+    position: absolute;
+    left: 0;
+    top: 20px;
+    width: 1000px;
+    height: 320px;
+  }
+  .tick {
+    position: absolute;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--color-ink);
+  }
+  .tick.mint {
+    background: var(--color-ink-3); /* 60/30/10: neutral (was indigo) */
+  }
+  /* scroll lights the ticks up from the left, each in its own hue (indigo → mint) */
+  /* --l (0 → 1, set by the scroll script): each tick brightens from its resting
+     opacity to a clearer tint of the same neutral colour (no hue, so the logo stays
+     the focus) */
+  .tick.on {
+    opacity: calc(var(--op) + (0.55 - var(--op)) * var(--l)) !important;
+  }
+  /* the mark's needle turns around its hub like a clock hand */
+  .needle {
+    transform-box: view-box;
+    transform-origin: 11.44px 17.29px;
+  }
+  :global(.fx) .needle {
+    animation: wl-needle 6s linear infinite;
+  }
+  @keyframes wl-needle {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .icon-glow {
+    position: absolute;
+    left: 400px;
+    top: 50px;
+    width: 200px;
+    height: 90px;
+    background: radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.09), rgb(var(--brand-rgb) / 0.035) 60%, rgb(var(--brand-rgb) / 0)); /* 60/30/10: halved */
+    transform: scale(1.5);
+  }
+  .backdrop,
+  .glass {
+    position: absolute;
+    left: 436px;
+    top: 0;
+    width: 128px;
+    height: 128px;
+  }
+  .backdrop i {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5;
+    transform: scale(1.3);
+  }
+  .b1 {
+    left: 4px;
+    top: 30px;
+    width: 96px;
+    height: 96px;
+    background: radial-gradient(closest-side, var(--color-brand), rgb(var(--brand-rgb) / 0.4) 55%, rgb(var(--brand-rgb) / 0));
+  }
+  .b2 {
+    left: 52px;
+    top: 4px;
+    width: 84px;
+    height: 84px;
+    background: radial-gradient(closest-side, var(--color-brand-light), rgb(var(--brand-light-rgb) / 0.4) 55%, rgb(var(--brand-light-rgb) / 0));
+  }
+  .glass {
+    border-radius: 29px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0.58) 100%);
+    backdrop-filter: blur(11px);
+    -webkit-backdrop-filter: blur(11px);
+    box-shadow:
+      0 1px 2px 0 rgba(0, 0, 0, 0.08),
+      0 20px 40px -10px rgba(0, 0, 0, 0.16),
+      inset 1.5px 1.5px 0.5px 0 var(--hl-100),
+      inset -1px -1.5px 0.5px 0 rgba(255, 255, 255, 0.8),
+      inset 0 0 14px 0 var(--hl-55);
+  }
+  .bloom,
+  .caustic {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(4px);
+  }
+  .bloom {
+    left: -20px;
+    top: -26px;
+    width: 110px;
+    height: 80px;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+  }
+  .caustic {
+    left: 32px;
+    top: 113px;
+    width: 64px;
+    height: 10px;
+    background: #fff;
+    opacity: 0.4;
+  }
+  .glass :global(.glass-mark) {
+    position: absolute;
+    left: 26px;
+    top: 25px;
+    filter: drop-shadow(0 5px 5px rgb(var(--brand-rgb) / 0.3));
+  }
+
+  /* ---- Dark theme (Figma "Home 2 — Dark": glass app icon, glow, input) ---- */
+  :global([data-theme='dark']) .icon-glow {
+    background: radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.15), rgb(var(--brand-rgb) / 0.06) 60%, rgb(var(--brand-rgb) / 0)); /* 60/30/10: halved */
+  }
+  :global([data-theme='dark']) .b1 {
+    opacity: 0.7;
+  }
+  :global([data-theme='dark']) .b2 {
+    opacity: 0.6;
+  }
+  :global([data-theme='dark']) .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.14) 100%);
+    box-shadow:
+      0 1px 2px 0 rgba(0, 0, 0, 0.5),
+      0 20px 40px -10px rgba(0, 0, 0, 0.55),
+      inset 1.5px 1.5px 0.5px 0 rgba(255, 255, 255, 0.55),
+      inset -1px -1.5px 0.5px 0 rgba(255, 255, 255, 0.25),
+      inset 0 0 14px 0 rgba(255, 255, 255, 0.18);
+  }
+  :global([data-theme='dark']) .bloom {
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+  }
+  :global([data-theme='dark']) .caustic {
+    background: var(--color-brand);
+    opacity: 0.18;
+  }
+  :global([data-theme='dark']) .glass :global(.glass-mark) {
+    filter: drop-shadow(0 0 7px rgb(var(--brand-rgb) / 0.55)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+  }
+  /* dark icon (user, 2026-11-17): a dark, almost solid frosted tile (iOS dark app icon)
+     with the indigo as a halo around it, so the indigo mark reads on a neutral ground */
+  :global([data-theme='dark']) .glass {
+    background: linear-gradient(180deg, #2b2c30 0%, #1a1b1f 55%, #141519 100%);
+    box-shadow:
+      0 1px 2px 0 rgba(0, 0, 0, 0.5),
+      0 22px 44px -12px rgba(0, 0, 0, 0.7),
+      0 0 46px -4px rgb(var(--brand-rgb) / 0.42),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      inset 0 -2px 0 0 rgba(0, 0, 0, 0.45);
+  }
+  :global([data-theme='dark']) .b1,
+  :global([data-theme='dark']) .b2 {
+    opacity: 0.28;
+  }
+  :global([data-theme='dark']) .bloom {
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+  }
+  :global([data-theme='dark']) .caustic {
+    opacity: 0.3;
+  }
+  :global([data-theme='dark']) .input {
+    box-shadow:
+      0 1px 2px 0 rgba(0, 0, 0, 0.4),
+      0 4px 10px -3px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  }
+  :global([data-theme='dark']) .input[aria-invalid='true'] {
+    box-shadow:
+      0 1px 2px 0 rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      0 0 0 2px rgb(var(--zombie-rgb) / 0.55);
+  }
+  .copy {
+    position: relative;
+    padding: 156px var(--gutter) 0;
+  }
+  .title {
+    font-size: clamp(34px, 2.2rem + 1.2vw, 48px);
+    font-weight: var(--fw-semibold);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+  }
+  .sub {
+    margin-top: 20px;
+    font-size: var(--text-body);
+    line-height: var(--text-body-lh);
+    color: var(--color-ink-2);
+  }
+  .form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .input {
+    width: 340px;
+    height: 48px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: var(--surface-input);
+    box-shadow: var(--elevation-control);
+    font-size: 16px;
+    color: var(--color-ink);
+    transition: box-shadow var(--dur-base) var(--ease-out);
+  }
+  .input::placeholder {
+    color: var(--color-ink-3);
+  }
+  .input:focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 2px;
+  }
+  .input[aria-invalid='true'] {
+    box-shadow:
+      var(--elevation-control),
+      0 0 0 2px rgb(var(--zombie-rgb) / 0.55);
+  }
+  .submit {
+    flex: none;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: var(--radius-button);
+    background: var(--gradient-btn);
+    box-shadow: var(--elevation-small);
+    color: var(--color-btn-ink);
+    font-size: 16px;
+    font-weight: var(--fw-semibold);
+    transition:
+      background var(--dur-base) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .submit:hover {
+      background: var(--gradient-btn-hover);
+    }
+  }
+  .submit:active {
+    transform: translateY(1px);
+  }
+  .submit[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .status {
+    min-height: 0;
+    margin-top: 0;
+    font-size: 14px;
+    font-weight: var(--fw-medium);
+    letter-spacing: -0.1px;
+  }
+  .status:not(:empty) {
+    margin-top: 14px;
+  }
+  .status[data-tone='error'] {
+    color: var(--color-zombie-text);
+  }
+  .status[data-tone='info'] {
+    color: var(--color-ink-2);
+  }
+  /* Success state: the form is replaced by a confirmation pill */
+  .waitlist :global(.form[data-state='success']) {
+    display: none;
+  }
+  .status[data-tone='success'] {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+    padding: 12px 20px 12px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    box-shadow: var(--elevation-medium);
+    color: var(--color-ink);
+    font-size: 16px;
+  }
+  .status[data-tone='success']::before {
+    content: '';
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none'%3E%3Cpath d='M7 11.3l2.7 2.7L15 8.5' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / 22px no-repeat,
+      var(--gradient-mint);
+    box-shadow: 0 3px 8px rgb(var(--brand-rgb) / 0.4);
+  }
+  .fine {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--color-ink-3);
+    white-space: pre-wrap;
+  }
+
+  @media (max-width: 1023px) {
+    .waitlist {
+      padding: 96px 0 112px;
+    }
+    .stage {
+      top: 96px;
+      transform: scale(0.8);
+      transform-origin: 50% 0;
+    }
+    .copy {
+      padding-top: 132px;
+    }
+  }
+  @media (max-width: 767px) {
+    .waitlist {
+      padding: 72px 0 88px;
+    }
+    .stage {
+      top: 72px;
+      transform: scale(0.62);
+    }
+    .copy {
+      padding-top: 104px;
+    }
+    .br {
+      display: none;
+    }
+    .form {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 400px;
+      margin-inline: auto;
+    }
+    .input {
+      width: 100%;
+    }
+  }
+</style>
+
