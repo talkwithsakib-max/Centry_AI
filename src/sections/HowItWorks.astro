@@ -1,16 +1,12 @@
 ---
 /**
- * Figma "How it works" (443:6456) + component set "Step card" (443:6455).
+ * Figma "How it works" — Light 1375:9324, Dark 1113:6486 (Nov 2026 redesign).
  * One card is expanded (620px) and two collapsed (298px). Clicking (or hovering, desktop) a card expands
  * it and closes the open one, Calendly-style (animated width + staggered content). Below 1024px the cards stack and
  * expand vertically. Behaviour: scripts/steps.ts.
  */
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import Button from '../components/ui/Button.astro';
-import SilkPanel from '../components/ui/SilkPanel.astro';
 import Fit from '../components/ui/Fit.astro';
 import StepMock from '../components/steps/StepMock.astro';
-import { links, linkAttrs } from '../config/links';
 
 const steps = [
   {
@@ -24,14 +20,14 @@ const steps = [
     n: 2 as const,
     title: 'See everything',
     expanded: 'Every subscription, price and renewal date, found in seconds.',
-    collapsed: 'Your full list appears in seconds, with a zombie score for each.',
+    collapsed: 'Your full list appears in seconds, with a zombie score.',
     blobs: { mint: [-65.84, -22.08], aqua: [283.4, 95.48], cream: [-58.8, 239.08], sage: [324, 303.8] },
   },
   {
     n: 3 as const,
-    title: 'Cut the waste',
+    title: 'Cut the Waste',
     expanded: 'Get the direct cancel link for anything and cancel in a tap.',
-    collapsed: 'Tap any subscription to get its direct cancel link. No hold music.',
+    collapsed: 'Tap any subscription for its cancel link. No hold music.',
     blobs: { mint: [-135.84, -42.08], aqua: [353.4, 95.48], cream: [-58.8, 259.08], sage: [304, 303.8] },
   },
 ] as const;
@@ -39,11 +35,13 @@ const steps = [
 
 <section class="how" id="how-it-works" aria-labelledby="how-title" data-reveal>
   <div class="inner">
-    <SectionHeading eyebrow="How it works" line1="Up and running" line2="in 3 minutes." align="center" id="how-title">
-      Connect your inbox, see every charge, cut what you don’t use.<br class="br" /> No bank login, no spreadsheets, no
-      manual entry.
-    </SectionHeading>
-    <Button {...linkAttrs(links.downloadApp)} class="cta">Get started free</Button>
+    <header class="heading">
+      <h2 class="h2" id="how-title">Up and running<br /> in 3 minutes.</h2>
+      <p class="lede">
+        Connect your inbox, see every charge, cut what you don’t use.<br class="br" /> No bank login, no spreadsheets, no
+        manual entry.
+      </p>
+    </header>
 
     <div class="steps" data-steps data-count-manual>
       {
@@ -59,6 +57,11 @@ const steps = [
               <span class="visually-hidden">Show step {s.n}: {s.title}</span>
             </button>
 
+            <span class="glow g-open-cool" aria-hidden="true"></span>
+            <span class="glow g-open-warm" aria-hidden="true"></span>
+            <span class="glow g-closed-cool" aria-hidden="true"></span>
+            <span class="glow g-closed-warm" aria-hidden="true"></span>
+
             {/* Expanded content (620px) */}
             <div class="open-view" id={`step-${s.n}-body`}>
               <div class="progress" aria-hidden="true">
@@ -71,10 +74,16 @@ const steps = [
               </h3>
               <p class="desc">{s.expanded}</p>
               <div class="visual">
-                <Fit w={588} h={434}>
-                  <SilkPanel w={588} h={434} blobs={s.blobs as never}>
+                <Fit w={562} h={340} class="fit-wide">
+                  <div class="stage">
                     <StepMock step={s.n} />
-                  </SilkPanel>
+                  </div>
+                </Fit>
+                {/* phones: the mock alone, so it scales less */}
+                <Fit w={380} h={s.n === 1 ? 214 : 200} class="fit-narrow">
+                  <div class="stage-narrow" aria-hidden="true">
+                    <StepMock step={s.n} />
+                  </div>
                 </Fit>
               </div>
             </div>
@@ -104,25 +113,80 @@ const steps = [
   .inner {
     max-width: 1424px;
     margin-inline: auto;
-    padding: 120px var(--gutter) 120px;
+    padding: 112px var(--gutter) 112px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
-  .how :global(.heading .sub) {
-    margin-top: 16px;
+  .how {
+    /* Figma values (Light) */
+    --how-card: #ffffff;
+    --how-line: rgb(0 0 0 / 0.08);
+    --how-shadow:
+      0 1px 2px rgb(15 18 26 / 0.05),
+      0 4px 12px rgb(15 18 26 / 0.04),
+      0 16px 32px -12px rgb(15 18 26 / 0.05);
+    --how-lede: #5c5f69;
+    --how-desc: #6e717b;
+    --bar-on: #0a0a0c;
+    --bar-off: rgb(0 0 0 / 0.1);
+    --numeral-fill: linear-gradient(
+      180deg,
+      rgb(10 10 12 / 0) 0%,
+      rgb(10 10 12 / 0.1) 22%,
+      rgb(10 10 12 / 0.04) 62%,
+      rgb(10 10 12 / 0) 86%
+    );
+    --glow-a-rgb: 47 123 255; /* "cool" layer */
+    --glow-b-rgb: 47 123 255; /* "warm" layer (blue in Light) */
   }
-  .how :global(.cta) {
-    margin-top: 36px;
-    height: 48px;
+  :global([data-theme='dark']) .how {
+    --how-card: #111113;
+    --how-line: rgb(255 255 255 / 0.08);
+    --how-shadow: none;
+    --how-lede: #acafb9;
+    --how-desc: #acafb9;
+    --bar-on: #ffffff;
+    --bar-off: rgb(255 255 255 / 0.14);
+    --numeral-fill: linear-gradient(
+      180deg,
+      rgb(0 0 0 / 0) 0%,
+      rgb(212 212 212 / 0.16) 22%,
+      rgb(212 212 212 / 0.07) 62%,
+      rgb(0 0 0 / 0) 86%
+    );
+    --glow-a-rgb: 222 232 255;
+    --glow-b-rgb: 255 186 112;
+    --glow-b-k: 0.5; /* Dark masks are softer (600px-tall layers in Figma) */
+  }
+  .heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+  .h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(34px, 1.6rem + 1.8vw, 48px);
+    font-weight: var(--fw-semibold);
+    line-height: 1.0834;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+  }
+  .lede {
+    font-size: clamp(17px, 0.95rem + 0.3vw, 20px);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--how-lede);
   }
 
   .steps {
     display: flex;
-    gap: 12px;
-    margin-top: 60px;
+    gap: 10px;
+    margin-top: 64px;
     width: 100%;
-    max-width: 1240px;
+    max-width: 1238px;
   }
   /* Calendly-style accordion (user, 2026-11-09): click a card → it widens while the
      open one narrows; the old card's content leaves fast, the new card's content
@@ -132,11 +196,14 @@ const steps = [
     --step-dur: 650ms;
     position: relative;
     flex: 0 0 298px;
-    height: 600px;
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
+    height: 500px;
+    border-radius: 16px;
+    background: var(--how-card);
     overflow: hidden;
-    box-shadow: var(--elevation-large);
+    isolation: isolate;
+    box-shadow:
+      inset 0 0 0 1px var(--how-line),
+      var(--how-shadow);
     transition:
       flex-basis var(--step-dur) var(--step-ease),
       box-shadow var(--dur-base) var(--ease-out),
@@ -146,16 +213,67 @@ const steps = [
     flex-basis: 620px;
   }
   .step:not([data-open]):hover {
-    box-shadow: var(--elevation-large-hover);
     translate: 0 -4px;
   }
-  :global([data-theme='dark']) .step {
-    --panel-edge: none;
+
+  /* ---- glows (Figma "glow / cool" + "glow / warm", radial masks solved in px) ---- */
+  .glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 500ms var(--ease-out);
+    background: radial-gradient(
+      var(--rx) var(--ry) at var(--cx) var(--cy),
+      rgb(var(--c) / calc(var(--a) * var(--s0))) 0%,
+      rgb(var(--c) / calc(var(--a) * var(--s0) * 0.5)) 30%,
+      rgb(var(--c) / calc(var(--a) * var(--s0) * 0.14)) 65%,
+      rgb(var(--c) / 0) 100%
+    );
   }
-  /* the visual sits straight on the card's cinematic background */
-  :global([data-theme='dark']) .step :global(.dpb.cine) {
-    background: none;
-    box-shadow: none;
+  /* open card (620 × 500) */
+  .g-open-cool {
+    --c: var(--glow-a-rgb);
+    --a: 0.13;
+    --s0: 0.85;
+    --cx: 310px;
+    --cy: 367px;
+    --rx: 310px;
+    --ry: 203px;
+  }
+  .g-open-warm {
+    --c: var(--glow-b-rgb);
+    --a: calc(0.3 * var(--glow-b-k, 1));
+    --s0: 1;
+    --cx: 310px;
+    --cy: 244px;
+    --rx: 285px;
+    --ry: 134px;
+  }
+  /* closed card (298 × 500): glow rises from the bottom edge */
+  .g-closed-cool {
+    --c: var(--glow-a-rgb);
+    --a: 0.13;
+    --s0: 0.85;
+    --cx: 50%;
+    --cy: 499px;
+    --rx: 238px;
+    --ry: 233px;
+  }
+  .g-closed-warm {
+    --c: var(--glow-b-rgb);
+    --a: calc(0.3 * var(--glow-b-k, 1));
+    --s0: 1;
+    --cx: 50%;
+    --cy: 507px;
+    --rx: 164px;
+    --ry: 125px;
+  }
+  .step[data-open] .g-closed-cool,
+  .step[data-open] .g-closed-warm,
+  .step:not([data-open]) .g-open-cool,
+  .step:not([data-open]) .g-open-warm {
+    opacity: 0;
   }
   /* hovering a closed card hints at its numeral */
   .closed-view .numeral {
@@ -269,59 +387,121 @@ const steps = [
     width: 24px;
     height: 4px;
     border-radius: 2px;
-    background: var(--color-fill-3);
+    background: var(--bar-off);
   }
   .bar.on {
     width: 52px;
-    background: var(--color-mint-2);
+    background: var(--bar-on);
   }
   .title {
     position: absolute;
     left: 28px;
     right: 28px;
-    top: 56px;
+    top: 52px;
+    font-family: var(--font-heading);
     font-size: 28px;
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-medium);
     line-height: 32px;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     color: var(--color-ink);
   }
   .desc {
     position: absolute;
     left: 28px;
     right: 28px;
-    top: 98px;
+    top: 94px;
     font-size: 16px;
     line-height: 24px;
-    letter-spacing: -0.15px;
-    color: var(--color-ink-2);
+    letter-spacing: -0.01em;
+    color: var(--how-desc);
+  }
+  .closed-view .title {
+    top: 28px;
+  }
+  .closed-view .desc {
+    top: 71px;
   }
   .visual {
     position: absolute;
-    left: 16px;
-    top: 150px;
-    width: 588px;
+    left: 28px;
+    top: 146px;
+    width: 562px;
     border-radius: 22px;
     overflow: hidden;
+  }
+  .stage {
+    position: relative;
+    width: 562px;
+    height: 340px;
+  }
+  .stage-narrow {
+    position: relative;
+    width: 380px;
+    height: 214px;
+  }
+  .stage-narrow :global(.mock) {
+    left: 0 !important;
+    top: 0 !important;
+  }
+  .visual :global(.fit-narrow) {
+    display: none;
+  }
+
+  /* ---------- 1024–1359: same row, cards scale with the row ---------- */
+  @media (min-width: 1024px) and (max-width: 1359px) {
+    .steps {
+      container-type: inline-size;
+    }
+    .step {
+      flex-basis: calc((100cqw - 20px) * 298 / 1216);
+    }
+    .step[data-open] {
+      flex-basis: calc((100cqw - 20px) * 620 / 1216);
+    }
+    .open-view {
+      width: calc((100cqw - 20px) * 620 / 1216);
+    }
+    .closed-view {
+      width: calc((100cqw - 20px) * 298 / 1216);
+    }
+    .visual {
+      width: calc((100cqw - 20px) * 620 / 1216 - 56px);
+    }
+    .desc {
+      font-size: 15px;
+    }
+    .title {
+      font-size: clamp(22px, 1rem + 0.9vw, 28px);
+      white-space: nowrap;
+    }
+    .closed-view .desc {
+      top: 67px;
+    }
+    .numeral {
+      font-size: 330px;
+    }
+  }
+  /* mock centred in the 562 × 340 stage (Figma: x91, y63 for the 214px step-1 mock) */
+  .stage :global(.mock) {
+    left: 91px;
+    top: 70px;
+  }
+  .stage :global(.mock.s1) {
+    top: 63px;
   }
   .numeral {
     position: absolute;
     left: 0;
     right: 0;
-    top: 230px;
+    top: 105px;
     text-align: center;
-    font-family: var(--font-mono);
-    font-size: 440px;
-    line-height: 1;
+    font-family: var(--font-heading);
+    font-size: 400px;
+    font-weight: 300;
+    line-height: 440px;
+    letter-spacing: -0.04em;
     color: transparent;
-    background: linear-gradient(
-      180deg,
-      /* 60/30/10: neutral numeral (was an indigo gradient) */
-      rgba(var(--mock-ink-rgb), 0) 0%,
-      rgba(var(--mock-ink-rgb), 0.16) 22%,
-      rgba(var(--mock-ink-rgb), 0.07) 62%,
-      rgba(var(--mock-ink-rgb), 0) 86%
-    );
+    background: var(--numeral-fill);
     -webkit-background-clip: text;
     background-clip: text;
     user-select: none;
@@ -356,13 +536,31 @@ const steps = [
       right: 16px;
       width: auto;
     }
+    .visual {
+      left: 20px;
+      right: 20px;
+    }
+    .closed-view .desc {
+      right: 140px;
+    }
     .numeral {
       top: auto;
-      bottom: -230px;
+      bottom: -250px;
       left: auto;
       right: 28px;
-      font-size: 320px;
+      font-size: 300px;
+      line-height: 440px;
       text-align: right;
+    }
+    /* glows follow the wide stacked card */
+    .g-open-cool,
+    .g-open-warm {
+      --cx: 50%;
+    }
+    .g-closed-cool,
+    .g-closed-warm {
+      --cx: 85%;
+      --cy: 110%;
     }
   }
   @media (max-width: 767px) {
@@ -375,20 +573,33 @@ const steps = [
       top: 52px;
     }
     .desc {
-      top: 88px;
+      top: 90px;
       font-size: 15px;
       line-height: 22px;
     }
+    .closed-view .title {
+      top: 26px;
+    }
     .closed-view .desc {
-      right: 112px;
+      top: 64px;
+      right: 100px;
     }
     .numeral {
-      font-size: 230px;
+      font-size: 220px;
       right: 18px;
-      bottom: -150px;
+      bottom: -290px;
     }
     .visual {
-      top: 176px;
+      left: 20px;
+      right: 20px;
+      top: 168px;
+      padding: 8px 0 24px;
+    }
+    .visual :global(.fit-wide) {
+      display: none;
+    }
+    .visual :global(.fit-narrow) {
+      display: block;
     }
   }
 </style>
