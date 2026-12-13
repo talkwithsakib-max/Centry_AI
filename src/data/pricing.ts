@@ -30,7 +30,8 @@ export const plans = {
     tagline: 'Find every zombie and cut it in a tap.',
     price: '$7.99',
     period: '/ month',
-    cta: 'Start 7-day free trial',
+    cta: 'Get 7 Days Free',
+    note: 'or $59.99 a year, 7-day free trial',
     listTitle: 'Everything in Free, plus',
     features: [
       'Unlimited subscriptions',
