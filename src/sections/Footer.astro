@@ -1,469 +1,736 @@
 ---
-/** Figma "Footer" (449:7834): white top-rounded card, link columns, giant gradient wordmark over mint smoke. */
+/**
+ * Figma "Footer" — Light 1389:10663, Dark 1684:25526: the receipt-printer footer.
+ * 1 · tap the apps you remember paying for (selection = fill colour only, no border)
+ * 2 · the printer prints "Your guess" + redacted "what usually hides in an inbox" lines
+ *     and a "$X/mo + ?" total. CTA sends people to the app for the real bill.
+ * The page never reads an inbox and never labels anything a zombie (Sakib, 2026-11-27).
+ * Bottom bar: logo, links, ©, theme switch, language.
+ * Previous footer: _legacy/Footer.pre-figma-build.astro.
+ */
+import SubTile from '../components/brand/SubTile.astro';
 import CentryMark from '../components/brand/CentryMark.astro';
-import StoreBadge from '../components/ui/StoreBadge.astro';
-import smoke from '../assets/textures/footer-smoke-blur.webp';
-import haze from '../assets/icons/footer/haze.svg?url';
-import hazeDark from '../assets/icons/footer/haze-dark.svg?url';
-import ThemeToggle from '../components/ui/ThemeToggle.astro';
-import globe from '../assets/icons/footer/globe.svg?url';
-import w1 from '../assets/icons/footer/wisp-1.svg?url';
-import w2 from '../assets/icons/footer/wisp-2.svg?url';
-import w3 from '../assets/icons/footer/wisp-3.svg?url';
-import w4 from '../assets/icons/footer/wisp-4.svg?url';
-import w1d from '../assets/icons/footer/wisp-1-dark.svg?url';
-import w2d from '../assets/icons/footer/wisp-2-dark.svg?url';
-import w3d from '../assets/icons/footer/wisp-3-dark.svg?url';
-import w4d from '../assets/icons/footer/wisp-4-dark.svg?url';
+import type { Brand } from '../components/brand/brands';
 import { anchors, links, linkAttrs } from '../config/links';
 
-const product = [
-  { label: 'Features', href: anchors.features },
-  { label: 'App preview', href: anchors.appPreview },
-  { label: 'How it works', href: anchors.howItWorks },
-  { label: 'Pricing', href: anchors.pricing },
-  { label: 'FAQ', href: anchors.faq },
-  { label: 'Download', href: anchors.download },
+const apps: { b: Brand; name: string; price: number; on: boolean; tint: string }[] = [
+  { b: 'netflix', name: 'Netflix', price: 15.49, on: true, tint: '229 9 20' },
+  { b: 'spotify', name: 'Spotify', price: 10.99, on: true, tint: '30 215 96' },
+  { b: 'headspace', name: 'Headspace', price: 12.99, on: true, tint: '255 125 60' },
+  { b: 'duolingo', name: 'Duolingo', price: 6.99, on: true, tint: '88 204 2' },
+  { b: 'prime-video', name: 'Prime Video', price: 8.99, on: true, tint: '0 168 225' },
+  { b: 'hbo-max', name: 'HBO Max', price: 16.99, on: false, tint: '130 60 230' },
+  { b: 'midjourney', name: 'Midjourney', price: 10.0, on: false, tint: '120 120 130' },
 ];
-const resources = Object.values(links.resources);
-const company = [links.support, links.feedback, links.privacyPolicy, links.termsOfUse];
-// Figma front wisps: horizontal bleed (%) each side, bottom bleed (%)
-// Dark theme: the same wisps stroked #333438 (navy, 2026-11-14 rebrand; was #334542).
-const wisps = [
-  { src: w1, dark: w1d, x: 11.69, b: 0 },
-  { src: w2, dark: w2d, x: 11.39, b: 0 },
-  { src: w3, dark: w3d, x: 12.18, b: 3.8 },
-  { src: w4, dark: w4d, x: 12.47, b: 10.13 },
-];
+const money = (n: number) => `$${n.toFixed(2)}`;
+const total = apps.filter((a) => a.on).reduce((s, a) => s + a.price, 0);
+const year = 2026;
 ---
 
-<footer class="footer" aria-labelledby="footer-brand">
+<footer class="footer" aria-labelledby="footer-title" data-receipt>
   <div class="card">
-    <div class="smoke" aria-hidden="true" data-smoke-root>
-      <img class="haze only-light" src={haze} alt="" />
-      <img class="haze only-dark" src={hazeDark} alt="" />
-      <img class="texture only-light" src={smoke.src} alt="" />
-      <!-- Dark (Figma): the same smoke as "Dark smoke" (80%) -->
-      <span class="texture dark-smoke only-dark" style={`--mask:url(${smoke.src})`}></span>
-      <!-- rising smoke (WebGL, scripts/smoke.ts); replaces the two layers above once drawing -->
-      <canvas class="texture smoke-gl" data-smoke data-tint="light" data-src={smoke.src}></canvas>
-    </div>
+    <span class="glow" aria-hidden="true"></span>
+    <header class="head">
+      <h2 class="title" id="footer-title">See what you’re really paying.</h2>
+      <p class="sub">Tap the subscriptions you remember.<br /> Centry finds the ones you don’t.</p>
+    </header>
 
-    <!-- Dark (2026-11-14): indigo aurora rising behind the wordmark + a soft top sheen -->
-    <span class="aurora only-dark" aria-hidden="true"></span>
-    <span class="sheen-top only-dark" aria-hidden="true"></span>
-    <div class="inner">
-      <div class="brand-col">
-        <a class="brand" href={anchors.top} id="footer-brand">
-          <CentryMark size={24} />
-          <span>CentryAI</span>
-        </a>
-        <p class="tagline">Track, detect and cancel recurring subscriptions.<br />Free to start on Google Play.</p>
-        <div class="badges">
-          <StoreBadge store="google" size="md" />
-          <StoreBadge store="apple" size="md" />
+    <div class="play">
+      <div class="picker">
+        <p class="step">1 · Tap what you remember paying for</p>
+        <div class="grid">
+          {
+            apps.map((a) => (
+              <button class="app" type="button" aria-pressed={a.on ? 'true' : 'false'} data-name={a.name} data-price={a.price} style={`--tint:${a.tint}`}>
+                <span class="slot">
+                  <SubTile brand={a.b} size={48} />
+                  <span class="chk" aria-hidden="true" />
+                </span>
+                <span class="nm">{a.name}</span>
+                <span class="pr">{money(a.price)}</span>
+              </button>
+            ))
+          }
+          <a class="app more" href={anchors.download}>
+            <span class="slot plus" aria-hidden="true">+</span>
+            <span class="nm">+ More</span>
+            <span class="pr">90+ apps</span>
+          </a>
+        </div>
+        <div class="cta">
+          <a class="btn" {...linkAttrs(links.downloadApp)}>
+            Scan my inbox for the real bill
+            <span class="chip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 12.5l5-5M8.5 7.5h4v4" stroke="#2F7BFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+          </a>
+          <p class="fine">Inbox scan runs in the app · Pro, 7-day free trial · read-only, nothing stored</p>
         </div>
       </div>
 
-      <nav class="col" aria-label="Product">
-        <p class="col-title">Product</p>
-        <ul>{product.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-      </nav>
-      <nav class="col" aria-label="Resources">
-        <p class="col-title">Resources</p>
-        <ul>{resources.map((l) => <li><a {...linkAttrs(l)}>{l.label}</a></li>)}</ul>
-      </nav>
-      <nav class="col" aria-label="Company">
-        <p class="col-title">Company</p>
-        <ul>{company.map((l) => <li><a {...linkAttrs(l)}>{l.label}</a></li>)}</ul>
-      </nav>
-
-      <div class="bottom">
-        <p class="copy">© 2026 CentryAI. All rights reserved.</p>
-        <ul class="legal">
-          <li><a {...linkAttrs(links.privacy)}>Privacy</a></li>
-          <li><a {...linkAttrs(links.terms)}>Terms</a></li>
-          <li><a {...linkAttrs(links.cookies)}>Cookies</a></li>
-        </ul>
-        <div class="end">
-          <ThemeToggle variant="pill" />
-          <p class="lang"><img src={globe} alt="" width="14" height="14" />English</p>
+      <div class="printer-col">
+        <p class="step">2 · Your guess</p>
+        <div class="printer" aria-hidden="true">
+          <span class="feet"></span>
+          <div class="body">
+            <span class="brand-l"><CentryMark size={18} /> Centry</span>
+            <span class="status">Printing… <i class="led"></i></span>
+            <span class="slot-n"><span class="paper-in"></span></span>
+          </div>
+          <span class="teeth"></span>
+        </div>
+        <div class="receipt" role="status" aria-live="polite" aria-label="Your guessed monthly bill">
+          <p class="r-head">CENTRY BILL · NOV 25 2026 · 11:58</p>
+          <p class="dash"></p>
+          <ul class="lines" data-lines>
+            {apps.filter((a) => a.on).map((a) => (
+              <li><span>{a.name.toUpperCase()}</span><span>{money(a.price)}</span></li>
+            ))}
+          </ul>
+          <p class="dash"></p>
+          <p class="guess"><span>YOUR GUESS</span><span data-guess>{money(total)}/mo</span></p>
+          <p class="hid-l">WHAT USUALLY HIDES IN AN INBOX</p>
+          <p class="hid"><i style="width:64px"></i> FREE TRIAL → RENEWED <b></b></p>
+          <p class="hid"><i style="width:48px"></i> ANNUAL PLAN <b></b></p>
+          <p class="hid"><i style="width:72px"></i> IN-APP SUBSCRIPTION <b></b></p>
+          <p class="dash"></p>
+          <p class="total"><span>TOTAL</span><span><span data-total>{money(total)}</span>/mo + <em>?</em></span></p>
+          <span class="torn"></span>
         </div>
       </div>
     </div>
 
-    <p class="wordmark" aria-hidden="true" data-reveal>CentryAI</p>
-
-    <div class="front" aria-hidden="true">
-      {wisps.map((w) => <img class="only-light" src={w.src} alt="" style={`left:${-w.x}%;width:${100 + 2 * w.x}%;height:${100 + w.b}%`} />)}
-      {wisps.map((w) => <img class="only-dark" src={w.dark} alt="" style={`left:${-w.x}%;width:${100 + 2 * w.x}%;height:${100 + w.b}%`} />)}
+    <div class="bottom">
+      <a class="brand" href={anchors.top} id="footer-brand">
+        <span class="logo-tile"><CentryMark size={16} /></span>
+        CentryAI
+      </a>
+      <nav class="links" aria-label="Footer">
+        <a href={anchors.features}>Features</a>
+        <a href={anchors.howItWorks}>How it works</a>
+        <a href={anchors.pricing}>Pricing</a>
+        <a href={anchors.faq}>FAQ</a>
+        <a {...linkAttrs(links.contactSupport)}>Support</a>
+        <a {...linkAttrs(links.privacyPolicy)}>Privacy</a>
+        <a {...linkAttrs(links.terms)}>Terms</a>
+      </nav>
+      <p class="copy">© {year} CentryAI</p>
+      <div class="end">
+        <button class="theme" type="button" data-theme-toggle aria-label="Switch theme">
+          <span class="seg s-light"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="2.6" stroke="currentColor" stroke-width="1.3" /><path d="M7 1v1.4M7 11.6V13M1 7h1.4M11.6 7H13M2.8 2.8l1 1M10.2 10.2l1 1M2.8 11.2l1-1M10.2 3.8l1-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg></span>
+          <span class="seg s-dark"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11.8 8.6A5 5 0 0 1 5.4 2.2a5 5 0 1 0 6.4 6.4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /></svg></span>
+        </button>
+        <span class="lang">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.6" stroke="currentColor" stroke-width="1.2" /><path d="M1.6 7h10.8M7 1.4c1.6 1.6 2.4 3.5 2.4 5.6S8.6 11 7 12.6C5.4 11 4.6 9.1 4.6 7S5.4 3 7 1.4Z" stroke="currentColor" stroke-width="1.2" /></svg>
+          English
+        </span>
+      </div>
     </div>
   </div>
 </footer>
 
+<script>
+  import { initThemeToggle } from '../scripts/theme';
+  initThemeToggle();
+
+  document.querySelectorAll<HTMLElement>('[data-receipt]').forEach((root) => {
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('.app[aria-pressed]')];
+    const list = root.querySelector<HTMLElement>('[data-lines]');
+    const guess = root.querySelector<HTMLElement>('[data-guess]');
+    const total = root.querySelector<HTMLElement>('[data-total]');
+    const receipt = root.querySelector<HTMLElement>('.receipt');
+    const fmt = (n: number) => `$${n.toFixed(2)}`;
+    const render = () => {
+      const on = btns.filter((b) => b.getAttribute('aria-pressed') === 'true');
+      const sum = on.reduce((s, b) => s + Number(b.dataset.price), 0);
+      if (list) {
+        list.innerHTML = on.length
+          ? on.map((b) => `<li><span>${(b.dataset.name || '').toUpperCase()}</span><span>${fmt(Number(b.dataset.price))}</span></li>`).join('')
+          : '<li class="empty"><span>TAP AN APP TO ADD IT</span><span></span></li>';
+      }
+      if (guess) guess.textContent = `${fmt(sum)}/mo`;
+      if (total) total.textContent = fmt(sum);
+      receipt?.classList.remove('print');
+      void receipt?.offsetWidth;
+      receipt?.classList.add('print');
+    };
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        render();
+      }),
+    );
+  });
+</script>
+
 <style>
   .footer {
-    padding: 0 var(--section-inset);
+    --f-card: #ffffff;
+    --f-line: rgb(0 0 0 / 0.08);
+    --f-sub: #5c5f69;
+    --f-grey: #6e717b;
+    --f-off: rgb(10 10 12 / 0.035);
+    --f-off-ink: #8b8e97;
+    --paper: #fbfbfa;
+    --paper-ink: #1a1b1f;
+    --paper-dim: #8b8e97;
+    --redact: rgb(0 0 0 / 0.1);
+    --rule: rgb(0 0 0 / 0.08);
+    --seg-bg: rgb(0 0 0 / 0.04);
+    --seg-on: #ffffff;
+    padding: 0 21px 0;
   }
-  /* Full-bleed card; the 1224px content stays centred */
+  :global([data-theme='dark']) .footer {
+    --f-card: #0e0e10;
+    --f-line: rgb(255 255 255 / 0.08);
+    --f-sub: #acafb9;
+    --f-grey: #8b8e97;
+    --f-off: rgb(255 255 255 / 0.04);
+    --f-off-ink: #6e717b;
+    --paper: #f2f2f0;
+    --redact: rgb(0 0 0 / 0.12);
+    --rule: rgb(255 255 255 / 0.08);
+    --seg-bg: rgb(255 255 255 / 0.06);
+    --seg-on: rgb(255 255 255 / 0.14);
+  }
   .card {
     position: relative;
-    min-height: 770px;
-    border-radius: 32px 32px 0 0;
+    max-width: 1398px;
+    margin: 0 auto;
+    padding: 113px var(--gutter) 25px;
+    border-radius: 24px 24px 0 0;
+    background: var(--f-card);
+    box-shadow: inset 0 0 0 1px var(--f-line);
     overflow: hidden;
-    background: var(--color-surface);
-    box-shadow: var(--elevation-large);
+    isolation: isolate;
   }
-  .smoke,
-  .front {
+  .glow {
     position: absolute;
     inset: 0;
-    pointer-events: none;
+    z-index: -1;
+    background:
+      radial-gradient(40% 30% at 70% 55%, rgb(47 123 255 / 0.05), transparent 100%),
+      radial-gradient(30% 25% at 85% 70%, rgb(255 186 112 / 0.08), transparent 100%);
   }
-  .haze {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .smoke :global(.texture) {
-    position: absolute;
-    left: -40px;
-    top: -10px;
-    width: calc(100% + 80px);
-    height: 850px;
-    max-width: none;
-    object-fit: cover;
-    animation: smoke-drift 40s ease-in-out infinite alternate;
-  }
-  @keyframes smoke-drift {
-    from {
-      transform: translateX(-1.5%) scale(1.03);
-    }
-    to {
-      transform: translateX(1.5%) scale(1.06);
-    }
-  }
-  /* Dark (user, 2026-11-12): clean black like the hero — no grey haze or wisps;
-     only soft smoke drifting like clouds (30%, Figma 80%) */
-  :global([data-theme='dark']) .smoke .dark-smoke,
-  :global([data-theme='dark']) .smoke .smoke-gl {
-    opacity: 0.3;
-  }
-  :global([data-theme='dark']) .haze,
-  :global([data-theme='dark']) .front {
-    display: none;
-  }
-  .smoke-gl {
-    display: none;
-  }
-  .smoke.smoke-gl-on .smoke-gl {
-    display: block;
-    animation: none;
-  }
-  .smoke.smoke-gl-on :global(.texture:not(.smoke-gl)) {
-    display: none !important;
-  }
-  /* Dark (2026-11-14): the footer is its own slightly lifted navy surface, so it
-     separates from the page by tone alone — no edge stroke, softer divider. */
-  :global([data-theme='dark']) .card {
-    --footer-divider: rgba(255, 255, 255, 0.06);
-    background: linear-gradient(180deg, #131418 0%, #0e0f13 55%, #0a0b0f 100%);
-    box-shadow: none;
-  }
-  :global([data-theme='dark']) .lang img {
-    filter: brightness(0) invert(0.85);
-  }
-  .front {
-    opacity: 0.38;
-    height: 737px;
-  }
-  .front img {
-    position: absolute;
-    top: 0;
-    max-width: none;
-  }
-
-  .inner {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 486px 150px 270px 150px;
-    column-gap: 56px;
-    padding: 88px 100px 0;
-    max-width: 1424px;
-    margin-inline: auto;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 6.3px;
-    font-size: 18px;
-    font-weight: var(--fw-semibold);
-    letter-spacing: -0.18px;
-    border-radius: 8px;
-  }
-  .tagline {
-    margin-top: 16px;
-    font-size: 15px;
-    line-height: 24px;
-    letter-spacing: -0.1px;
-    color: var(--color-ink-2);
-  }
-  .badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 28px;
-  }
-  .col {
-    padding-top: 4px;
-  }
-  .col-title {
-    font-size: 14px;
-    font-weight: var(--fw-semibold);
-    line-height: 20px;
-    letter-spacing: -0.1px;
-  }
-  .col ul {
+  .head {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin-top: 16px;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
   }
-  .col a,
-  .legal a {
-    color: var(--color-ink-2);
-    border-radius: 4px;
-    transition: color var(--dur-base) var(--ease-out);
-  }
-  .col a {
-    font-size: 15px;
-    line-height: 20px;
-    letter-spacing: -0.15px;
-    white-space: nowrap;
-  }
-  .col a {
-    display: inline-block;
-    transition:
-      color var(--dur-base) var(--ease-out),
-      translate var(--dur-base) var(--ease-out);
-  }
-  .col a:hover,
-  .legal a:hover {
+  .title {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 1.6rem + 1.8vw, 48px);
+    font-weight: var(--fw-semibold);
+    line-height: 1.0834;
+    letter-spacing: -0.03em;
     color: var(--color-ink);
   }
-  @media (hover: hover) {
-    .col a:hover {
-      translate: 3px 0;
-    }
+  .sub {
+    font-size: clamp(17px, 0.95rem + 0.3vw, 20px);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--f-sub);
   }
-  /* brand reveal (user brief 2026-11-10): the wordmark rises out of the card's
-     bottom edge and its gradient brightens into place */
-  :global(.fx) .wordmark:not(:global(.is-in)) {
-    opacity: 0;
-  }
-  :global(.fx) .wordmark:global(.is-in) {
-    animation: wordmark-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
-  }
-  @keyframes wordmark-in {
-    from {
-      opacity: 0;
-      translate: 0 28%;
-      letter-spacing: -0.01em;
-    }
-  }
-  .bottom {
-    grid-column: 1 / -1;
+
+  .play {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    margin-top: 52px;
-    padding-top: 22px;
-    border-top: 1px solid var(--footer-divider, rgba(10, 10, 12, 0.1));
+    grid-template-columns: 432px 400px;
+    justify-content: space-between;
+    max-width: 960px;
+    margin: 64px auto 0;
   }
-  .copy {
-    font-size: 13px;
-    line-height: 18px;
-    letter-spacing: -0.1px;
-    color: var(--color-ink-3);
-  }
-  .legal {
-    display: flex;
-    gap: 24px;
+  .step {
     font-size: 13px;
     font-weight: var(--fw-medium);
-    line-height: 18px;
-    letter-spacing: -0.1px;
+    line-height: 16px;
+    color: var(--f-grey);
   }
-  /* Static language display (approved: no dropdown, no chevron) */
-  .end {
-    justify-self: end;
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 96px);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .app {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 122px;
+    padding-top: 12px;
+    border-radius: 14px;
+    background: var(--f-off);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background 250ms var(--ease-out),
+      translate 200ms var(--ease-out);
+  }
+  .app:hover {
+    translate: 0 -2px;
+  }
+  .app[aria-pressed='true'] {
+    background: rgb(var(--tint) / 0.12);
+  }
+  .slot {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    transition:
+      filter 250ms var(--ease-out),
+      opacity 250ms var(--ease-out);
+  }
+  .app[aria-pressed='false'] .slot {
+    filter: grayscale(1);
+    opacity: 0.55;
+  }
+  .chk {
+    position: absolute;
+    left: 36px;
+    top: -6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    background:
+      no-repeat center / 10px 10px
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2l2 2 4-4.2' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #5aaeff, #2f7bff);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25),
+      0 2px 2px rgb(47 123 255 / 0.35);
+    transition:
+      opacity 200ms var(--ease-out),
+      scale 250ms cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
+  .app[aria-pressed='false'] .chk {
+    opacity: 0;
+    scale: 0.5;
+  }
+  .nm {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: var(--fw-semibold);
+    line-height: 17px;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+  .pr {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--f-grey);
+  }
+  .app[aria-pressed='false'] .nm,
+  .app.more .nm {
+    color: var(--f-off-ink);
+  }
+  .plus {
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    border: 1px dashed rgb(128 128 140 / 0.35);
+    font-size: 22px;
+    color: var(--f-off-ink);
+  }
+  .cta {
+    margin-top: 20px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 8px 6px 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #5aaeff, #2f7bff);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 6px 8px rgb(47 123 255 / 0.28);
+    font-size: 16px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  :global([data-theme='dark']) .btn {
+    background: #ffffff;
+    color: #09090b;
+    box-shadow: none;
+  }
+  .chip {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 1px 1px rgb(20 14 90 / 0.25);
+  }
+  :global([data-theme='dark']) .chip {
+    background: #f0f1f4;
+  }
+  .fine {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--f-grey);
+  }
+
+  /* ---- printer (400 wide) ---- */
+  .printer-col {
+    position: relative;
+    width: 400px;
+  }
+  .printer {
+    position: relative;
+    z-index: 2;
+    height: 100px;
+    margin-top: 24px;
+  }
+  .body {
+    position: absolute;
+    inset: 0 0 6px;
+    border-radius: 18px;
+    background:
+      repeating-linear-gradient(180deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 2px),
+      linear-gradient(180deg, #2b2c30 0%, #17181b 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 10px 0 -2px #0b0b0d,
+      0 18px 24px rgb(0 0 0 / 0.25);
+  }
+  .feet {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: -4px;
+    height: 8px;
+    background:
+      linear-gradient(#0b0b0d, #0b0b0d) left / 34px 8px no-repeat,
+      linear-gradient(#0b0b0d, #0b0b0d) right / 34px 8px no-repeat;
+    border-radius: 3px;
+  }
+  .brand-l {
+    position: absolute;
+    left: 26px;
+    top: 22px;
     display: flex;
     align-items: center;
     gap: 8px;
-  }
-  .lang {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: var(--radius-pill);
-    background: var(--color-fill-1);
     font-size: 13px;
-    font-weight: var(--fw-medium);
-    line-height: 18px;
-    letter-spacing: -0.1px;
+    font-weight: var(--fw-semibold);
+    color: rgb(255 255 255 / 0.72);
+  }
+  .status {
+    position: absolute;
+    right: 32px;
+    top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    color: rgb(255 255 255 / 0.45);
+  }
+  .led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 6px rgb(52 211 153 / 0.8);
+    animation: led 1.4s ease-in-out infinite;
+  }
+  @keyframes led {
+    50% {
+      opacity: 0.45;
+    }
+  }
+  .slot-n {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 56px;
+    height: 24px;
+    border-radius: 12px;
+    background: #050506;
+    box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.6);
+  }
+  .paper-in {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    top: 6px;
+    height: 12px;
+    background: var(--paper);
+    opacity: 0.9;
+  }
+  .teeth {
+    position: absolute;
+    left: 34px;
+    right: 34px;
+    bottom: -8px;
+    height: 9px;
+    background: conic-gradient(from 135deg at 50% 0, #9a9ca3 90deg, transparent 0) 0 0 / 8px 9px repeat-x;
   }
 
-  .wordmark {
-    position: absolute;
-    left: 50%;
-    top: 480px;
-    transform: translateX(-50%);
-    font-size: min(330px, 22.9vw);
-    font-weight: var(--fw-bold);
-    line-height: 1;
-    letter-spacing: -0.035em;
-    white-space: nowrap;
-    color: transparent;
-    background: linear-gradient(
-      180deg,
-      /* 60/30/10: neutral ink wordmark (was an indigo gradient) */
-      rgb(10 10 12 / 0.9) 10%,
-      rgb(10 10 12 / 0.7) 42%,
-      rgb(10 10 12 / 0.3) 72%,
-      rgba(10, 10, 12, 0) 97%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    user-select: none;
-    pointer-events: none;
+  /* ---- receipt paper (320 wide) ---- */
+  .receipt {
+    position: relative;
+    z-index: 1;
+    width: 320px;
+    margin: -28px auto 0;
+    padding: 44px 24px 24px;
+    background: var(--paper);
+    box-shadow: 0 12px 24px rgb(0 0 0 / 0.08);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 13px;
+    color: var(--paper-ink);
+    transform-origin: top;
   }
-  /* dark only: fades out toward the bottom (user, 2026-11-12) */
-  :global([data-theme='dark']) .wordmark {
-    -webkit-mask-image: linear-gradient(180deg, #000 12%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.15) 68%, transparent 82%);
-    mask-image: linear-gradient(180deg, #000 12%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.15) 68%, transparent 82%);
+  .receipt.print {
+    animation: print 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes print {
+    from {
+      clip-path: inset(0 0 100% 0);
+      translate: 0 -20px;
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      translate: 0 0;
+    }
+  }
+  .r-head {
+    text-align: center;
+    font-weight: 500;
+  }
+  .dash {
+    height: 12px;
+    margin: 6px 0;
+    background: radial-gradient(circle, var(--paper-dim) 0.6px, transparent 0.9px) 0 50% / 8px 2px repeat-x;
+    opacity: 0.6;
+  }
+  .lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lines :global(li),
+  .guess,
+  .total {
+    display: flex;
+    justify-content: space-between;
+  }
+  .lines :global(li.empty) {
+    color: var(--paper-dim);
+  }
+  .guess {
+    font-weight: 600;
+  }
+  .hid-l {
+    margin-top: 6px;
+    font-size: 9px;
+    color: var(--paper-dim);
+  }
+  .hid {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 9px;
+    color: var(--paper-dim);
+  }
+  .hid i {
+    height: 8px;
+    background: var(--redact);
+  }
+  .hid b {
+    width: 36px;
+    height: 8px;
+    margin-left: auto;
+    background: var(--redact);
+  }
+  .total {
+    align-items: baseline;
+    font-weight: 600;
+  }
+  .total > span:last-child {
+    font-size: 16px;
+    line-height: 19px;
+  }
+  .total em {
+    font-style: normal;
+    color: #2f7bff;
+  }
+  .torn {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -8px;
+    height: 8px;
+    background: conic-gradient(from -45deg at 50% 100%, var(--paper) 90deg, transparent 0) 0 0 / 8px 8px repeat-x;
+  }
+
+  /* ---- bottom bar ---- */
+  .bottom {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 110px auto 0;
+    padding-top: 24px;
+    box-shadow: inset 0 1px 0 var(--rule);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: auto;
+    font-size: 17px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .logo-tile {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #ffffff, #ececf0);
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.06),
+      0 1px 2px rgb(0 0 0 / 0.06);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+  }
+  .links a {
+    font-size: 13px;
+    line-height: 16px;
+    color: var(--f-grey);
+    text-decoration: none;
+  }
+  .links a:hover {
+    color: var(--color-ink);
+  }
+  .copy {
+    margin-left: 26px;
+    font-size: 13px;
+    color: var(--f-grey);
+  }
+  .end {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .theme {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--seg-bg);
+    cursor: pointer;
+  }
+  .seg {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    color: var(--f-grey);
+  }
+  .s-light {
+    background: var(--seg-on);
+    color: #2f7bff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+  :global([data-theme='dark']) .s-light {
+    background: none;
+    color: var(--f-grey);
+    box-shadow: none;
+  }
+  :global([data-theme='dark']) .s-dark {
+    background: var(--seg-on);
+    color: #ffffff;
+  }
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--f-line);
+    font-size: 13px;
+    font-weight: var(--fw-medium);
+    color: var(--color-ink);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .smoke :global(.texture) {
+    .receipt.print,
+    .led {
       animation: none;
-    }
-  }
-
-  @media (max-width: 1199px) {
-    .inner {
-      grid-template-columns: 1fr 1fr 1.6fr 1fr;
-      column-gap: 32px;
-      padding: 72px var(--gutter) 0;
-    }
-    .brand-col {
-      grid-column: 1 / -1;
-      margin-bottom: 48px;
-    }
-    .col:nth-of-type(1) {
-      grid-column: 1 / 2;
     }
   }
   @media (max-width: 1023px) {
     .card {
-      min-height: 0;
-      padding-bottom: 34vw;
-      border-radius: 24px 24px 0 0;
+      padding-top: 88px;
     }
-    .inner {
-      grid-template-columns: 1fr 1fr;
-      row-gap: 40px;
+    .play {
+      grid-template-columns: minmax(0, 432px);
+      justify-content: center;
+      gap: 56px;
     }
-    .brand-col {
-      margin-bottom: 0;
-    }
-    .col:nth-of-type(2) {
-      grid-column: 1 / -1;
-      grid-row: 3;
-    }
-    .col a {
-      white-space: normal;
+    .printer-col {
+      width: min(400px, 100%);
+      margin: 0 auto;
     }
     .bottom {
-      margin-top: 8px;
-      grid-template-columns: 1fr auto;
-      row-gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 72px;
     }
     .copy {
-      grid-column: 1 / -1;
-    }
-    .lang {
-      justify-self: end;
-    }
-    .wordmark {
-      top: auto;
-      bottom: -6vw;
+      margin-left: 0;
     }
   }
-
-  /* ---- Dark footer (2026-11-14 polish) ----
-     Same language as the dark hero: navy surface, the light smoke texture glowing
-     indigo (screen) behind the wordmark, an aurora from below, a lit wordmark. */
-  :global([data-theme='dark']) .smoke .smoke-gl {
-    /* bluer, deeper indigo than --tex-indigo (which reads grey-mauve on dark) */
-    filter: grayscale(1) sepia(1) saturate(6) hue-rotate(176deg) brightness(0.7);
-    mix-blend-mode: screen;
-    opacity: 0.45;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 38%, #000 70%, #000 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, transparent 38%, #000 70%, #000 100%);
-  }
-  :global([data-theme='dark']) .smoke .dark-smoke {
-    display: none;
-  }
-  .aurora,
-  .sheen-top {
-    position: absolute;
-    pointer-events: none;
-  }
-  .aurora {
-    left: 50%;
-    bottom: -220px;
-    width: 1500px;
-    height: 620px;
-    transform: translateX(-50%);
-    background:
-      radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.12) 0%, rgb(var(--brand-rgb) / 0.04) 45%, transparent 100%); /* 60/30/10: was .28 */
-    filter: blur(24px);
-  }
-  .sheen-top {
-    /* light falling on the top edge — replaces the stroke */
-    left: 50%;
-    top: -160px;
-    width: 1100px;
-    height: 320px;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgb(var(--brand-light-rgb) / 0.14), transparent);
-  }
-  .inner {
-    position: relative;
-    z-index: 1;
-  }
-  .wordmark {
-    z-index: 1;
-  }
-  :global([data-theme='dark']) .wordmark {
-    /* brand indigo, lit only at the very top; no filter (a drop-shadow on clipped
-       text painted a box-shaped glow) */
-    background: linear-gradient(
-      180deg,
-      /* 60/30/10: soft white → navy wordmark (was indigo) */
-      #f2f2f2 0%,
-      #c7c9d1 26%,
-      #6e717b 52%,
-      #414246 76%,
-      rgb(65 66 70 / 0) 96%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    text-shadow: none;
-    filter: none;
+  @media (max-width: 767px) {
+    .footer {
+      padding: 0 8px;
+    }
+    .card {
+      padding-top: 64px;
+    }
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .app {
+      height: 112px;
+    }
+    .nm {
+      font-size: 12px;
+    }
+    .printer-col {
+      zoom: 0.85;
+    }
+    .bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .brand,
+    .end {
+      margin: 0;
+    }
   }
 </style>
-
