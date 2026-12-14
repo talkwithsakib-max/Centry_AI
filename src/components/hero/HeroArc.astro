@@ -11,6 +11,7 @@
  * Left = active (going in), right = cancelled (coming out grey).
  */
 import SubTile from '../brand/SubTile.astro';
+import CancelBadge from '../brand/CancelBadge.astro';
 import type { Brand } from '../brand/brands';
 
 // every brand the conveyor can carry: an active + a cancelled copy, cloned by scripts/hero-arc.ts
@@ -46,6 +47,7 @@ const place = (dx: number) => {
     slots.map((s) => (
       <span class:list={['slot', `t-${s.tier}`, s.state]} style={place(s.dx)} data-dx={s.dx} data-brand={s.brand}>
         <SubTile brand={s.brand} state={s.state} size={SIZE} class="at" />
+        {s.state === 'cancelled' && <CancelBadge class="xb" />}
       </span>
     ))
   }
@@ -54,7 +56,7 @@ const place = (dx: number) => {
       tplBrands.map((b) => (
         <span class="mv" data-b={b}>
           <span class="v v-on"><SubTile brand={b} size={SIZE} class="at" /></span>
-          <span class="v v-off"><SubTile brand={b} state="cancelled" size={SIZE} class="at" /></span>
+          <span class="v v-off"><SubTile brand={b} state="cancelled" size={SIZE} class="at" /><CancelBadge class="xb" /></span>
         </span>
       ))
     }
@@ -85,6 +87,13 @@ const place = (dx: number) => {
   .cancelled,
   .v-off {
     opacity: 0.95;
+  }
+  /* cancelled tiles carry the Figma "Cancel badge" (✕) on their top-right corner;
+     it rides inside the rotated tile, so it follows the curve with it */
+  .arc :global(.cancel-badge.xb) {
+    position: absolute;
+    left: 52px;
+    top: -8px;
   }
   /* ---- live conveyor (scripts/hero-arc.ts) ---- */
   .arc.is-live .slot {
