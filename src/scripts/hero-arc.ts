@@ -20,7 +20,7 @@ const ZOMBIES: Zombie[] = [
   { brand: 'youtube', app: 'YouTube Premium', days: 39, price: '$13.99' },
 ];
 // fillers between zombies (Netflix / Spotify are active elsewhere on the page: never a trigger)
-const FILL = ['netflix', 'spotify', 'hbo-max', 'netflix', 'spotify', 'youtube', 'spotify', 'netflix', 'prime-video', 'spotify', 'netflix', 'headspace'];
+const POOL = ['netflix', 'spotify', 'hbo-max', 'youtube', 'netflix', 'prime-video', 'spotify', 'headspace', 'midjourney', 'duolingo'];
 
 import { CX, arcY, arcRot } from './arc-geometry';
 const GAP = 110; // same spacing as the static arc
@@ -29,10 +29,31 @@ const HOLD = 2200;
 const MIN_GAP = 2500;
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
-const slotInfo = (s: number) =>
-  s % 3 === 0
-    ? { brand: ZOMBIES[mod(s / 3, ZOMBIES.length)].brand, zombie: ZOMBIES[mod(s / 3, ZOMBIES.length)] }
-    : { brand: FILL[mod(s - Math.floor(s / 3) - 1, FILL.length)], zombie: null };
+const zombieAt = (p: number) => ZOMBIES[mod(p, ZOMBIES.length)];
+/** The stream: zombie, filler, filler, zombie, … Two fillers sit between zombies p and
+ *  p+1; they are picked so no two neighbouring tiles ever show the same app. */
+const fillers = (p: number): [string, string] => {
+  const ban = new Set([zombieAt(p).brand, zombieAt(p + 1).brand]);
+  const out: string[] = [];
+  for (let i = 0; out.length < 2; i++) {
+    const b = POOL[mod(p * 3 + i, POOL.length)];
+    if (!ban.has(b) && !out.includes(b)) out.push(b);
+  }
+  return out as [string, string];
+};
+const slotInfo = (s: number) => {
+  const p = Math.floor(s / 3);
+  const r = mod(s, 3);
+  return r === 0 ? { brand: zombieAt(p).brand, zombie: zombieAt(p) } : { brand: fillers(p)[r - 1], zombie: null };
+};
+
+/* "What goes in comes out": the phone hides ±112 of the curve (150 half-width − 38 tile
+   half). Tiles cross that hidden stretch almost instantly, so the tile that just
+   disappeared on the left is the one that appears, grey, on the right. Tiles keep a
+   virtual position u (even 110 spacing); the screen position x skips the hidden part. */
+const HIDE = 112;
+const SKIP = 8; // u-units spent behind the phone (≈0.1s)
+const xOf = (u: number) => (Math.abs(u) >= SKIP ? u + Math.sign(u) * (HIDE - SKIP) : (u * HIDE) / SKIP);
 
 export function initHeroArc() {
   const arc = document.querySelector<HTMLElement>('[data-arc]');
@@ -50,7 +71,7 @@ export function initHeroArc() {
   const proto = new Map<string, HTMLElement>();
   tpl.content.querySelectorAll<HTMLElement>('[data-b]').forEach((n) => proto.set(n.dataset.b!, n));
 
-  type Tile = { el: HTMLElement; x: number; slot: number; off: boolean };
+  type Tile = { el: HTMLElement; x: number; slot: number; off: boolean }; // x here = virtual u
   let tiles: Tile[] = [];
   let xEnd = 800;
   let speed = (2 * xEnd) / CROSS_S;
@@ -64,9 +85,10 @@ export function initHeroArc() {
     return t;
   };
   const draw = (t: Tile) => {
-    const y = arcY(t.x);
-    const rot = arcRot(t.x);
-    t.el.style.transform = `translate3d(${(CX + t.x - 38).toFixed(2)}px,${(y - 38).toFixed(2)}px,0) rotate(${rot.toFixed(2)}deg)`;
+    const x = xOf(t.x);
+    const y = arcY(x);
+    const rot = arcRot(x);
+    t.el.style.transform = `translate3d(${(CX + x - 38).toFixed(2)}px,${(y - 38).toFixed(2)}px,0) rotate(${rot.toFixed(2)}deg)`;
   };
 
   // visible half-width of the card in phone units (+ a tile of margin)
@@ -74,9 +96,9 @@ export function initHeroArc() {
     const card = hero.querySelector<HTMLElement>('.hero-card') ?? hero;
     const scale = phone.getBoundingClientRect().width / 300 || 1;
     const half = card.getBoundingClientRect().width / 2 / scale;
-    xEnd = Math.ceil(half + 60);
+    xEnd = Math.ceil(half + 60) - (HIDE - SKIP); // in u
     // same calm pace on wide screens; a floor so small screens still get a zombie every ~5s
-    speed = Math.max(70, (2 * Math.min(xEnd, 800)) / CROSS_S);
+    speed = Math.max(70, (2 * Math.min(xEnd + HIDE - SKIP, 800)) / CROSS_S);
   };
   const build = () => {
     tiles.forEach((t) => t.el.remove());
