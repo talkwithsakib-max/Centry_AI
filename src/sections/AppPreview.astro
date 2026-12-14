@@ -95,7 +95,7 @@ const items = [
     --ap-card: #ffffff;
     --ap-line: rgb(0 0 0 / 0.08);
     --ap-shadow: 0 1px 2px rgb(15 18 26 / 0.05), 0 4px 12px rgb(15 18 26 / 0.04), 0 16px 32px -12px rgb(15 18 26 / 0.05);
-    --shade: rgb(246 246 247 / 0.55);
+    --shade: rgb(247 247 248 / 0.18); /* Figma depth shade #f7f7f82e */
     --btn: #ffffff;
     --btn-line: rgb(0 0 0 / 0.08);
     --grey: #6e717b;
@@ -172,45 +172,74 @@ const items = [
   }
   .shade {
     position: absolute;
-    inset: 0;
-    border-radius: 40px;
+    inset: 8.33px; /* over the screen only (side cards have no device frame) */
+    border-radius: var(--sr, 36px);
     background: var(--shade);
     opacity: 0;
     transition: opacity 600ms var(--ease-out);
     pointer-events: none;
   }
-  /* slots: centre → 264 wide; ±1 → 198 (×0.75) at x121 / x495; ±2 → 173 (×0.655) at x0 / x641 */
+  /* slots (Figma "Screens" 814 × 552): centre = device 264 × 552 at x275.
+     Side cards are the bare screen (no device frame) in a white card, r18:
+     ±1 → 198 × 429 at x121 / x495 (screen 247 → ×0.8016), ±2 → 173 × 375 at x0 / x641
+     (×0.7004). All are centred on the device's vertical centre. */
   .ph[data-slot='c'] {
     z-index: 5;
     cursor: default;
   }
-  .ph[data-slot='l1'] {
-    z-index: 4;
-    translate: -187px 77px;
-    scale: 0.75;
-  }
+  .ph[data-slot='l1'],
   .ph[data-slot='r1'] {
     z-index: 4;
-    translate: 187px 77px;
-    scale: 0.75;
+    scale: 0.8016;
+    --sr: 22.5px;
   }
-  .ph[data-slot='l2'] {
-    z-index: 3;
-    translate: -361px 78px;
-    scale: 0.655;
+  .ph[data-slot='l1'] {
+    translate: -187px 1.5px;
   }
+  .ph[data-slot='r1'] {
+    translate: 187px 1.5px;
+  }
+  .ph[data-slot='l2'],
   .ph[data-slot='r2'] {
     z-index: 3;
-    translate: 361px 78px;
-    scale: 0.655;
+    scale: 0.7004;
+    --sr: 25.7px;
   }
-  .ph[data-slot='l1'] .shade,
-  .ph[data-slot='r1'] .shade {
-    opacity: 0.45;
+  .ph[data-slot='l2'] {
+    translate: -320.5px 1.5px;
   }
-  .ph[data-slot='l2'] .shade,
-  .ph[data-slot='r2'] .shade {
-    opacity: 0.75;
+  .ph[data-slot='r2'] {
+    translate: 320.5px 1.5px;
+  }
+  .ph :global(.btn),
+  .ph :global(.frame),
+  .ph :global(.frame-hl),
+  .ph :global(.bezel),
+  .ph :global(.glare) {
+    transition: opacity 600ms var(--ease-out);
+  }
+  .ph:not([data-slot='c']) :global(.btn),
+  .ph:not([data-slot='c']) :global(.frame),
+  .ph:not([data-slot='c']) :global(.frame-hl),
+  .ph:not([data-slot='c']) :global(.bezel),
+  .ph:not([data-slot='c']) :global(.glare) {
+    opacity: 0;
+  }
+  /* side card: white card edge + Figma shadow (0 2 6 / 0 16 40), radius 18 after scaling */
+  .ph :global(.screen) {
+    transition:
+      border-radius 600ms var(--ease-out),
+      box-shadow 600ms var(--ease-out);
+  }
+  .ph:not([data-slot='c']) :global(.screen) {
+    border-radius: calc(var(--sr) / 0.88);
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.08),
+      0 2px 6px rgb(0 0 0 / 0.05),
+      0 16px 40px rgb(0 0 0 / 0.1);
+  }
+  .ph:not([data-slot='c']) .shade {
+    opacity: 1;
   }
 
   /* ---- caption ---- */
@@ -229,8 +258,8 @@ const items = [
   .nav-btn {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 38px; /* Figma 37–36 × 38 */
+    height: 38px;
     border-radius: 50%;
     background: var(--btn);
     box-shadow:
@@ -245,24 +274,31 @@ const items = [
   }
   .label {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 10px;
-    min-width: 230px;
+    min-width: 183px;
     justify-content: center;
     white-space: nowrap;
   }
   .l1 {
-    font-family: var(--font-heading);
-    font-size: 20px;
+    font-size: 16px; /* Figma: Inter SemiBold 16/24 */
     font-weight: var(--fw-semibold);
-    letter-spacing: -0.02em;
+    line-height: 24px;
+    letter-spacing: -0.01em;
     color: var(--color-ink);
   }
   .l2,
   .l3 {
-    font-size: 14px;
-    font-weight: var(--fw-medium);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
     color: var(--grey);
+  }
+  .l2 {
+    font-weight: 400;
+  }
+  .l3 {
+    font-weight: var(--fw-medium);
   }
   .dots {
     display: flex;
@@ -293,6 +329,10 @@ const items = [
   @media (max-width: 1023px) {
     .screens {
       zoom: 0.8;
+    }
+    .nav-btn {
+      width: 44px; /* touch target */
+      height: 44px;
     }
   }
   @media (max-width: 767px) {
