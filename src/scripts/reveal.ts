@@ -13,6 +13,8 @@
  * The page gets html.fx from the inline head script only when motion is allowed;
  * without it (reduced motion / no JS) everything shows statically.
  */
+import { initSplit, initStagger } from './motion';
+
 const EASE_OUT = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export function renderCount(el: HTMLElement, v: number) {
@@ -120,6 +122,8 @@ function initMagnetic() {
 export function initMotion() {
   (window as unknown as { __fxReady?: boolean }).__fxReady = true;
   if (!motionOn()) return;
+  initSplit();
+  initStagger();
   initReveal();
   initMagnetic();
 }

@@ -38,15 +38,15 @@ const cells = map.flatMap((row, r) => [...row].map((t, c) => ({ t, r, c })));
 <section class="privacy" id="privacy" aria-labelledby="privacy-title" data-reveal>
   <div class="container">
     <header class="head">
-      <h2 class="title" id="privacy-title">Your inbox stays yours.</h2>
-      <p class="sub">
+      <h2 class="title" id="privacy-title" data-split>Your inbox stays yours.</h2>
+      <p class="sub" data-r="soft" style="--rd:220ms">
         CentryAI reads only subscription receipts, with read-only Gmail access.<br class="br" /> We never sell your data, never
         train AI on it, and never store your emails.
       </p>
     </header>
 
     <div class="body" data-privacy>
-      <div class="card" data-state="read-only" aria-hidden="true">
+      <div class="card" data-state="read-only" aria-hidden="true" data-r="clip" style="--rd:200ms">
         <span class="glow g-cool"></span>
         <Fit w={600} h={520}>
           <div class="stage">
@@ -61,7 +61,7 @@ const cells = map.flatMap((row, r) => [...row].map((t, c) => ({ t, r, c })));
         </Fit>
       </div>
 
-      <div class="acc">
+      <div class="acc" data-stagger="left 360 80">
         {
           items.map((it, i) => (
             <details class="item" name="privacy-acc" data-id={it.id} open={i === 0}>
@@ -78,7 +78,7 @@ const cells = map.flatMap((row, r) => [...row].map((t, c) => ({ t, r, c })));
       </div>
     </div>
 
-    <p class="note">
+    <p class="note" data-r="fade" style="--rd:700ms">
       CentryAI’s use of Google user data follows the Google API Services User Data Policy,<br class="nb" /> including the Limited Use
       requirements. <a {...linkAttrs(links.privacyPolicy)}>Read our privacy policy →</a>
     </p>

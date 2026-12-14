@@ -29,18 +29,18 @@ const total = apps.filter((a) => a.on).reduce((s, a) => s + a.price, 0);
 const year = 2026;
 ---
 
-<footer class="footer" aria-labelledby="footer-title" data-receipt>
-  <div class="card">
+<footer class="footer" aria-labelledby="footer-title" data-receipt data-reveal>
+  <div class="card" data-r="clip">
     <span class="glow" aria-hidden="true" style={`--dawn:url("${dawnDark}")`}></span>
     <header class="head">
-      <h2 class="title" id="footer-title">See what you’re really paying.</h2>
-      <p class="sub">Tap the subscriptions you remember.<br /> Centry finds the ones you don’t.</p>
+      <h2 class="title" id="footer-title" data-split style="--sd:260ms">See what you’re really paying.</h2>
+      <p class="sub" data-r="soft" style="--rd:520ms">Tap the subscriptions you remember.<br /> Centry finds the ones you don’t.</p>
     </header>
 
-    <div class="play">
+    <div class="play" data-r="soft" style="--rd:480ms">
       <div class="picker">
         <p class="step">1 · Tap what you remember paying for</p>
-        <div class="grid">
+        <div class="grid" data-stagger="pop 600 40">
           {
             apps.map((a) => (
               <button class="app" type="button" aria-pressed={a.on ? 'true' : 'false'} data-name={a.name} data-price={a.price} style={`--tint:${a.tint}`}>
@@ -60,7 +60,7 @@ const year = 2026;
           </a>
         </div>
         <div class="cta">
-          <a class="btn" {...linkAttrs(links.downloadApp)}>
+          <a class="btn" data-magnetic {...linkAttrs(links.downloadApp)}>
             Scan my inbox for the real bill
             <span class="chip" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 12.5l5-5M8.5 7.5h4v4" stroke="#2F7BFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -70,7 +70,7 @@ const year = 2026;
         </div>
       </div>
 
-      <div class="printer-col">
+      <div class="printer-col" data-r="rise" style="--rd:700ms">
         <p class="step">2 · Your guess</p>
         <div class="printer" aria-hidden="true">
           <span class="foot fl"></span>

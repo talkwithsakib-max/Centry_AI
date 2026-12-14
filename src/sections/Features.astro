@@ -66,13 +66,13 @@ const bars = [
   <div class="pin">
   <div class="container">
     <header class="head">
-      <h2 class="title" id="features-title">Find it. Score it. Cut it.</h2>
-      <p class="sub">Four tools, one job: stop paying for things you don’t use.</p>
+      <h2 class="title" id="features-title" data-split>Find it. Score it. Cut it.</h2>
+      <p class="sub" data-r="soft" style="--rd:220ms">Four tools, one job: stop paying for things you don’t use.</p>
     </header>
   </div>
 
   <div class="rail">
-    <div class="grid" role="list">
+    <div class="grid" role="list" data-stagger="rise 300 90">
       {
         cards.map((c) => (
           <article class:list={['tile', `k-${c.kind}`]} role="listitem" id={`feature-${c.f.id}`} aria-labelledby={`f-${c.f.id}`} style={`--w:${c.w};--sw:${c.sw}`}>

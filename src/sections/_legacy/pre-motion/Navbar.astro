@@ -1,0 +1,265 @@
+---
+/**
+ * Figma "Navbar" (1616:25621): 826 × 62 glass pill, 21px below the hero top. No theme toggle
+ * here in the Nov 2026 design — the switch lives in the footer.
+ * Below 900px it collapses to brand · Download · menu button (MobileMenu).
+ */
+import CentryMark from '../brand/CentryMark.astro';
+import FeaturesDropdown from './FeaturesDropdown.astro';
+import MobileMenu from './MobileMenu.astro';
+import { anchors, links, linkAttrs } from '../../config/links';
+---
+
+<header class="nav-wrap">
+  <nav class="navbar" aria-label="Main">
+    <div class="left">
+      <a class="brand" href={anchors.top} aria-label="CentryAI home">
+        <span class="logo-tile"><CentryMark size={16} /></span>
+        <span class="wordmark">CentryAI</span>
+      </a>
+    </div>
+
+    <ul class="links">
+      <li><FeaturesDropdown /></li>
+      <li><a class="nav-link" href={anchors.howItWorks}>How it works</a></li>
+      <li><a class="nav-link" href={anchors.pricing}>Pricing</a></li>
+      <li><a class="nav-link" href={anchors.faq}>FAQ</a></li>
+    </ul>
+
+    <div class="right">
+      <a class="nav-link login" {...linkAttrs(links.logIn)}>Log in</a>
+      <a class="download" {...linkAttrs(links.downloadApp)}>
+        <span class="download-label">Download<span class="download-app"> app</span></span>
+        <span class="arrow-chip" aria-hidden="true"><svg viewBox="0 0 28 28" width="20" height="20" fill="none"><path d="M10.5 17.5 17.5 10.5M17.5 16.19V10.5h-5.69" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+      </a>
+      <MobileMenu />
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav-wrap {
+    position: absolute;
+    top: 13px; /* Figma Navbar y13 inside the 8px-inset hero card */
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding-inline: 16px;
+    pointer-events: none;
+  }
+  .navbar {
+    pointer-events: auto;
+    position: relative;
+    width: 826px;
+    max-width: 100%;
+    height: 62px;
+    display: flex;
+    justify-content: space-between; /* Figma: logo · links · right, equal gaps */
+    align-items: center;
+    padding: 0 12px 0 20px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 8px 12px rgba(0, 0, 0, 0.05);
+  }
+  .left,
+  .right {
+    min-width: 0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .right {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+  }
+  /* Figma "Centry / Logo tile" 28 */
+  .logo-tile {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 50%, #ececf0 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 #ffffff,
+      0 2px 5px rgba(0, 0, 0, 0.06),
+      0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  /* Final Dark navbar (1616:25620): bare 24px mark (no tile), wordmark at x30 */
+  :global([data-theme='dark']) .logo-tile {
+    width: 24px;
+    height: 24px;
+    background: none;
+    box-shadow: none;
+  }
+  :global([data-theme='dark']) .logo-tile :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+  :global([data-theme='dark']) .brand {
+    gap: 6px;
+  }
+  :global([data-theme='dark']) .nav-wrap {
+    top: 20px; /* Final Dark Navbar y20 */
+  }
+  :global([data-theme='dark']) .login {
+    font-size: 14px;
+  }
+  .wordmark {
+    font-size: 16px;
+    font-weight: var(--fw-semibold);
+    line-height: 24px;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* Shared nav link (also used by FeaturesDropdown trigger) */
+  :global(.nav-link) {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 15.5px;
+    font-size: 14px;
+    font-weight: var(--fw-medium);
+    letter-spacing: 0.01em;
+    line-height: 16px;
+    color: #52555e;
+    white-space: nowrap;
+    transition:
+      background var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out);
+  }
+  :global(.nav-link:hover),
+  :global(.nav-link:focus-visible) {
+    background: var(--color-fill-1);
+    color: var(--color-ink);
+  }
+  :global(.nav-link:active) {
+    transform: translateY(1px);
+  }
+
+  .download {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 6px 8px 6px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-nav-button);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 6px 8px rgba(47, 123, 255, 0.28);
+    color: var(--color-btn-ink);
+    font-size: 16px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: -0.01em;
+    line-height: 24px;
+    white-space: nowrap;
+    transition:
+      background var(--dur-base) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .download:hover {
+      background: var(--gradient-nav-button-hover);
+    }
+  }
+  .download:active {
+    transform: translateY(1px);
+  }
+  /* white chip + brand arrow, so it reads on the indigo button in both themes */
+  .arrow-chip {
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    color: var(--color-brand);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+    flex: none;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .download:hover .arrow-chip {
+      transform: rotate(45deg);
+    }
+  }
+
+  /* ---------- Dark (Figma "Home 2 — Dark" navbar) ---------- */
+  :global([data-theme='dark']) .navbar {
+    background: rgba(17, 17, 19, 0.72);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 8px 12px rgba(0, 0, 0, 0.3);
+  }
+  :global([data-theme='dark']) :global(.nav-link) {
+    color: #acafb9;
+  }
+  :global([data-theme='dark']) .wordmark {
+    color: var(--color-ink-1);
+  }
+  :global([data-theme='dark']) .download {
+    box-shadow: none;
+  }
+  /* Figma dark arrow-chip (1616:25461): #efeeee, 0 1 1 rgba(20,14,90,.25), inset 0 −1 0 rgba(20,14,90,.08) */
+  :global([data-theme='dark']) .arrow-chip {
+    background: #efeeee;
+    color: #09090b;
+    box-shadow:
+      0 1px 1px rgba(20, 14, 90, 0.25),
+      inset 0 -1px 0 rgba(20, 14, 90, 0.08);
+  }
+  /* "Log in": Figma 12px, padding 7 / 11 */
+  .login {
+    padding: 7px 11px;
+    font-size: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- Compact (tablet + mobile) ---------- */
+  @media (max-width: 899px) {
+    .nav-wrap,
+    :global([data-theme='dark']) .nav-wrap {
+      top: 16px;
+    }
+    .navbar {
+      padding-left: 16px;
+    }
+    .links,
+    .login {
+      display: none;
+    }
+    .navbar {
+      grid-template-columns: auto 1fr;
+    }
+    .right {
+      gap: 4px;
+    }
+  }
+  @media (max-width: 420px) {
+    .download-app {
+      display: none;
+    }
+  }
+</style>
+
+

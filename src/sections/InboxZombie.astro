@@ -26,11 +26,11 @@ const sparks = [
 ];
 ---
 
-<section class="iz" id="inbox-zombie" aria-labelledby="scanner-title" data-iz data-step="1">
+<section class="iz" id="inbox-zombie" aria-labelledby="scanner-title" data-iz data-step="1" data-reveal>
   <div class="pin">
     <div class="container">
       <div class="left">
-        <div class="tabs" role="tablist" aria-label="Inbox scanner and zombie alert">
+        <div class="tabs" data-r="soft" role="tablist" aria-label="Inbox scanner and zombie alert">
           <button class="tab" role="tab" type="button" data-tab="1" aria-selected="true">
             <span class="track"><span class="fill"></span></span>
             <span class="lbl"><span class="no">01</span> Inbox scanner</span>
@@ -43,12 +43,12 @@ const sparks = [
 
         <div class="copies">
           <div class="copy c1" data-copy="1">
-            <h2 class="title" id="scanner-title">You forgot you had them. Your inbox didn’t.</h2>
-            <p class="body">
+            <h2 class="title" id="scanner-title" data-split style="--sd:120ms">You forgot you had them. Your inbox didn’t.</h2>
+            <p class="body" data-r="soft" style="--rd:380ms">
               Other trackers make you add everything by hand. CentryAI reads your inbox receipts and finds every charge,
               even the ones from 3 years ago you forgot.
             </p>
-            <ul class="checks">
+            <ul class="checks" data-stagger="left 520 80">
               {checks.map((c) => (
                 <li>
                   <span class="ck" aria-hidden="true" />
@@ -58,7 +58,7 @@ const sparks = [
             </ul>
           </div>
           <div class="copy c2" data-copy="2">
-            <h2 class="title" id="zombie-title">You’re paying for things you forgot exist.</h2>
+            <h2 class="title" id="zombie-title" data-split>You’re paying for things you forgot exist.</h2>
             <p class="body">
               A zombie is a subscription you stopped using but still pay for. CentryAI scores each one, so you know
               exactly what to cut.
@@ -71,7 +71,7 @@ const sparks = [
         </div>
       </div>
 
-      <div class="right" aria-hidden="true">
+      <div class="right" aria-hidden="true" data-r="clip" style="--rd:200ms">
         <Fit w={688} h={597}>
           <div class="stack">
             <!-- card 2: zombie scores -->

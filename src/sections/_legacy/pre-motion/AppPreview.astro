@@ -1,0 +1,359 @@
+---
+/**
+ * Figma "App preview" — Light 1381:9324, Dark 1113:7044. One rounded card: centred title,
+ * a fan of five phones (centre 264 wide, then 198, then 173 with a depth shade) and a
+ * caption with prev / next arrows, "label · screen · 01 / 05" and dots.
+ * Phone screens reuse the screens already in code (Sakib, 2026-12-14: no new app screens):
+ * Home = App/Home (dark); the others are the existing centry/* screens.
+ * Previous version (scroll-driven tabs): _legacy/AppPreview.pre-figma-build.astro.
+ */
+import IPhone from '../components/devices/IPhone.astro';
+import AppHome from '../components/screens/app/AppHome.astro';
+import InsightsScreen from '../components/screens/centry/InsightsScreen.astro';
+import SubscriptionsScreen from '../components/screens/centry/SubscriptionsScreen.astro';
+import CalendarScreen from '../components/screens/centry/CalendarScreen.astro';
+import ScanScreen from '../components/screens/centry/ScanScreen.astro';
+
+const items = [
+  { label: 'At a glance', screen: 'Home', C: AppHome },
+  { label: 'Never surprised', screen: 'Calendar', C: CalendarScreen },
+  { label: 'Inbox, scanned', screen: 'Scan', C: ScanScreen },
+  { label: 'Every subscription', screen: 'Subscriptions', C: SubscriptionsScreen },
+  { label: 'Where it goes', screen: 'Analytics', C: InsightsScreen },
+];
+---
+
+<section class="app-preview" id="app-preview" aria-labelledby="ap-title" data-reveal>
+  <div class="container">
+    <div class="card" data-carousel data-i="0">
+      <span class="glow" aria-hidden="true"></span>
+      <h2 class="title" id="ap-title">See CentryAI in action.</h2>
+
+      <div class="screens" aria-hidden="true">
+        {
+          items.map((it, i) => (
+            <div class="ph" data-item={i}>
+              <IPhone width={264}>
+                <it.C />
+              </IPhone>
+              <span class="shade" />
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="bottom">
+        <div class="caption">
+          <button class="nav-btn" type="button" data-prev aria-label="Previous screen">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <p class="label" aria-live="polite">
+            <span class="l1" data-l1>{items[0].label}</span>
+            <span class="l2" data-l2>{items[0].screen}</span>
+            <span class="l3" data-l3>01 / 05</span>
+          </p>
+          <button class="nav-btn" type="button" data-next aria-label="Next screen">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+        <div class="dots" role="tablist" aria-label="App screens">
+          {items.map((it, i) => <button class="dot" type="button" role="tab" data-dot={i} aria-label={`${it.label}: ${it.screen}`} aria-selected={i === 0 ? 'true' : 'false'} />)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const data = JSON.parse(
+    '[{"l":"At a glance","s":"Home"},{"l":"Never surprised","s":"Calendar"},{"l":"Inbox, scanned","s":"Scan"},{"l":"Every subscription","s":"Subscriptions"},{"l":"Where it goes","s":"Analytics"}]',
+  ) as { l: string; s: string }[];
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const phones = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const n = phones.length;
+    const slot = (off: number) => (['c', 'r1', 'r2', 'l2', 'l1'] as const)[((off % n) + n) % n];
+    const go = (i: number) => {
+      i = ((i % n) + n) % n;
+      root.dataset.i = String(i);
+      phones.forEach((p, k) => (p.dataset.slot = slot(k - i)));
+      dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)));
+      root.querySelector('[data-l1]')!.textContent = data[i].l;
+      root.querySelector('[data-l2]')!.textContent = data[i].s;
+      root.querySelector('[data-l3]')!.textContent = `0${i + 1} / 0${n}`;
+    };
+    root.querySelector('[data-prev]')?.addEventListener('click', () => go(Number(root.dataset.i) - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => go(Number(root.dataset.i) + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    phones.forEach((p, k) => p.addEventListener('click', () => go(k)));
+    go(0);
+  });
+</script>
+
+<style>
+  .app-preview {
+    --ap-card: #ffffff;
+    --ap-line: rgb(0 0 0 / 0.08);
+    --ap-shadow: 0 1px 2px rgb(15 18 26 / 0.05), 0 4px 12px rgb(15 18 26 / 0.04), 0 16px 32px -12px rgb(15 18 26 / 0.05);
+    --shade: rgb(247 247 248 / 0.18); /* Figma depth shade #f7f7f82e */
+    --btn: #ffffff;
+    --btn-line: rgb(0 0 0 / 0.08);
+    --grey: #6e717b;
+    --dot: rgb(0 0 0 / 0.14);
+    --dot-on: #0a0a0c;
+    padding: 56px 0;
+  }
+  :global([data-theme='dark']) .app-preview {
+    --ap-card: #0e0e10;
+    --ap-line: rgb(255 255 255 / 0.08);
+    --ap-shadow: none;
+    --shade: rgb(8 8 8 / 0.5);
+    --btn: rgb(255 255 255 / 0.06);
+    --btn-line: rgb(255 255 255 / 0.1);
+    --grey: #8b8e97;
+    --dot: rgb(255 255 255 / 0.18);
+    --dot-on: #ffffff;
+  }
+  .container {
+    max-width: calc(1244px + 2 * var(--gutter));
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 57px 24px 57px;
+    border-radius: 16px;
+    background: var(--ap-card);
+    box-shadow:
+      inset 0 0 0 1px var(--ap-line),
+      var(--ap-shadow);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(45% 40% at 50% 55%, rgb(47 123 255 / 0.08), transparent 100%);
+  }
+  :global([data-theme='dark']) .glow {
+    background: radial-gradient(45% 40% at 50% 55%, rgb(222 232 255 / 0.05), transparent 100%);
+  }
+  .title {
+    font-family: var(--font-heading);
+    font-size: clamp(34px, 1.6rem + 1.8vw, 48px);
+    font-weight: var(--fw-semibold);
+    line-height: 1.0834;
+    letter-spacing: -0.03em;
+    text-align: center;
+    color: var(--color-ink);
+  }
+
+  /* ---- fan of phones (Figma "Screens" 814 × 552) ---- */
+  .screens {
+    position: relative;
+    width: 814px;
+    height: 552px;
+    margin-top: 32px;
+  }
+  .ph {
+    position: absolute;
+    left: 275px;
+    top: 0;
+    width: 264px;
+    transform-origin: center center;
+    transition:
+      translate 600ms cubic-bezier(0.65, 0, 0.35, 1),
+      scale 600ms cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 600ms var(--ease-out);
+    cursor: pointer;
+  }
+  .shade {
+    position: absolute;
+    inset: 8.33px; /* over the screen only (side cards have no device frame) */
+    border-radius: var(--sr, 36px);
+    background: var(--shade);
+    opacity: 0;
+    transition: opacity 600ms var(--ease-out);
+    pointer-events: none;
+  }
+  /* slots (Figma "Screens" 814 × 552): centre = device 264 × 552 at x275.
+     Side cards are the bare screen (no device frame) in a white card, r18:
+     ±1 → 198 × 429 at x121 / x495 (screen 247 → ×0.8016), ±2 → 173 × 375 at x0 / x641
+     (×0.7004). All are centred on the device's vertical centre. */
+  .ph[data-slot='c'] {
+    z-index: 5;
+    cursor: default;
+  }
+  .ph[data-slot='l1'],
+  .ph[data-slot='r1'] {
+    z-index: 4;
+    scale: 0.8016;
+    --sr: 22.5px;
+  }
+  .ph[data-slot='l1'] {
+    translate: -187px 1.5px;
+  }
+  .ph[data-slot='r1'] {
+    translate: 187px 1.5px;
+  }
+  .ph[data-slot='l2'],
+  .ph[data-slot='r2'] {
+    z-index: 3;
+    scale: 0.7004;
+    --sr: 25.7px;
+  }
+  .ph[data-slot='l2'] {
+    translate: -320.5px 1.5px;
+  }
+  .ph[data-slot='r2'] {
+    translate: 320.5px 1.5px;
+  }
+  .ph :global(.btn),
+  .ph :global(.frame),
+  .ph :global(.frame-hl),
+  .ph :global(.bezel),
+  .ph :global(.glare) {
+    transition: opacity 600ms var(--ease-out);
+  }
+  .ph:not([data-slot='c']) :global(.btn),
+  .ph:not([data-slot='c']) :global(.frame),
+  .ph:not([data-slot='c']) :global(.frame-hl),
+  .ph:not([data-slot='c']) :global(.bezel),
+  .ph:not([data-slot='c']) :global(.glare) {
+    opacity: 0;
+  }
+  /* side card: white card edge + Figma shadow (0 2 6 / 0 16 40), radius 18 after scaling */
+  .ph :global(.screen) {
+    transition:
+      border-radius 600ms var(--ease-out),
+      box-shadow 600ms var(--ease-out);
+  }
+  .ph:not([data-slot='c']) :global(.screen) {
+    border-radius: calc(var(--sr) / 0.88);
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.08),
+      0 2px 6px rgb(0 0 0 / 0.05),
+      0 16px 40px rgb(0 0 0 / 0.1);
+  }
+  .ph:not([data-slot='c']) .shade {
+    opacity: 1;
+  }
+
+  /* ---- caption ---- */
+  .bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .caption {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-btn {
+    display: grid;
+    place-items: center;
+    width: 38px; /* Figma 37–36 × 38 */
+    height: 38px;
+    border-radius: 50%;
+    background: var(--btn);
+    box-shadow:
+      inset 0 0 0 1px var(--btn-line),
+      0 1px 2px rgb(0 0 0 / 0.06);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: translate 200ms var(--ease-out);
+  }
+  .nav-btn:hover {
+    translate: 0 -1px;
+  }
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 183px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .l1 {
+    font-size: 16px; /* Figma: Inter SemiBold 16/24 */
+    font-weight: var(--fw-semibold);
+    line-height: 24px;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .l2,
+  .l3 {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: var(--grey);
+  }
+  .l2 {
+    font-weight: 400;
+  }
+  .l3 {
+    font-weight: var(--fw-medium);
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--dot);
+    cursor: pointer;
+    transition:
+      width 300ms var(--ease-out),
+      background 300ms var(--ease-out);
+  }
+  .dot[aria-selected='true'] {
+    width: 20px;
+    background: var(--dot-on);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ph,
+    .shade {
+      transition: none;
+    }
+  }
+  /* narrower screens: scale the whole fan */
+  @media (max-width: 1023px) {
+    .screens {
+      zoom: 0.8;
+    }
+    .nav-btn {
+      width: 44px; /* touch target */
+      height: 44px;
+    }
+  }
+  @media (max-width: 767px) {
+    .card {
+      padding: 40px 12px;
+    }
+    .screens {
+      zoom: 0.44;
+      margin-top: 24px;
+    }
+    .ph[data-slot='l2'],
+    .ph[data-slot='r2'] {
+      opacity: 0;
+    }
+    .label {
+      min-width: 0;
+      flex-wrap: wrap;
+      gap: 2px 8px;
+    }
+    .l1 {
+      font-size: 17px;
+    }
+  }
+</style>

@@ -28,7 +28,7 @@ import { anchors, links, linkAttrs } from '../../config/links';
 
     <div class="right">
       <a class="nav-link login" {...linkAttrs(links.logIn)}>Log in</a>
-      <a class="download" {...linkAttrs(links.downloadApp)}>
+      <a class="download" data-magnetic {...linkAttrs(links.downloadApp)}>
         <span class="download-label">Download<span class="download-app"> app</span></span>
         <span class="arrow-chip" aria-hidden="true"><svg viewBox="0 0 28 28" width="20" height="20" fill="none"><path d="M10.5 17.5 17.5 10.5M17.5 16.19V10.5h-5.69" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
       </a>

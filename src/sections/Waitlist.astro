@@ -19,8 +19,8 @@ const ticks = [...arcTicks, ...gap].sort((p, q) => p[3] - q[3]);
 import { waitlistEndpoint } from '../config/links';
 ---
 
-<section class="waitlist" aria-labelledby="waitlist-title">
-  <div class="stage" aria-hidden="true">
+<section class="waitlist" aria-labelledby="waitlist-title" data-reveal>
+  <div class="stage" aria-hidden="true" data-r="rise">
     <div class="arc">
       {
         ticks.map(([cx, cy, len, rot, tone, op], i) => (
@@ -58,13 +58,13 @@ import { waitlistEndpoint } from '../config/links';
   </div>
 
   <div class="copy">
-    <h2 class="title" id="waitlist-title">Coming to iPhone.</h2>
-    <p class="sub">
+    <h2 class="title" id="waitlist-title" data-split style="--sd:220ms">Coming to iPhone.</h2>
+    <p class="sub" data-r="soft" style="--rd:420ms">
       CentryAI is on Android today. Leave your email and<br class="br br-d" /> we’ll write once,<br class="br br-l" /> the day the iPhone version is
       ready.
     </p>
 
-    <form class="form" data-waitlist data-endpoint={waitlistEndpoint ?? ''} novalidate>
+    <form class="form" data-r="soft" style="--rd:560ms" data-waitlist data-endpoint={waitlistEndpoint ?? ''} novalidate>
       <label class="visually-hidden" for="waitlist-email">Email address</label>
       <input
         class="input"
@@ -77,10 +77,10 @@ import { waitlistEndpoint } from '../config/links';
         required
         aria-describedby="waitlist-status"
       />
-      <button class="submit" type="submit">Notify me</button>
+      <button class="submit" type="submit" data-magnetic>Notify me</button>
     </form>
     <p class="status" id="waitlist-status" role="status" aria-live="polite" data-waitlist-status></p>
-    <p class="fine" data-waitlist-fine>One email on launch day · No spam · Unsubscribe anytime</p>
+    <p class="fine" data-waitlist-fine data-r="fade" style="--rd:720ms">One email on launch day · No spam · Unsubscribe anytime</p>
   </div>
 </section>
 

@@ -36,8 +36,8 @@ const steps = [
 <section class="how" id="how-it-works" aria-labelledby="how-title" data-reveal>
   <div class="inner">
     <header class="heading">
-      <h2 class="h2" id="how-title">Up and running<br /> in 3 minutes.</h2>
-      <p class="lede">
+      <h2 class="h2" id="how-title" data-split>Up and running<br /> in 3 minutes.</h2>
+      <p class="lede" data-r="soft" style="--rd:220ms">
         Connect your inbox, see every charge, cut what you don’t use.<br class="br" /> No bank login, no spreadsheets, no
         manual entry.
       </p>
@@ -46,7 +46,7 @@ const steps = [
     <div class="steps" data-steps data-count-manual>
       {
         steps.map((s, i) => (
-          <article class="step cine" data-step data-open={i === 0 ? '' : undefined} aria-labelledby={`step-${s.n}-title`} data-r style={`--rd:${i * 100}ms`}>
+          <article class="step cine" data-step data-open={i === 0 ? '' : undefined} aria-labelledby={`step-${s.n}-title`} data-r="clip" style={`--rd:${280 + i * 120}ms`}>
             <button
               class="hit"
               type="button"

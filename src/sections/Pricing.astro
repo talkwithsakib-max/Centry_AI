@@ -15,11 +15,11 @@ const { free, pro } = plans;
 <section class="pricing" id="pricing" aria-labelledby="pricing-title" data-reveal>
   <div class="container">
     <header class="head">
-      <h2 class="title" id="pricing-title">Start free, upgrade<br /> when it pays off.</h2>
-      <p class="sub">Free forever for up to 3 subscriptions, or try Pro<br class="br" /> free for 7 days. No credit card required.</p>
+      <h2 class="title" id="pricing-title" data-split>Start free, upgrade<br /> when it pays off.</h2>
+      <p class="sub" data-r="soft" style="--rd:240ms">Free forever for up to 3 subscriptions, or try Pro<br class="br" /> free for 7 days. No credit card required.</p>
     </header>
 
-    <div class="plans">
+    <div class="plans" data-stagger="rise 320 130">
       <article class="plan free" id="plan-free" aria-labelledby="plan-free-name">
         <div class="top">
           <div class="info">
@@ -30,7 +30,7 @@ const { free, pro } = plans;
             <p class="amount">{free.price}<span class="per">{free.period}</span></p>
             <p class="note">{free.note}</p>
           </div>
-          <a class="btn btn-2" {...linkAttrs(links.downloadApp)}>{free.cta}</a>
+          <a data-magnetic class="btn btn-2" {...linkAttrs(links.downloadApp)}>{free.cta}</a>
         </div>
         <hr />
         <div class="feats">
@@ -61,7 +61,7 @@ const { free, pro } = plans;
             <p class="amount">{pro.price}<span class="per">{pro.period}</span></p>
             <p class="note">{pro.note}</p>
           </div>
-          <a class="btn btn-1" {...linkAttrs(links.downloadApp)}>{pro.cta}</a>
+          <a data-magnetic class="btn btn-1" {...linkAttrs(links.downloadApp)}>{pro.cta}</a>
         </div>
         <hr />
         <div class="feats">

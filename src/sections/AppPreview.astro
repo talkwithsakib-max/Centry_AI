@@ -27,9 +27,9 @@ const items = [
   <div class="container">
     <div class="card" data-carousel data-i="0">
       <span class="glow" aria-hidden="true"></span>
-      <h2 class="title" id="ap-title">See CentryAI in action.</h2>
+      <h2 class="title" id="ap-title" data-split>See CentryAI in action.</h2>
 
-      <div class="screens" aria-hidden="true">
+      <div class="screens" aria-hidden="true" data-r="rise" style="--rd:180ms">
         {
           items.map((it, i) => (
             <div class="ph" data-item={i}>
@@ -42,7 +42,7 @@ const items = [
         }
       </div>
 
-      <div class="bottom">
+      <div class="bottom" data-r="soft" style="--rd:450ms">
         <div class="caption">
           <button class="nav-btn" type="button" data-prev aria-label="Previous screen">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>

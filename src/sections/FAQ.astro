@@ -12,10 +12,10 @@ import { links, linkAttrs } from '../config/links';
   <div class="container">
     <div class="side">
       <header class="head">
-        <h2 class="title" id="faq-title">Your questions,<br /> answered.</h2>
-        <p class="sub">Everything you need to know about how CentryAI finds, scores and helps you cancel subscriptions.</p>
+        <h2 class="title" id="faq-title" data-split>Your questions,<br /> answered.</h2>
+        <p class="sub" data-r="soft" style="--rd:220ms">Everything you need to know about how CentryAI finds, scores and helps you cancel subscriptions.</p>
       </header>
-      <div class="support">
+      <div class="support" data-r="rise" style="--rd:380ms">
         <span class="glow" aria-hidden="true"></span>
         <span class="icon-tile" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -24,7 +24,7 @@ import { links, linkAttrs } from '../config/links';
         </span>
         <p class="s1">Still have questions?</p>
         <p class="s2">Our team usually replies within a day.</p>
-        <a class="s-btn" {...linkAttrs(links.contactSupport)}>
+        <a class="s-btn" data-magnetic {...linkAttrs(links.contactSupport)}>
           Contact support
           <span class="chip" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -35,7 +35,7 @@ import { links, linkAttrs } from '../config/links';
       </div>
     </div>
 
-    <div class="accordion" data-accordion>
+    <div class="accordion" data-accordion data-stagger="left 240 55">
       {
         faq.map((item, i) => (
           <details class="item" name="faq" open={i === 0} data-accordion-item>
