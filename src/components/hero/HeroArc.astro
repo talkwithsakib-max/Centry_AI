@@ -4,7 +4,8 @@
  * Lives inside the hero phone wrapper, so it is laid out in phone units (300 × 628)
  * and scales with the phone at every width. Sits behind the phone (z-index −1).
  *
- * Curve (Figma hero coords → phone coords): y = APEX + k·x², APEX = 804 − 579 = 225,
+ * Curve: scripts/arc-geometry.ts (lifted + flattened from the Figma 225 / 220 so it is
+ * visible on the first screen). Figma reference: y = APEX + k·x², APEX = 804 − 579 = 225,
  * k = 220 / 760², x measured from the phone centre line (CX 711 → 149.5 in the phone).
  * Each tile follows the curve's slope at 70%: rotate(atan(2·k·x) · 0.7).
  * Left = active (going in), right = cancelled (coming out grey).
@@ -15,9 +16,7 @@ import type { Brand } from '../brand/brands';
 // every brand the conveyor can carry: an active + a cancelled copy, cloned by scripts/hero-arc.ts
 const tplBrands: Brand[] = ['netflix', 'spotify', 'prime-video', 'hbo-max', 'duolingo', 'headspace', 'midjourney', 'youtube'];
 
-const CX = 149.5;
-const APEX = 225;
-const K = 220 / 760 ** 2;
+import { CX, arcY, arcRot } from '../../scripts/arc-geometry';
 const SIZE = 76;
 
 type Slot = { dx: number; brand: Brand; state: 'active' | 'cancelled'; tier: 'core' | 'mid' | 'wide' };
@@ -36,8 +35,8 @@ const slots: Slot[] = [
   ...wx.map((x, i) => ({ dx: x, brand: wideR[i], state: 'cancelled' as const, tier: 'wide' as const })),
 ];
 const place = (dx: number) => {
-  const y = APEX + K * dx * dx;
-  const rot = (Math.atan(2 * K * dx) * 180) / Math.PI * 0.7;
+  const y = arcY(dx);
+  const rot = arcRot(dx);
   return `left:${(CX + dx - SIZE / 2).toFixed(2)}px;top:${(y - SIZE / 2).toFixed(2)}px;--rot:${rot.toFixed(2)}deg`;
 };
 ---

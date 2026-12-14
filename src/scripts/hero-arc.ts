@@ -1,7 +1,7 @@
 /**
  * Hero Part 2 — the arc is a slow conveyor (Figma "Direction C / Wabi arc").
  *
- * Tiles ride the static arc's curve (y = 225 + k·x², phone units) from the left edge,
+ * Tiles ride the static arc's curve (scripts/arc-geometry.ts, phone units) from the left edge,
  * pass behind the phone and come out grey on the right. Every 3rd tile is a real
  * zombie: when it crosses the phone's centre line (hidden behind the phone) it turns
  * grey and the notification banner shows that app. 110-unit spacing at ~1/16 of the
@@ -22,9 +22,7 @@ const ZOMBIES: Zombie[] = [
 // fillers between zombies (Netflix / Spotify are active elsewhere on the page: never a trigger)
 const FILL = ['netflix', 'spotify', 'hbo-max', 'netflix', 'spotify', 'youtube', 'spotify', 'netflix', 'prime-video', 'spotify', 'netflix', 'headspace'];
 
-const CX = 149.5;
-const APEX = 225;
-const K = 220 / 760 ** 2;
+import { CX, arcY, arcRot } from './arc-geometry';
 const GAP = 110; // same spacing as the static arc
 const CROSS_S = 16; // seconds for one tile to cross the visible arc
 const HOLD = 2200;
@@ -66,8 +64,8 @@ export function initHeroArc() {
     return t;
   };
   const draw = (t: Tile) => {
-    const y = APEX + K * t.x * t.x;
-    const rot = (Math.atan(2 * K * t.x) * 180 * 0.7) / Math.PI;
+    const y = arcY(t.x);
+    const rot = arcRot(t.x);
     t.el.style.transform = `translate3d(${(CX + t.x - 38).toFixed(2)}px,${(y - 38).toFixed(2)}px,0) rotate(${rot.toFixed(2)}deg)`;
   };
 
