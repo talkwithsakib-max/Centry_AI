@@ -80,7 +80,7 @@ import { waitlistEndpoint } from '../config/links';
       <button class="submit" type="submit">Notify me</button>
     </form>
     <p class="status" id="waitlist-status" role="status" aria-live="polite" data-waitlist-status></p>
-    <p class="fine" data-waitlist-fine>One email on launch day&nbsp;&nbsp;·&nbsp;&nbsp;No spam&nbsp;&nbsp;·&nbsp;&nbsp;Unsubscribe anytime</p>
+    <p class="fine" data-waitlist-fine>One email on launch day · No spam · Unsubscribe anytime</p>
   </div>
 </section>
 
@@ -142,14 +142,19 @@ import { waitlistEndpoint } from '../config/links';
     background: var(--color-ink);
   }
   .tick.mint {
-    background: var(--color-ink-3); /* 60/30/10: neutral (was indigo) */
+    background: var(--color-ink); /* Figma: same #0a0a0c, only the opacity differs */
   }
   /* scroll lights the ticks up from the left, each in its own hue (indigo → mint) */
   /* --l (0 → 1, set by the scroll script): each tick brightens from its resting
      opacity to a clearer tint of the same neutral colour (no hue, so the logo stays
      the focus) */
+  /* Figma rest state is each tick's own opacity (0.08 at the ends → 0.42 near the icon);
+     the scroll now only fades each tick in to that value, left to right */
+  .tick:not(.on) {
+    opacity: 0 !important;
+  }
   .tick.on {
-    opacity: calc(var(--op) + (0.55 - var(--op)) * var(--l)) !important;
+    opacity: calc(var(--op) * var(--l)) !important;
   }
   /* the mark's needle turns around its hub like a clock hand */
   .needle {
@@ -164,14 +169,14 @@ import { waitlistEndpoint } from '../config/links';
       transform: rotate(360deg);
     }
   }
+  /* Figma icon-glow (Light 1387:10716): 300 × 135 amber radial */
   .icon-glow {
     position: absolute;
-    left: 400px;
-    top: 50px;
-    width: 200px;
-    height: 90px;
-    background: radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.09), rgb(var(--brand-rgb) / 0.035) 60%, rgb(var(--brand-rgb) / 0)); /* 60/30/10: halved */
-    transform: scale(1.5);
+    left: 350px;
+    top: 28px;
+    width: 300px;
+    height: 135px;
+    background: radial-gradient(50% 50% at 50% 50%, rgb(255 179 102 / 0.195) 0%, rgb(255 179 102 / 0.0675) 50%, rgb(255 179 102 / 0) 100%);
   }
   .backdrop,
   .glass {
@@ -201,18 +206,19 @@ import { waitlistEndpoint } from '../config/links';
     height: 84px;
     background: radial-gradient(closest-side, var(--color-brand-light), rgb(var(--brand-light-rgb) / 0.4) 55%, rgb(var(--brand-light-rgb) / 0));
   }
+  /* Figma glass (Light 1387:10720): solid white → #ececf0 tile, 1px hairline, top highlight */
   .glass {
+    height: 130px;
     border-radius: 29px;
     overflow: hidden;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0.58) 100%);
-    backdrop-filter: blur(11px);
-    -webkit-backdrop-filter: blur(11px);
+    background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 50%, #ececf0 100%);
     box-shadow:
-      0 1px 2px 0 rgba(0, 0, 0, 0.08),
-      0 20px 40px -10px rgba(0, 0, 0, 0.16),
-      inset 1.5px 1.5px 0.5px 0 var(--hl-100),
-      inset -1px -1.5px 0.5px 0 rgba(255, 255, 255, 0.8),
-      inset 0 0 14px 0 var(--hl-55);
+      inset 0 0 0 1px rgb(0 0 0 / 0.06),
+      inset 0 1px 0 0 #ffffff;
+  }
+  /* Figma hides the coloured backdrop blobs in both themes */
+  .backdrop {
+    display: none;
   }
   .bloom,
   .caustic {
@@ -221,25 +227,27 @@ import { waitlistEndpoint } from '../config/links';
     filter: blur(4px);
   }
   .bloom {
-    left: -20px;
-    top: -26px;
+    left: -21px;
+    top: -27px;
     width: 110px;
     height: 80px;
-    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+    border-radius: 40px;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0));
   }
   .caustic {
-    left: 32px;
-    top: 113px;
+    left: 31px;
+    top: 112px;
     width: 64px;
     height: 10px;
-    background: #fff;
-    opacity: 0.4;
+    border-radius: 5px;
+    background: #ffba70;
+    opacity: 0.14;
   }
   .glass :global(.glass-mark) {
     position: absolute;
     left: 26px;
-    top: 25px;
-    filter: drop-shadow(0 5px 5px rgb(var(--brand-rgb) / 0.3));
+    top: 26px;
+    filter: drop-shadow(0 4px 7px rgb(47 123 255 / 0.25));
   }
 
   /* ---- Dark theme (Figma "Home 2 — Dark": glass app icon, glow, input) ---- */
@@ -292,6 +300,46 @@ import { waitlistEndpoint } from '../config/links';
   }
   :global([data-theme='dark']) .caustic {
     opacity: 0.3;
+  }
+  /* ---- Dark, current Figma frame (1682:25578 glass, 1682:25577 icon-glow):
+     amber halo instead of the blue one, backdrop blobs hidden ---- */
+  :global([data-theme='dark']) .icon-glow {
+    left: 350px;
+    top: 28px;
+    width: 300px;
+    height: 135px;
+    transform: none;
+    background: radial-gradient(50% 50% at 50% 50%, rgb(255 186 112 / 0.26) 0%, rgb(255 186 112 / 0.09) 50%, rgb(255 186 112 / 0) 100%);
+  }
+  :global([data-theme='dark']) .backdrop {
+    display: none;
+  }
+  :global([data-theme='dark']) .glass {
+    height: 130px;
+    background: linear-gradient(180deg, #34363c 0%, #1e1f24 50%, #121317 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.35),
+      inset 0 1px 0 0 rgb(255 255 255 / 0.18),
+      0 0 48px 0 rgb(255 186 112 / 0.18),
+      0 20px 40px -6px rgb(0 0 0 / 0.6);
+  }
+  :global([data-theme='dark']) .bloom {
+    left: -21px;
+    top: -27px;
+    border-radius: 40px;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0));
+  }
+  :global([data-theme='dark']) .caustic {
+    left: 31px;
+    top: 112px;
+    border-radius: 5px;
+    background: #ffba70;
+    opacity: 0.4;
+    filter: blur(20px);
+  }
+  :global([data-theme='dark']) .glass :global(.glass-mark) {
+    top: 26px;
+    filter: drop-shadow(0 4px 12px rgb(255 186 112 / 0.35)) drop-shadow(0 0 7px rgb(255 255 255 / 0.35));
   }
   :global([data-theme='dark']) .form {
     --pill-bg: #111113;
@@ -444,7 +492,9 @@ import { waitlistEndpoint } from '../config/links';
   }
   .fine {
     margin-top: 20px;
-    font-size: 13px;
+    font-size: 12px; /* Figma fine: Inter 12/16, −0.12px */
+    line-height: 16px;
+    letter-spacing: -0.01em;
     color: var(--color-ink-3);
     white-space: pre-wrap;
   }

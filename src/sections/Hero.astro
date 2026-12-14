@@ -83,6 +83,12 @@ import HeroScene from './HeroScene.astro';
     z-index: 2;
     padding: var(--section-inset);
   }
+  /* ≥1024: the Figma hero frame (1024 tall) clips the phone and the icon pile */
+  @media (min-width: 1024px) {
+    .hero-wrap {
+      overflow: clip;
+    }
+  }
   /* Full-bleed card: the background stretches with the viewport; the 1424px
      composition stays centred at design size (scaled down below 1440px). */
   .hero-card {

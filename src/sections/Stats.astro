@@ -105,6 +105,13 @@ const stack: { brand: Brand; left: number; top: number; rot: number }[] = [
     padding-bottom: 120px;
     background: var(--color-page);
   }
+  /* ≥1024 the hero clips its phone at the hero bottom (as the Figma frame does),
+     so the section uses Figma's own 120px top padding */
+  @media (min-width: 1024px) {
+    .stats {
+      padding-top: 120px;
+    }
+  }
   :global([data-theme='dark']) .stats {
     --stat-dim: #6e717b;
     --chip-ink-muted: #acafb9;
@@ -239,7 +246,6 @@ const stack: { brand: Brand; left: number; top: number; rot: number }[] = [
     letter-spacing: -0.04em; /* Figma −3.36px at 84 */
     color: var(--color-ink);
     white-space: nowrap;
-    font-variant-numeric: tabular-nums;
   }
   .num .dim {
     color: var(--stat-dim);
