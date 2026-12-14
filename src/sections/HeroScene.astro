@@ -330,7 +330,7 @@ const { legacy = false } = Astro.props as { legacy?: boolean };
     position: absolute;
     inset: 0;
     width: 1424px;
-    height: 1008px;
+    height: 1295px;
     pointer-events: none;
   }
   .scene > * {
@@ -1041,7 +1041,9 @@ const { legacy = false } = Astro.props as { legacy?: boolean };
     left: calc(-1 * var(--b));
     top: 0;
     width: calc(1424px + 2 * var(--b));
-    height: 1008px;
+    /* Final hero is 1295 tall (phone + 88): the boxes must reach the bottom, or the
+       phone glows (centre y865, radius 300) are cut off in a straight line at 1008 */
+    height: 1295px;
     pointer-events: none;
     background: radial-gradient(
       var(--rx) var(--ry) at calc(var(--cx) + var(--b)) var(--cy),
