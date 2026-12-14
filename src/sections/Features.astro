@@ -41,6 +41,7 @@ const bars = [
 ---
 
 <section class="features" id="features" aria-labelledby="features-title" data-reveal>
+  <div class="pin">
   <div class="container">
     <header class="head">
       <h2 class="title" id="features-title">Find it. Score it. Cut it.</h2>
@@ -206,6 +207,7 @@ const bars = [
         ))
       }
     </div>
+  </div>
   </div>
 </section>
 
@@ -862,10 +864,26 @@ const bars = [
         overflow: visible;
         scroll-snap-type: none;
       }
+      /* Pinned like Figma: the section first lands exactly as drawn (first card at the
+         left margin), then stays in place while the row slides left. */
+      .features {
+        --travel: 1000px;
+        height: calc(812px + var(--travel));
+        padding: 0;
+        overflow: clip; /* hidden would stop .pin from sticking */
+      }
+      .pin {
+        position: sticky;
+        top: 0;
+        height: 812px;
+        padding-top: 112px;
+        overflow: clip;
+      }
       .grid {
         animation: row-slide linear both;
-        animation-timeline: view(block);
-        animation-range: cover 25% cover 75%;
+        animation-timeline: --feat;
+        /* starts when the section top reaches the viewport top, ends 100px before it unpins */
+        animation-range: cover 100vh cover calc(100vh + 900px);
         /* --shift: how far the row must move to show the last card's right edge */
         --shift: min(0px, calc(100vw - 100%));
       }

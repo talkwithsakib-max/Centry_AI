@@ -132,13 +132,13 @@ const { free, pro } = plans;
     --pr-card: #111113;
     --pr-line: rgb(255 255 255 / 0.08);
     --pr-shadow: none;
-    --pr-pro-line: rgb(47 123 255 / 0.4);
+    --pr-pro-line: rgb(47 123 255 / 0.5);
     --pr-sub: #acafb9;
-    --pr-grey: #8b8e97;
-    --pr-per: #6e717b;
+    --pr-grey: #6e717b;
+    --pr-per: #777a88;
     --pr-feat: #c7c9d1;
     --pr-hr: rgb(255 255 255 / 0.07);
-    --badge-bg: rgb(255 255 255 / 0.08);
+    --badge-bg: rgb(255 255 255 / 0.1);
     --badge-ink: #c7c9d1;
     --btn2-bg: transparent;
     --btn2-ink: #ffffff;
@@ -152,7 +152,7 @@ const { free, pro } = plans;
     --net: #34d399;
   }
   .container {
-    max-width: calc(836px + 2 * var(--gutter));
+    max-width: calc(928px + 2 * var(--gutter)); /* Figma Body 928 = 2 × 456 + 16 */
   }
   .head {
     display: flex;
@@ -187,7 +187,8 @@ const { free, pro } = plans;
     display: flex;
     flex-direction: column;
     gap: 28px;
-    padding: 32px;
+    min-height: 629px;
+    padding: 33px; /* 32 + Figma 1px border */
     border-radius: 20px;
     background: var(--pr-card);
     box-shadow:
@@ -210,8 +211,13 @@ const { free, pro } = plans;
       radial-gradient(40% 18% at 45% 0%, rgb(47 123 255 / 0.22), transparent 100%),
       radial-gradient(45% 28% at 95% 18%, rgb(255 186 112 / 0.45), transparent 100%);
   }
+  :global([data-theme='dark']) .badge {
+    border-color: rgb(255 255 255 / 0.1);
+  }
   :global([data-theme='dark']) .glow {
-    background: radial-gradient(55% 30% at 90% 15%, rgb(255 186 112 / 0.18), transparent 100%);
+    background:
+      radial-gradient(40% 18% at 45% 0%, rgb(222 232 255 / 0.1), transparent 100%),
+      radial-gradient(45% 28% at 95% 18%, rgb(255 186 112 / 0.2), transparent 100%);
   }
   .top {
     display: flex;
@@ -238,6 +244,7 @@ const { free, pro } = plans;
   }
   .badge {
     padding: 4px 10px;
+    border: 1px solid transparent;
     border-radius: 999px;
     background: var(--badge-bg);
     font-size: 12px;
@@ -366,14 +373,14 @@ const { free, pro } = plans;
   /* decorative tiles (Figma positions in the 410-wide cards) */
   .plan :global(.free-tile) {
     position: absolute;
-    right: 30px;
-    top: 123px;
+    right: 26px;
+    top: 121px;
     rotate: 8deg;
   }
   .tiles {
     position: absolute;
-    right: 7px;
-    top: 98px;
+    right: 24px;
+    top: 99px;
     width: 150px;
     height: 90px;
   }
@@ -520,6 +527,7 @@ const { free, pro } = plans;
       margin-top: 48px;
     }
     .plan {
+      min-height: 0;
       padding: 24px;
     }
     .plan :global(.free-tile) {
