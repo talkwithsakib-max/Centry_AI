@@ -98,11 +98,25 @@ import { anchors, links, linkAttrs } from '../../config/links';
       0 2px 5px rgba(0, 0, 0, 0.06),
       0 1px 2px rgba(0, 0, 0, 0.06);
   }
+  /* Final Dark navbar (1616:25620): bare 24px mark (no tile), wordmark at x30 */
   :global([data-theme='dark']) .logo-tile {
-    background: linear-gradient(180deg, #2a2a2e 0%, #1a1a1d 100%);
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    width: 24px;
+    height: 24px;
+    background: none;
+    box-shadow: none;
+  }
+  :global([data-theme='dark']) .logo-tile :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+  :global([data-theme='dark']) .brand {
+    gap: 6px;
+  }
+  :global([data-theme='dark']) .nav-wrap {
+    top: 20px; /* Final Dark Navbar y20 */
+  }
+  :global([data-theme='dark']) .login {
+    font-size: 14px;
   }
   .wordmark {
     font-size: 16px;
@@ -223,7 +237,8 @@ import { anchors, links, linkAttrs } from '../../config/links';
 
   /* ---------- Compact (tablet + mobile) ---------- */
   @media (max-width: 899px) {
-    .nav-wrap {
+    .nav-wrap,
+    :global([data-theme='dark']) .nav-wrap {
       top: 16px;
     }
     .navbar {

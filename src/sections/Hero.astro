@@ -195,11 +195,39 @@ import HeroScene from './HeroScene.astro';
     align-items: center;
   }
   /* Store badges in the hero: h54 pills (DESIGN_SPEC §4); colours from tokens */
+  /* Final Light 1693:35926: 60px pills, padding 8 24 8 12, labels 12/16 + 20/28 stacked */
   .badges :global(.badge) {
     box-sizing: border-box;
+    height: calc(60px * var(--s));
+    padding: calc(8px * var(--s)) calc(24px * var(--s)) calc(8px * var(--s)) calc(12px * var(--s));
+    border-radius: var(--radius-pill);
+  }
+  .badges :global(.small) {
+    margin-bottom: 0;
+  }
+  .badges :global(.google .label) {
+    width: calc(118px * var(--s));
+  }
+  .badges :global(.google .big) {
+    align-self: center;
+  }
+  .badges :global(.apple) {
+    box-shadow:
+      inset 0 4px 8px rgba(0, 0, 0, 0.12),
+      0 8px 8px rgba(10, 10, 12, 0.1);
+  }
+  /* Final Dark (1693:29433) keeps the 54px badges and the phone at y573 */
+  :global([data-theme='dark']) .badges :global(.badge) {
     height: calc(54px * var(--s));
     padding-block: 0;
-    border-radius: var(--radius-pill);
+  }
+  @media (min-width: 1024px) {
+    :global([data-theme='dark']) .copy {
+      top: 174px; /* Final Dark copy y174 */
+    }
+    :global([data-theme='dark']) .phone {
+      top: calc(var(--section-inset) + 567px * var(--hs)); /* Final Dark phone at page y575 */
+    }
   }
   .fine {
     font-family: var(--font-sans);
@@ -214,7 +242,7 @@ import HeroScene from './HeroScene.astro';
   .phone {
     position: absolute;
     left: 50%;
-    top: calc(var(--section-inset) + 573px * var(--hs)); /* Figma phone y573 */
+    top: calc(var(--section-inset) + 579px * var(--hs)); /* Final Light phone y579 */
     transform: translateX(-50%) scale(var(--hs));
     transform-origin: 50% 0;
   }
