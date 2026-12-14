@@ -29,7 +29,7 @@ const [inbox, zombie, spend, cancel] = features;
 /* Figma card copy (bold lead + light body) */
 /* Figma "glow" layers (cool light + circuit lines + warm light), exported per card */
 const glows = {
-  inbox: { src: glow1, x: 1, y: 0, w: 740, h: 520 },
+  inbox: { src: glow1, x: 1, y: 0, w: 618, h: 419 },
   zombie: { src: glow2, x: 1, y: 1, w: 488, h: 415 },
   spend: { src: glow3, x: 0, y: 0, w: 466, h: 391 },
   cancel: { src: glow4, x: 1, y: 1, w: 740, h: 520 },
@@ -490,7 +490,7 @@ const bars = [
   /* card 1 — inbox scanner (Figma: 440 wide at x89 y31, p20, gap16, r12) */
   .scan {
     left: 89px;
-    top: 31px;
+    top: 23px; /* Final Light 1693:36432 */
     width: 440px;
     padding: 20px;
     border-radius: 12px;
@@ -552,7 +552,7 @@ const bars = [
     align-items: center;
   }
   .status {
-    display: flex;
+    display: none; /* hidden in Figma "Centry AI Final Light" */
     align-items: center;
     gap: 6px;
   }
@@ -615,6 +615,7 @@ const bars = [
 
   /* card 2 — zombie detector (Figma panel 488 × 302) */
   .focal {
+    display: none; /* no focal glow in Figma "Centry AI Final Light" */
     position: absolute;
     left: 8px;
     top: -18px;
@@ -625,11 +626,12 @@ const bars = [
     background: radial-gradient(closest-side, rgb(255 107 90 / 0.165), rgb(255 107 90 / 0.135) 20%, rgb(255 107 90 / 0.091) 40%, rgb(255 107 90 / 0.046) 60%, rgb(255 107 90 / 0.015) 80%, rgb(255 107 90 / 0));
   }
   :global([data-theme='dark']) .focal {
+    display: block;
     background: radial-gradient(closest-side, rgb(var(--focal) / var(--focal-a)), rgb(var(--focal) / 0));
   }
   .gauge {
     position: absolute;
-    left: 107px;
+    left: 119px; /* Final Light 1693:36525 */
     top: 31px;
     width: 250px;
     height: 135px;
@@ -645,8 +647,8 @@ const bars = [
   }
   .knob {
     position: absolute;
-    left: 328px;
-    top: 142px;
+    left: 340px;
+    top: 141px;
     width: 20px;
     height: 20px;
     border-radius: 50%;
@@ -663,7 +665,7 @@ const bars = [
   }
   .score {
     position: absolute;
-    left: 202px;
+    left: 203px;
     top: 90px;
     width: 83px;
     display: flex;
@@ -716,6 +718,12 @@ const bars = [
   }
 
   /* Dark frame places the zombie pieces slightly differently (Figma 1673:27523) */
+  :global([data-theme='dark']) .scan {
+    top: 31px;
+  }
+  :global([data-theme='dark']) .status {
+    display: flex;
+  }
   :global([data-theme='dark']) .gauge {
     left: 119px;
   }

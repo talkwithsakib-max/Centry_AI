@@ -1,36 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="740" height="520" viewBox="0 0 740 520" fill="none">
-<g id="glow-cool"><rect width="740" height="520" fill="url(#glow1_f0)"/><path d="M2 0H0L34 34H72M742 0H744L710 34H672M2 26H6L23 43H72M742 26H738L721 43H672M2 52H12H72M742 52H732H672M2 78H6L23 61H72M742 78H738L721 61H672M2 104H0L34 70H72M742 104H744L710 70H672" stroke="url(#glow1_s0)" stroke-linecap="round" stroke-linejoin="round"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="618" height="419" viewBox="0 0 618 419" fill="none">
 <defs>
-
-
+<linearGradient id="g1c" x1="0.5" y1="52.5" x2="618.5" y2="52.5" gradientUnits="userSpaceOnUse"><stop stop-color="#2F7BFF"/><stop offset="0.504854" stop-color="#2F7BFF" stop-opacity="0"/><stop offset="1" stop-color="#2F7BFF"/></linearGradient>
+<radialGradient id="g1k" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(263 94) rotate(167.528) scale(328.758 184.048)"><stop offset="0" stop-color="#2F7BFF" stop-opacity="0.1040"/><stop offset="0.3" stop-color="#2F7BFF" stop-opacity="0.0520"/><stop offset="0.65" stop-color="#2F7BFF" stop-opacity="0.0146"/><stop offset="1" stop-color="#2F7BFF" stop-opacity="0.0000"/></radialGradient>
+<radialGradient id="g1w0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260.947 77.5067) scale(89.0318 89.0662)"><stop offset="0" stop-color="#FFBA70" stop-opacity="0.2400"/><stop offset="0.3" stop-color="#FFBA70" stop-opacity="0.1200"/><stop offset="0.65" stop-color="#FFBA70" stop-opacity="0.0336"/><stop offset="1" stop-color="#FFBA70" stop-opacity="0.0000"/></radialGradient>
+<radialGradient id="g1w1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(106 126) rotate(19.2722) scale(151.489 259.354)"><stop offset="0" stop-color="#FFBA70" stop-opacity="0.2160"/><stop offset="0.3" stop-color="#FFBA70" stop-opacity="0.1080"/><stop offset="0.65" stop-color="#FFBA70" stop-opacity="0.0302"/><stop offset="1" stop-color="#FFBA70" stop-opacity="0.0000"/></radialGradient>
 </defs>
-
-<g >
-<rect width="740" height="520" fill="url(#w1_0)"/>
-<rect width="740" height="520" fill="url(#w1_1)"/>
-</g>
-<defs>
-<radialGradient id="w1_0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(573 145.5) scale(195.5 167.2)">
-<stop stop-color="#FFBA70" stop-opacity="0.2400"/>
-<stop offset="0.3" stop-color="#FFBA70" stop-opacity="0.1200"/>
-<stop offset="0.65" stop-color="#FFBA70" stop-opacity="0.0336"/>
-<stop offset="1" stop-color="#FFBA70" stop-opacity="0.0000"/>
-</radialGradient>
-<radialGradient id="w1_1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(58 165.5) scale(110 161)">
-<stop stop-color="#FFBA70" stop-opacity="0.2160"/>
-<stop offset="0.3" stop-color="#FFBA70" stop-opacity="0.1080"/>
-<stop offset="0.65" stop-color="#FFBA70" stop-opacity="0.0302"/>
-<stop offset="1" stop-color="#FFBA70" stop-opacity="0.0000"/>
-</radialGradient>
-</defs>
-<defs><radialGradient id="glow1_f0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 165.5) scale(355.2 170)">
-<stop stop-color="#2F7BFF" stop-opacity="0.1040"/>
-<stop offset="0.3" stop-color="#2F7BFF" stop-opacity="0.0520"/>
-<stop offset="0.65" stop-color="#2F7BFF" stop-opacity="0.0146"/>
-<stop offset="1" stop-color="#2F7BFF" stop-opacity="0.0000"/>
-</radialGradient><radialGradient id="glow1_s0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 165.5) scale(355.2 170)">
-<stop stop-color="#2F7BFF" stop-opacity="0.7200"/>
-<stop offset="0.3" stop-color="#2F7BFF" stop-opacity="0.3600"/>
-<stop offset="0.65" stop-color="#2F7BFF" stop-opacity="0.1008"/>
-<stop offset="1" stop-color="#2F7BFF" stop-opacity="0.0000"/>
-</radialGradient></defs></svg>
+<g transform="translate(281 0)"><rect width="337" height="277" fill="url(#g1k)"/></g>
+<g transform="translate(0 0)"><rect width="337" height="277" fill="url(#g1w0)"/><rect width="337" height="277" fill="url(#g1w1)"/></g>
+<g transform="translate(0 -0.5)"><path d="M2.1613 0.5H0.500006L28.7419 34.5H89M616.839 0.5H618.5L590.258 34.5H528.5M2.1613 26.5H5.48388L19.6048 43.5H89M616.839 26.5H613.516L599.395 43.5H528.5M2.1613 52.5H10.4677H89M616.839 52.5H608.532H528.5M2.1613 78.5H5.48388L19.6048 61.5H89M616.839 78.5H613.516L599.395 61.5H528.5M2.1613 104.5H0.500006L28.7419 70.5H89M616.839 104.5H618.5L590.258 70.5H528.5" stroke="url(#g1c)" stroke-opacity="0.04" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
