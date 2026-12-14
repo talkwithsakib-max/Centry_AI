@@ -27,11 +27,19 @@ const MIN_GAP = 2500;
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const zombieAt = (p: number) => ZOMBIES[mod(p, ZOMBIES.length)];
-/** The stream: zombie, kept, kept, zombie, … The two between each pair of zombies are
- *  the apps the user really uses (Netflix and Spotify — active elsewhere on the page).
- *  They pass through the phone untouched and come out in colour; only zombies come out
- *  grey with ✕. Their order alternates, so no two neighbours ever show the same app. */
-const fillers = (p: number): [string, string] => (mod(p, 2) === 0 ? ['netflix', 'spotify'] : ['spotify', 'netflix']);
+/** The stream: zombie, app, app, zombie, … Every 3rd tile is a zombie: behind the phone it
+ *  turns grey with ✕ and the banner shows it. The two between are any apps, kept as they
+ *  are (in colour), picked so no two neighbouring tiles ever show the same app. */
+const POOL = ['netflix', 'spotify', 'hbo-max', 'youtube', 'headspace', 'prime-video', 'midjourney', 'duolingo'];
+const fillers = (p: number): [string, string] => {
+  const ban = new Set([zombieAt(p).brand, zombieAt(p + 1).brand]);
+  const out: string[] = [];
+  for (let i = 0; out.length < 2; i++) {
+    const b = POOL[mod(p * 3 + i, POOL.length)];
+    if (!ban.has(b) && !out.includes(b)) out.push(b);
+  }
+  return out as [string, string];
+};
 const slotInfo = (s: number) => {
   const p = Math.floor(s / 3);
   const r = mod(s, 3);
@@ -147,7 +155,7 @@ export function initHeroArc() {
       t.x += speed * dt;
       if (prev < 0 && t.x >= 0) {
         // behind the phone: zombies are cancelled (grey + ✕) and trigger the banner;
-        // the apps in use pass through unchanged
+        // every other app passes through unchanged
         const z = slotInfo(t.slot).zombie;
         if (z) {
           t.off = true;

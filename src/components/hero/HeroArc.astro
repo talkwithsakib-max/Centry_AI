@@ -8,8 +8,7 @@
  * visible on the first screen). Figma reference: y = APEX + k·x², APEX = 804 − 579 = 225,
  * k = 220 / 760², x measured from the phone centre line (CX 711 → 149.5 in the phone).
  * Each tile follows the curve's slope at 70%: rotate(atan(2·k·x) · 0.7).
- * Left = going in (all in colour); right = coming out: zombies grey with ✕, the apps in use
- * (Netflix, Spotify) unchanged.
+ * Left = going in (all in colour); right = coming out: only the zombies grey with ✕.
  */
 import SubTile from '../brand/SubTile.astro';
 import CancelBadge from '../brand/CancelBadge.astro';
@@ -23,20 +22,22 @@ const SIZE = 76;
 
 type Slot = { dx: number; brand: Brand; state: 'active' | 'cancelled'; tier: 'core' | 'mid' | 'wide' };
 const left: Brand[] = ['netflix', 'hbo-max', 'duolingo', 'headspace', 'prime-video', 'youtube'];
-const right: Brand[] = ['spotify', 'midjourney', 'duolingo', 'hbo-max', 'netflix', 'headspace'];
+// right: what came out. Like the live stream, every 3rd one is a zombie (grey + ✕);
+// the rest came out untouched, in colour
+const right: Brand[] = ['spotify', 'hbo-max', 'youtube', 'netflix', 'duolingo', 'prime-video'];
 // beyond the Figma 12: only drawn when the card is wider than the 1424 design (≥1500px)
 const wideL: Brand[] = ['spotify', 'midjourney', 'netflix', 'duolingo', 'hbo-max'];
-const wideR: Brand[] = ['prime-video', 'youtube', 'spotify', 'midjourney', 'duolingo'];
+const wideR: Brand[] = ['headspace', 'spotify', 'midjourney', 'netflix', 'hbo-max'];
 const xs = [190, 300, 410, 520, 630, 740];
 const wx = [850, 960, 1070, 1180, 1290];
 
-// only zombies come out cancelled; the apps in use (Netflix, Spotify) come out in colour
-const outState = (b: Brand) => (b === 'netflix' || b === 'spotify' ? ('active' as const) : ('cancelled' as const));
+// zombies sit at x = 410, 740, 1070 (every 3rd from the phone)
+const outState = (x: number) => ([410, 740, 1070].includes(x) ? ('cancelled' as const) : ('active' as const));
 const slots: Slot[] = [
   ...xs.map((x, i) => ({ dx: -x, brand: left[i], state: 'active' as const, tier: i < 3 ? ('core' as const) : ('mid' as const) })),
-  ...xs.map((x, i) => ({ dx: x, brand: right[i], state: outState(right[i]), tier: i < 3 ? ('core' as const) : ('mid' as const) })),
+  ...xs.map((x, i) => ({ dx: x, brand: right[i], state: outState(x), tier: i < 3 ? ('core' as const) : ('mid' as const) })),
   ...wx.map((x, i) => ({ dx: -x, brand: wideL[i], state: 'active' as const, tier: 'wide' as const })),
-  ...wx.map((x, i) => ({ dx: x, brand: wideR[i], state: outState(wideR[i]), tier: 'wide' as const })),
+  ...wx.map((x, i) => ({ dx: x, brand: wideR[i], state: outState(x), tier: 'wide' as const })),
 ];
 const place = (dx: number) => {
   const y = arcY(dx);
