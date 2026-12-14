@@ -17,8 +17,8 @@ const { app = 'Duolingo Super', days = 62, price = '$6.99' } = Astro.props;
 <div class="banner" aria-hidden="true" data-banner>
   <span class="icon"><span class="m" style={`--mark:url(${mark.src})`}></span><span class="gl"></span></span>
   <span class="txt">
-    <span class="row"><b data-banner-title>Zombie: {app}</b><span class="now">now</span></span>
-    <span class="body" data-banner-body>Not opened in {days} days · {price}/mo</span>
+    <span class="row"><b class="sw-t" data-banner-title>Zombie: {app}</b><span class="now">now</span></span>
+    <span class="body sw-t" data-banner-body>Not opened in {days} days · {price}/mo</span>
   </span>
 </div>
 
@@ -59,6 +59,27 @@ const { app = 'Duolingo Super', days = 62, price = '$6.99' } = Astro.props;
       inset 0 0 0 0.94px var(--line),
       0 18.84px 37.67px -7.54px rgb(0 0 0 / 0.55),
       0 1.88px 3.77px rgb(0 0 0 / 0.3);
+  }
+  /* ---- Part 2 states (scripts/hero-arc.ts) ----
+     enter: slide down from under the island with a light spring; exit: up + fade */
+  .banner {
+    transform-origin: 50% 0;
+    transition:
+      transform 420ms cubic-bezier(0.34, 1.4, 0.64, 1),
+      opacity 260ms ease-out;
+  }
+  .banner.is-hidden {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+    transition:
+      transform 300ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 300ms ease-in;
+  }
+  .sw-t {
+    transition: opacity 200ms ease;
+  }
+  .banner.is-swap .sw-t {
+    opacity: 0;
   }
   /* iOS-style app icon: white mark on the brand Sky → Azure gradient */
   .icon {

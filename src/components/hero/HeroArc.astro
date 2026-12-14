@@ -12,6 +12,9 @@
 import SubTile from '../brand/SubTile.astro';
 import type { Brand } from '../brand/brands';
 
+// every brand the conveyor can carry: an active + a cancelled copy, cloned by scripts/hero-arc.ts
+const tplBrands: Brand[] = ['netflix', 'spotify', 'prime-video', 'hbo-max', 'duolingo', 'headspace', 'midjourney', 'youtube'];
+
 const CX = 149.5;
 const APEX = 225;
 const K = 220 / 760 ** 2;
@@ -47,7 +50,22 @@ const place = (dx: number) => {
       </span>
     ))
   }
+  <template data-arc-tpl>
+    {
+      tplBrands.map((b) => (
+        <span class="mv" data-b={b}>
+          <span class="v v-on"><SubTile brand={b} size={SIZE} class="at" /></span>
+          <span class="v v-off"><SubTile brand={b} state="cancelled" size={SIZE} class="at" /></span>
+        </span>
+      ))
+    }
+  </template>
 </div>
+
+<script>
+  import { initHeroArc } from '../../scripts/hero-arc';
+  initHeroArc();
+</script>
 
 <style>
   .arc {
@@ -65,8 +83,41 @@ const place = (dx: number) => {
     height: 76px;
     transform: rotate(var(--rot));
   }
-  .cancelled {
+  .cancelled,
+  .v-off {
     opacity: 0.95;
+  }
+  /* ---- live conveyor (scripts/hero-arc.ts) ---- */
+  .arc.is-live .slot {
+    display: none;
+  }
+  .mv {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 76px;
+    height: 76px;
+    will-change: transform;
+  }
+  .v {
+    position: absolute;
+    inset: 0;
+  }
+  .mv .v-off,
+  .mv.off .v-on {
+    visibility: hidden;
+  }
+  .mv.off .v-off {
+    visibility: visible;
+  }
+  /* in-app bell: the coral dot pulses when a notification lands */
+  :global(.bell-pulse) {
+    animation: bell-pulse 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes bell-pulse {
+    40% {
+      transform: scale(1.6);
+    }
   }
   .t-wide {
     display: none;
@@ -82,15 +133,15 @@ const place = (dx: number) => {
     }
   }
   /* Dark: cancelled tiles use the dark grey pile style (Figma 2307:18529) */
-  :global([data-theme='dark']) .cancelled :global(.tile) {
+  :global([data-theme='dark']) .arc :global(.tile.is-cancelled) {
     --thick: linear-gradient(180deg, #49494a 0%, #3b3b3b 100%) !important;
     --face: linear-gradient(180deg, #636364 0%, #575759 100%) !important;
     --tile-shadow: rgb(13 13 26 / 0.2);
   }
-  :global([data-theme='dark']) .cancelled :global(.logo-wrap) {
+  :global([data-theme='dark']) .arc :global(.is-cancelled .logo-wrap) {
     opacity: 0.44 !important;
   }
-  :global([data-theme='dark']) .cancelled :global(.gloss) {
+  :global([data-theme='dark']) .arc :global(.is-cancelled .gloss) {
     opacity: 0.45;
   }
 </style>
