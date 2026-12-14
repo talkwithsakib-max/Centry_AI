@@ -6,6 +6,7 @@ import HowItWorks from '../sections/HowItWorks.astro';
 import Features from '../sections/Features.astro';
 import InboxScanner from '../sections/InboxScanner.astro';
 import ZombieAlert from '../sections/ZombieAlert.astro';
+import InboxZombie from '../sections/InboxZombie.astro';
 import AppPreview from '../sections/AppPreview.astro';
 import Privacy from '../sections/Privacy.astro';
 import Pricing from '../sections/Pricing.astro';
@@ -25,8 +26,10 @@ const SHOW_GET_THE_APP = false;
     <Stats />
     <HowItWorks />
     <Features />
-    <InboxScanner />
-    <ZombieAlert />
+    {/* Nov 2026 Figma merges these two into one section; old ones kept in code */}
+    {false && <InboxScanner />}
+    {false && <ZombieAlert />}
+    <InboxZombie />
     <AppPreview />
     <Privacy />
     <Pricing />

@@ -55,6 +55,10 @@ import { features } from '../../data/features';
     background: var(--color-fill-1);
     color: var(--color-ink);
   }
+  /* Dark: the chevron is a dark-stroked SVG — lift it to the nav link grey */
+  :global([data-theme='dark']) .chevron {
+    filter: invert(1) brightness(0.8);
+  }
   .trigger[aria-expanded='true'] .chevron {
     transform: rotate(180deg);
   }

@@ -12,10 +12,47 @@ const rows: { b: Brand; name: string; used: string; score: number; fill: number;
   { b: 'headspace', name: 'Headspace', used: 'Last used 91 days ago', score: 99, fill: 218, price: '$12.99/mo', zombie: true },
   { b: 'duolingo', name: 'Duolingo', used: 'Last used 62 days ago', score: 94, fill: 207, price: '$6.99/mo', zombie: true },
   { b: 'midjourney', name: 'Midjourney', used: 'Last used 47 days ago', score: 87, fill: 191, price: '$10.00/mo', zombie: true },
-  { b: 'spotify', name: 'Spotify', used: 'Used 3 days ago', score: 8, fill: 18, price: '$9.99/mo', zombie: false },
+  { b: 'spotify', name: 'Spotify', used: 'Used 3 days ago', score: 8, fill: 18, price: '$10.99/mo', zombie: false },
 ];
 import { scoreTone } from '../data/score';
+
+/* variant "card": only the zombie-scores illustration, used as the second card in
+   InboxZombie.astro (Figma "card 2 — Zombie alert"). Default: the old standalone section. */
+interface Props {
+  variant?: 'section' | 'card';
+}
+const { variant = 'section' } = Astro.props;
 ---
+
+{variant === 'card' && (
+  <div class="zstage">
+    <div class="clip fx-loop">
+      <div class="mock-card list">
+        <span class="lh">Zombie scores</span>
+        <span class="mock-pill count">3 zombies</span>
+        {rows.map((r, i) => (
+          <div class="row" style={`top:${56 + i * 76}px;--i:${i}`}>
+            <SubTile brand={r.b} state={r.zombie ? 'cancelled' : 'active'} size={42} style="position:absolute;left:18px;top:14px" />
+            <span class="n">{r.name}</span>
+            <span class:list={['u', r.zombie && 'danger']}>{r.used}</span>
+            <span class="track">
+              <span class:list={['fill', !r.zombie && 'ok']} style={`width:${r.fill}px`} />
+            </span>
+            <span class:list={['score', scoreTone(r.score) !== 'zombie' && scoreTone(r.score)]}>{r.score}</span>
+            <span class="price">{r.price}</span>
+            {i < 3 && <span class="rule" />}
+          </div>
+        ))}
+      </div>
+      <img class="hand" src={hand} alt="" />
+      <div class="waste">
+        <span class="w1">$359.76</span>
+        <span class="w2">burned on zombies a year</span>
+      </div>
+    </div>
+  </div>
+)}
+{variant === 'section' && (
 
 <section class="split zombie" aria-labelledby="zombie-title" data-reveal>
   <div class="container">
@@ -89,8 +126,17 @@ import { scoreTone } from '../data/score';
     </div>
   </div>
 </section>
+)}
 
 <style>
+  .zstage {
+    position: relative;
+    width: 640px;
+    height: 540px;
+  }
+  .zstage .clip {
+    position: absolute;
+  }
   .split {
     padding: 100px 0;
   }
