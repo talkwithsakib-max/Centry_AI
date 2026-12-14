@@ -16,9 +16,31 @@ import spinner from '../assets/icons/features/spinner.svg?url';
 import gauge from '../assets/icons/features/gauge.svg?url';
 import gaugeDark from '../assets/icons/features/gauge-dark.svg?url';
 import type { Brand } from '../components/brand/brands';
+import glow1 from '../assets/features/glow-1.svg?url';
+import glow2 from '../assets/features/glow-2.svg?url';
+import glow3 from '../assets/features/glow-3.svg?url';
+import glow4 from '../assets/features/glow-4.svg?url';
+import glowD1 from '../assets/features/glow-dark-1.svg?url';
+import glowD2 from '../assets/features/glow-dark-2.svg?url';
+import glowD3 from '../assets/features/glow-dark-3.svg?url';
+import glowD4 from '../assets/features/glow-dark-4.svg?url';
 
 const [inbox, zombie, spend, cancel] = features;
 /* Figma card copy (bold lead + light body) */
+/* Figma "glow" layers (cool light + circuit lines + warm light), exported per card */
+const glows = {
+  inbox: { src: glow1, x: 1, y: 0, w: 740, h: 520 },
+  zombie: { src: glow2, x: 1, y: 1, w: 488, h: 415 },
+  spend: { src: glow3, x: 0, y: 0, w: 466, h: 391 },
+  cancel: { src: glow4, x: 1, y: 1, w: 740, h: 520 },
+} as const;
+/* Dark frame glows (positions inside the 1px card border) */
+const glowsDark = {
+  inbox: { src: glowD1, x: -1, y: -16, w: 740, h: 520 },
+  zombie: { src: glowD2, x: -1, y: -22, w: 488, h: 520 },
+  spend: { src: glowD3, x: -1, y: -27, w: 488, h: 520 },
+  cancel: { src: glowD4, x: -1, y: -31, w: 740, h: 520 },
+} as const;
 const cards = [
   { f: inbox, kind: 'inbox', w: 620, sw: 618, lead: 'Inbox scanner.', body: 'Connects to Gmail or iCloud and finds receipts: streaming, SaaS, fitness, news, cloud storage and 90+ more.' },
   { f: zombie, kind: 'zombie', w: 490, sw: 488, lead: 'Zombie detector.', body: 'Scores every subscription by how long it’s been since you last used it.' },
@@ -54,6 +76,8 @@ const bars = [
       {
         cards.map((c) => (
           <article class:list={['tile', `k-${c.kind}`]} role="listitem" id={`feature-${c.f.id}`} aria-labelledby={`f-${c.f.id}`} style={`--w:${c.w};--sw:${c.sw}`}>
+            <img class="fglow" src={glows[c.kind].src} alt="" aria-hidden="true" width={glows[c.kind].w} height={glows[c.kind].h} style={`left:${glows[c.kind].x}px;top:${glows[c.kind].y}px`} />
+            <img class="fglow fglow-d" src={glowsDark[c.kind].src} alt="" aria-hidden="true" width={glowsDark[c.kind].w} height={glowsDark[c.kind].h} style={`left:${glowsDark[c.kind].x}px;top:${glowsDark[c.kind].y}px`} />
             <span class="glow g-cool" aria-hidden="true" />
             <span class="glow g-warm" aria-hidden="true" />
             <div class="visual" aria-hidden="true">
@@ -358,7 +382,36 @@ const bars = [
     color: var(--color-ink);
   }
 
-  /* ---- card glows (Figma "glow / cool" + "glow / warm", inside the card) ---- */
+  /* ---- card glows. Light: Figma's exported glow layers (.fglow). Dark: CSS glows. ---- */
+  .fglow {
+    position: absolute;
+    z-index: -1;
+    max-width: none;
+    pointer-events: none;
+  }
+  .tile {
+    overflow: clip;
+    isolation: isolate;
+  }
+  /* 1px card border drawn above the glow layer */
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--f-line);
+    pointer-events: none;
+  }
+  .glow,
+  .fglow-d {
+    display: none;
+  }
+  :global([data-theme='dark']) .fglow {
+    display: none;
+  }
+  :global([data-theme='dark']) .fglow-d {
+    display: block;
+  }
   .glow {
     position: absolute;
     inset: 0;
@@ -658,6 +711,22 @@ const bars = [
     background: rgb(255 107 90 / 0.14);
   }
 
+  /* Dark frame places the zombie pieces slightly differently (Figma 1673:27523) */
+  :global([data-theme='dark']) .gauge {
+    left: 119px;
+  }
+  :global([data-theme='dark']) .knob {
+    left: 340px;
+    top: 134px;
+  }
+  :global([data-theme='dark']) .score {
+    left: 203px;
+    top: 82px;
+  }
+  :global([data-theme='dark']) .hs {
+    top: 212px;
+  }
+
   /* card 3 — spending dashboard (388 wide at x38 y31, p12, gap16, r8) */
   .spend {
     left: 38px;
@@ -674,6 +743,14 @@ const bars = [
   .sp-total {
     display: flex;
     flex-direction: column;
+  }
+  /* Dark frame spend card (Figma 1673:27570): 388 × 256, text at x18 y16, amount regular */
+  :global([data-theme='dark']) .spend {
+    min-height: 256px;
+    padding: 16px 18px 13px;
+  }
+  :global([data-theme='dark']) .big {
+    font-weight: 400;
   }
   .big {
     font-family: var(--font-heading);
