@@ -621,6 +621,10 @@ const bars = [
     width: 448px;
     height: 272px;
     border-radius: 50%;
+    /* Figma light focal glow (1673:27786): #ff6b5a, 0.3 × 0.55 at the centre, 6-stop falloff */
+    background: radial-gradient(closest-side, rgb(255 107 90 / 0.165), rgb(255 107 90 / 0.135) 20%, rgb(255 107 90 / 0.091) 40%, rgb(255 107 90 / 0.046) 60%, rgb(255 107 90 / 0.015) 80%, rgb(255 107 90 / 0));
+  }
+  :global([data-theme='dark']) .focal {
     background: radial-gradient(closest-side, rgb(var(--focal) / var(--focal-a)), rgb(var(--focal) / 0));
   }
   .gauge {
