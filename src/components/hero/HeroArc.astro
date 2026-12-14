@@ -8,7 +8,8 @@
  * visible on the first screen). Figma reference: y = APEX + k·x², APEX = 804 − 579 = 225,
  * k = 220 / 760², x measured from the phone centre line (CX 711 → 149.5 in the phone).
  * Each tile follows the curve's slope at 70%: rotate(atan(2·k·x) · 0.7).
- * Left = active (going in), right = cancelled (coming out grey).
+ * Left = going in (all in colour); right = coming out: zombies grey with ✕, the apps in use
+ * (Netflix, Spotify) unchanged.
  */
 import SubTile from '../brand/SubTile.astro';
 import CancelBadge from '../brand/CancelBadge.astro';
@@ -29,11 +30,13 @@ const wideR: Brand[] = ['prime-video', 'youtube', 'spotify', 'midjourney', 'duol
 const xs = [190, 300, 410, 520, 630, 740];
 const wx = [850, 960, 1070, 1180, 1290];
 
+// only zombies come out cancelled; the apps in use (Netflix, Spotify) come out in colour
+const outState = (b: Brand) => (b === 'netflix' || b === 'spotify' ? ('active' as const) : ('cancelled' as const));
 const slots: Slot[] = [
   ...xs.map((x, i) => ({ dx: -x, brand: left[i], state: 'active' as const, tier: i < 3 ? ('core' as const) : ('mid' as const) })),
-  ...xs.map((x, i) => ({ dx: x, brand: right[i], state: 'cancelled' as const, tier: i < 3 ? ('core' as const) : ('mid' as const) })),
+  ...xs.map((x, i) => ({ dx: x, brand: right[i], state: outState(right[i]), tier: i < 3 ? ('core' as const) : ('mid' as const) })),
   ...wx.map((x, i) => ({ dx: -x, brand: wideL[i], state: 'active' as const, tier: 'wide' as const })),
-  ...wx.map((x, i) => ({ dx: x, brand: wideR[i], state: 'cancelled' as const, tier: 'wide' as const })),
+  ...wx.map((x, i) => ({ dx: x, brand: wideR[i], state: outState(wideR[i]), tier: 'wide' as const })),
 ];
 const place = (dx: number) => {
   const y = arcY(dx);

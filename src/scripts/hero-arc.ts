@@ -19,9 +19,6 @@ const ZOMBIES: Zombie[] = [
   { brand: 'prime-video', app: 'Prime Video', days: 58, price: '$8.99' },
   { brand: 'youtube', app: 'YouTube Premium', days: 39, price: '$13.99' },
 ];
-// fillers between zombies (Netflix / Spotify are active elsewhere on the page: never a trigger)
-const POOL = ['netflix', 'spotify', 'hbo-max', 'youtube', 'netflix', 'prime-video', 'spotify', 'headspace', 'midjourney', 'duolingo'];
-
 import { CX, arcY, arcRot } from './arc-geometry';
 const GAP = 110; // same spacing as the static arc
 const CROSS_S = 16; // seconds for one tile to cross the visible arc
@@ -30,17 +27,11 @@ const MIN_GAP = 2500;
 
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const zombieAt = (p: number) => ZOMBIES[mod(p, ZOMBIES.length)];
-/** The stream: zombie, filler, filler, zombie, … Two fillers sit between zombies p and
- *  p+1; they are picked so no two neighbouring tiles ever show the same app. */
-const fillers = (p: number): [string, string] => {
-  const ban = new Set([zombieAt(p).brand, zombieAt(p + 1).brand]);
-  const out: string[] = [];
-  for (let i = 0; out.length < 2; i++) {
-    const b = POOL[mod(p * 3 + i, POOL.length)];
-    if (!ban.has(b) && !out.includes(b)) out.push(b);
-  }
-  return out as [string, string];
-};
+/** The stream: zombie, kept, kept, zombie, … The two between each pair of zombies are
+ *  the apps the user really uses (Netflix and Spotify — active elsewhere on the page).
+ *  They pass through the phone untouched and come out in colour; only zombies come out
+ *  grey with ✕. Their order alternates, so no two neighbours ever show the same app. */
+const fillers = (p: number): [string, string] => (mod(p, 2) === 0 ? ['netflix', 'spotify'] : ['spotify', 'netflix']);
 const slotInfo = (s: number) => {
   const p = Math.floor(s / 3);
   const r = mod(s, 3);
@@ -80,7 +71,7 @@ export function initHeroArc() {
     const info = slotInfo(slot);
     const el = proto.get(info.brand)!.cloneNode(true) as HTMLElement;
     arc.appendChild(el);
-    const t = { el, x, slot, off: x >= 0 };
+    const t = { el, x, slot, off: x >= 0 && !!info.zombie };
     el.classList.toggle('off', t.off);
     return t;
   };
@@ -155,10 +146,14 @@ export function initHeroArc() {
       const prev = t.x;
       t.x += speed * dt;
       if (prev < 0 && t.x >= 0) {
-        t.off = true;
-        t.el.classList.add('off');
+        // behind the phone: zombies are cancelled (grey + ✕) and trigger the banner;
+        // the apps in use pass through unchanged
         const z = slotInfo(t.slot).zombie;
-        if (z) notify(z, now);
+        if (z) {
+          t.off = true;
+          t.el.classList.add('off');
+          notify(z, now);
+        }
       }
       if (t.x > xEnd) {
         // recycle at the left edge as the next slot in the stream
