@@ -17,9 +17,9 @@
 import Navbar from '../components/nav/Navbar.astro';
 import StoreBadge from '../components/ui/StoreBadge.astro';
 import IPhone from '../components/devices/IPhone.astro';
-import AppHome from '../components/screens/app/AppHome.astro';
-import SubTile from '../components/brand/SubTile.astro';
-import CancelBadge from '../components/brand/CancelBadge.astro';
+import AppHomeV4 from '../components/screens/app/AppHomeV4.astro';
+import HeroArc from '../components/hero/HeroArc.astro';
+import ZombieBanner from '../components/hero/ZombieBanner.astro';
 import HeroScene from './HeroScene.astro';
 ---
 
@@ -46,25 +46,18 @@ import HeroScene from './HeroScene.astro';
       </div>
     </div>
     <Navbar />
-  </div>
 
-  <div class="phone">
-    <IPhone label="CentryAI home screen: $86.94 spent this month, 8 active subscriptions and 3 zombies, Netflix renewing in 4 days">
-      <AppHome />
-    </IPhone>
-    <!-- Two icons on the phone's top corners: left active (Netflix), right a
-         cancelled zombie (Headspace — no HBO Max / Prime Video, DESIGN_SPEC §10).
-         They drop in with the load intro, then float. -->
-    <div class="corner-icons" aria-hidden="true">
-      <span class="ci ci-l" style="--bob-dur:5.6s;--bob-delay:-1.2s">
-        <SubTile brand="netflix" size={64} class="tile" style="--rot:-14deg" />
-      </span>
-      <span class="ci ci-r" style="--bob-dur:6.2s;--bob-delay:-3.1s">
-        <SubTile brand="headspace" state="cancelled" size={64} class="tile" style="--rot:16deg" />
-        <CancelBadge class="badge" />
-      </span>
+    <!-- Final hero (Light 1693:35943 / Dark 1693:29873): phone + the arc of tiles behind it
+         + the zombie banner under the Dynamic Island. Inside the card so the card hugs it. -->
+    <div class="phone">
+      <HeroArc />
+      <IPhone label="CentryAI home screen: $86.94 spent this month, $155.88 saved a year, two zombie subscriptions found (Duolingo Super and Midjourney), Netflix and Spotify renewing soon">
+        <AppHomeV4 />
+      </IPhone>
+      <ZombieBanner />
     </div>
   </div>
+
 </section>
 
 <script>
@@ -94,7 +87,8 @@ import HeroScene from './HeroScene.astro';
   .hero-card {
     position: relative;
     width: 100%;
-    height: calc(1008px * var(--hs));
+    /* hugs the phone: Figma container 1295 (Light) / 1283 (Dark) = phone y + 628 + 88 */
+    height: calc(1295px * var(--hs));
     /* Figma hero-card fill + 1px gradient stroke (Light 1338:33316 / Dark 1113:5769) */
     border-radius: 24px;
     overflow: hidden;
@@ -123,13 +117,16 @@ import HeroScene from './HeroScene.astro';
     --stroke: linear-gradient(180deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.04) 55%, rgb(255 255 255 / 0) 100%);
   }
 
+  :global([data-theme='dark']) .hero-card {
+    height: calc(1283px * var(--hs));
+  }
   .stage,
   .copy-layer {
     position: absolute;
     left: calc(50% - 712px * var(--hs));
     top: 0;
     width: 1424px;
-    height: 1008px;
+    height: 1295px;
     transform: scale(var(--hs));
     transform-origin: 0 0;
   }
@@ -226,7 +223,7 @@ import HeroScene from './HeroScene.astro';
       top: 174px; /* Final Dark copy y174 */
     }
     :global([data-theme='dark']) .phone {
-      top: calc(var(--section-inset) + 567px * var(--hs)); /* Final Dark phone at page y575 */
+      top: calc(567px * var(--hs)); /* Final Dark phone y567 in the card */
     }
   }
   .fine {
@@ -242,112 +239,28 @@ import HeroScene from './HeroScene.astro';
   .phone {
     position: absolute;
     left: 50%;
-    top: calc(var(--section-inset) + 579px * var(--hs)); /* Final Light phone y579 */
+    top: calc(579px * var(--hs)); /* Final Light phone y579 in the card */
+    z-index: 2;
     transform: translateX(-50%) scale(var(--hs));
     transform-origin: 50% 0;
-  }
-
-  /* Corner icons: perched above the phone's top-left / top-right corners */
-  .corner-icons {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    display: none; /* not in the Nov 2026 Figma hero (kept in code) */
-  }
-  .ci {
-    position: absolute;
-    width: 64px;
-    height: 64px;
-    animation: ci-bob var(--bob-dur) ease-in-out var(--bob-delay) infinite;
-  }
-  /* centred just above each top corner; the rotated tile's lowest point stays
-     above the screen (which starts 9.5px inside the frame) */
-  .ci-l {
-    left: -40px;
-    top: -12px;
-  }
-  .ci-r {
-    left: 276px;
-    top: -8px;
-  }
-  /* compact: the copy sits right above the phone, so the icons step out to the
-     sides of the top corners instead (still clear of the screen) */
-  @media (max-width: 1023px) {
-    .ci-l {
-      left: -62px;
-      top: 18px;
-    }
-    .ci-r {
-      left: 298px;
-      top: 10px;
-    }
-  }
-  .ci :global(.tile) {
-    position: absolute;
-    left: 0;
-    top: 0;
-    transform: rotate(var(--rot));
-  }
-  .ci :global(.badge) {
-    position: absolute;
-    left: 41px;
-    top: -8px;
-  }
-  @keyframes ci-bob {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-5px);
-    }
-  }
-  /* load intro (desktop): they drop in with the falling icons and settle as the
-     pile lands, then the float starts from rest */
-  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-    .ci {
-      animation:
-        ci-in 1.15s cubic-bezier(0.22, 1, 0.36, 1) var(--ci-d, 1.3s) both,
-        ci-bob var(--bob-dur) ease-in-out calc(var(--ci-d, 1.3s) + 1.15s) infinite;
-    }
-    .ci-r {
-      --ci-d: 1.42s;
-    }
-  }
-  @keyframes ci-in {
-    from {
-      translate: 0 -640px;
-      opacity: 0;
-    }
-    12% {
-      opacity: 1;
-    }
-    to {
-      translate: 0 0;
-    }
-  }
-  [data-motion='paused'] .ci {
-    animation-play-state: paused;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ci {
-      animation: none;
-    }
   }
 
   /* ================= Compact hero (< 1024px) ================= */
   @media (max-width: 1023px) {
     .hero-wrap {
-      --band-scale: 0.75; /* pile / beam band scale */
-      --zone: 300px; /* height of the phone + pile zone below the copy */
+      --band-scale: 0.75; /* smoke / glow band scale */
       --phone-scale: 0.8;
     }
-    .hero-card {
+    .hero-card,
+    :global([data-theme='dark']) .hero-card {
       height: auto;
-      padding: 120px 0 var(--zone);
+      padding: 120px 0 0;
     }
     /* Pile/beam band: the full stage, scaled, centred and anchored to the bottom */
     .stage {
+      /* the band's top edge would show mid-card: fade it in */
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
       top: auto;
       bottom: 0;
       left: 50%;
@@ -409,10 +322,16 @@ import HeroScene from './HeroScene.astro';
       bottom: -8px;
       transform: rotate(11deg);
     }
-    .phone {
+    /* compact: the phone flows under the copy; the card ends 88px (scaled) below it */
+    .phone,
+    :global([data-theme='dark']) .phone {
+      position: relative;
+      left: auto;
       top: auto;
-      bottom: calc(var(--section-inset) + var(--zone) - 40px);
-      transform: translateX(-50%) translateY(100%) scale(var(--phone-scale));
+      width: 300px;
+      height: 628px;
+      margin: 56px auto calc(628px * (var(--phone-scale) - 1) + 88px * var(--phone-scale));
+      transform: scale(var(--phone-scale));
       transform-origin: 50% 0;
     }
     @keyframes bob {
@@ -452,7 +371,6 @@ import HeroScene from './HeroScene.astro';
   @media (max-width: 767px) {
     .hero-wrap {
       --band-scale: 0.5;
-      --zone: 230px;
       --phone-scale: 0.74;
     }
     .hero-card {

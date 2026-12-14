@@ -1,0 +1,501 @@
+---
+/**
+ * Figma "App / Home" (1249:6100) — Screen=Home, Theme=Light 2300:362 / Theme=Dark 2307:362.
+ * Real UI, drawn at the 393 × 852 design size and scaled into the IPhone screen
+ * (281.05 / 393). One structure; the theme only swaps the colour variables.
+ * Font: the iOS system stack (SF Pro is not licensed for web embedding).
+ */
+import SubTile from '../../brand/SubTile.astro';
+import CentryMark from '../../brand/CentryMark.astro';
+---
+
+<div class="home" aria-hidden="true">
+  <p class="time">9:41</p>
+  <svg class="sb" width="78" height="13.8" viewBox="0 0 55.771 9.86718" fill="none" aria-hidden="true">
+    <rect y="7.00713" width="2.14504" height="2.14504" rx=".715" fill="currentColor" />
+    <rect x="3.21756" y="4.86209" width="2.14504" height="4.29008" rx=".715" fill="currentColor" />
+    <rect x="6.43511" y="2.71705" width="2.14504" height="6.43511" rx=".715" fill="currentColor" />
+    <rect x="9.65267" y=".57201" width="2.14504" height="8.58015" rx=".715" fill="currentColor" />
+    <path d="M16.4453 2.71705C20.2587 -.143003 24.0721 -.143003 27.8855 2.71705M18.5903 4.86209C20.9737 2.95539 23.3571 2.95539 25.7405 4.86209M21.0929 7.00713C21.8079 6.33978 22.5229 6.33978 23.2379 7.00713" stroke="currentColor" stroke-width="1.14402" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="34.6781" y=".929517" width="16.4453" height="7.86514" rx="2.14504" stroke="currentColor" stroke-opacity=".45" stroke-width=".715013" />
+    <rect x="36.1081" y="2.00204" width="13.5852" height="5.7201" rx="1.43003" fill="currentColor" />
+  </svg>
+  <span class="island"></span>
+
+  <header class="head">
+    <span class="brand"><CentryMark size={26} /><span>CentryAI</span></span>
+    <span class="bell">
+      <svg width="22.4" height="22.4" viewBox="27 20 9 12" fill="none" aria-hidden="true">
+        <path d="M31.4606 20.5924C30.5503 20.5924 29.6774 20.954 29.0337 21.5976C28.3901 22.2412 28.0285 23.1142 28.0285 24.0244V26.098L27.0275 28.0285H35.8936L34.8926 26.098V24.0244C34.8926 23.1142 34.531 22.2412 33.8874 21.5976C33.2438 20.954 32.3708 20.5924 31.4606 20.5924Z" stroke="currentColor" stroke-width="1.14402" stroke-linejoin="round" />
+        <path d="M30.0305 29.7445C30.0305 30.1238 30.1812 30.4875 30.4494 30.7557C30.7176 31.0239 31.0813 31.1746 31.4606 31.1746C31.8398 31.1746 32.2036 31.0239 32.4717 30.7557C32.7399 30.4875 32.8906 30.1238 32.8906 29.7445" stroke="currentColor" stroke-width="1.14402" stroke-linecap="round" />
+      </svg>
+      <span class="bell-dot" data-bell-dot></span>
+    </span>
+  </header>
+
+  <div class="summary">
+    <div class="spend">
+      <p class="amount"><span class="big">$86</span><span class="cents">.94</span></p>
+      <p class="k">This month</p>
+    </div>
+    <div class="saved">
+      <p class="plus">+$155.88</p>
+      <p class="k">Saved a year</p>
+    </div>
+  </div>
+
+  <div class="sec sec-z"><p>Zombies found</p><svg class="chev" viewBox="0 0 12.8702 12.8702" fill="none"><path d="M4.64758 2.50254L8.58015 6.43512L4.64758 10.3677" stroke="currentColor" stroke-width="1.43003" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+
+  <div class="carousel">
+    <div class="zc">
+      <span class="orb o-duo"><SubTile brand="duolingo" size={62} class="ot" /></span>
+      <p class="zn">Duolingo Super</p>
+      <p class="zs">Not opened in 62 days</p>
+      <p class="zf"><i></i>Score 94 · $6.99/mo</p>
+    </div>
+    <div class="zc">
+      <span class="orb o-mj"><SubTile brand="midjourney" size={62} class="ot" /></span>
+      <p class="zn">Midjourney</p>
+      <p class="zs">Not opened in 47 days</p>
+      <p class="zf"><i></i>Score 87 · $10.00/mo</p>
+    </div>
+  </div>
+
+  <div class="sec sec-r"><p>Renewing soon</p><svg class="chev" viewBox="0 0 12.8702 12.8702" fill="none"><path d="M4.64758 2.50254L8.58015 6.43512L4.64758 10.3677" stroke="currentColor" stroke-width="1.43003" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+
+  <div class="chips">
+    <span class="chip on">All</span>
+    <span class="chip"><svg viewBox="0 0 11.4402 11.4402" fill="none"><path d="M2.50254 2.14504H8.93766C9.72744 2.14504 10.3677 2.78528 10.3677 3.57506V7.15013C10.3677 7.93991 9.72744 8.58015 8.93766 8.58015H2.50254C1.71276 8.58015 1.07252 7.93991 1.07252 7.15013V3.57506C1.07252 2.78528 1.71276 2.14504 2.50254 2.14504Z" stroke="currentColor" stroke-width="1.00102" /><path d="M3.93257 10.0102H7.50763" stroke="currentColor" stroke-width="1.00102" stroke-linecap="round" /></svg>Streaming</span>
+    <span class="chip"><svg viewBox="0 0 11.4402 11.4402" fill="none"><path d="M4.29008 8.58015V2.50254L9.29517 1.43003V7.15013" stroke="currentColor" stroke-width="1.00102" stroke-linecap="round" stroke-linejoin="round" /><circle cx="3.21756" cy="8.58015" r="1.28702" stroke="currentColor" stroke-width="1.00102" /><circle cx="8.22265" cy="7.15013" r="1.28702" stroke="currentColor" stroke-width="1.00102" /></svg>Music</span>
+    <span class="chip"><svg viewBox="0 0 11.4402 11.4402" fill="none"><path d="M1.07252 4.29008L5.7201 2.14504L10.3677 4.29008L5.7201 6.43512L1.07252 4.29008Z" stroke="currentColor" stroke-width="1.00102" stroke-linejoin="round" /><path d="M2.86005 5.3626V7.50763C3.71807 8.36565 7.72214 8.36565 8.58015 7.50763V5.3626" stroke="currentColor" stroke-width="1.00102" /></svg>Learning</span>
+  </div>
+
+  <div class="list">
+    <div class="row">
+      <span class="orb sm o-nf"><SubTile brand="netflix" size={36} class="ot" /></span>
+      <span class="rt"><b>Netflix</b><small>Renews in 4 days</small></span>
+      <span class="pr">$15.49</span>
+    </div>
+    <div class="row">
+      <span class="orb sm o-sp"><SubTile brand="spotify" size={36} class="ot" /></span>
+      <span class="rt"><b>Spotify</b><small>Renews Dec 22</small></span>
+      <span class="pr">$10.99</span>
+    </div>
+  </div>
+
+  <span class="fade"></span>
+  <nav class="nav">
+    <svg class="ni on" viewBox="0 0 18.5903 18.5903"><path d="M2.50254 8.00814L9.29517 2.50254L16.0878 8.00814V15.0153C16.0878 15.2997 15.9748 15.5725 15.7737 15.7737C15.5725 15.9748 15.2997 16.0878 15.0153 16.0878H11.4402V11.7977H7.15013V16.0878H3.57506C3.29061 16.0878 3.01781 15.9748 2.81668 15.7737C2.61554 15.5725 2.50254 15.2997 2.50254 15.0153V8.00814Z" fill="currentColor" /></svg>
+    <svg class="ni" viewBox="0 0 18.5903 18.5903" fill="currentColor"><rect x="2.86" y="8.58" width="2.86" height="7.15" rx="1.43" /><rect x="7.865" y="3.575" width="2.86" height="12.155" rx="1.43" /><rect x="12.87" y="6.435" width="2.86" height="9.295" rx="1.43" /></svg>
+    <span class="add"><svg viewBox="0 0 15.7303 15.7303" fill="none"><path d="M7.86514 2.86005V12.8702M2.86005 7.86514H12.8702" stroke="currentColor" stroke-width="1.71603" stroke-linecap="round" /></svg></span>
+    <svg class="ni" viewBox="0 0 18.5903 18.5903"><path d="M13.2277 3.57506H5.3626C3.78303 3.57506 2.50254 4.85555 2.50254 6.43512V13.2277C2.50254 14.8073 3.78303 16.0878 5.3626 16.0878H13.2277C14.8073 16.0878 16.0878 14.8073 16.0878 13.2277V6.43512C16.0878 4.85555 14.8073 3.57506 13.2277 3.57506Z" fill="currentColor" /><path d="M16.0878 6.79262H2.50254V8.22265H16.0878V6.79262Z" class="cut" /><rect x="5.72" y="1.7875" width="1.716" height="3.575" rx=".858" fill="currentColor" /><rect x="11.154" y="1.7875" width="1.716" height="3.575" rx=".858" fill="currentColor" /></svg>
+    <svg class="ni" viewBox="0 0 18.5903 18.5903"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.86514 1.78753H10.7252L11.2257 3.93257L12.9417 4.93359L15.0868 4.29008L16.5168 6.79262L14.8723 8.29415V10.2962L16.5168 11.7977L15.0868 14.3003L12.9417 13.6567L11.2257 14.6578L10.7252 16.8028H7.86514L7.36463 14.6578L5.6486 13.6567L3.50356 14.3003L2.07354 11.7977L3.71807 10.2962V8.29415L2.14504 6.79262L3.57506 4.29008L5.7201 4.93359L7.43613 3.93257L7.86514 1.78753ZM9.29517 11.8692C9.97785 11.8692 10.6326 11.598 11.1153 11.1153C11.598 10.6326 11.8692 9.97785 11.8692 9.29517C11.8692 8.61249 11.598 7.95777 11.1153 7.47504C10.6326 6.99231 9.97785 6.72112 9.29517 6.72112C8.61249 6.72112 7.95777 6.99231 7.47504 7.47504C6.99231 7.95777 6.72112 8.61249 6.72112 9.29517C6.72112 9.97785 6.99231 10.6326 7.47504 11.1153C7.95777 11.598 8.61249 11.8692 9.29517 11.8692Z" fill="currentColor" /></svg>
+  </nav>
+  <span class="indicator"></span>
+</div>
+
+<style>
+  /* ---- theme variables (Light = Figma 2300:362) ---- */
+  .home {
+    --bg: #f6f6f7;
+    --ink: #1c1b1a;
+    --ink-2: #686a72;
+    --cents: #8a8c94;
+    --mint: #128a58;
+    --card: #fff;
+    --card-line: transparent;
+    --card-shadow: 0 8px 12px rgb(64 51 38 / 0.07);
+    --bell-shadow: 0 8px 24px rgb(64 51 38 / 0.07);
+    --chip-bg: #fff;
+    --chip-line: #e1e2e7;
+    --chip-ink: #5c5e66;
+    --on-bg: #1c1b1a;
+    --on-ink: #fff;
+    --nav-off: #8a8c94;
+    --add-shadow: 0 8px 8px rgb(26 20 13 / 0.25);
+    --chev: #85878f;
+    --status: #000;
+    --o-duo: #e4fad0 7%, #9be06a 79%;
+    --o-mj: #e6ecf6 7%, #afc1dd 79%;
+    --o-nf: #ffe3de 7%, #ff9c90 79%;
+    --o-sp: #ddf7e6 7%, #8edca9 79%;
+
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 393px;
+    height: 852px;
+    transform: scale(calc(281.05 / 393));
+    transform-origin: 0 0;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* ---- Dark = Figma 2307:362 ---- */
+  :global([data-theme='dark']) .home {
+    --bg: #0a0a0b;
+    --ink: #f5f5f7;
+    --ink-2: #9a9ca3;
+    --cents: #7a7c84;
+    --mint: #34d399;
+    --card: #161618;
+    --card-line: rgb(255 255 255 / 0.06);
+    --card-shadow: 0 10px 18px rgb(0 0 0 / 0.45);
+    --bell-shadow: 0 8px 22px rgb(0 0 0 / 0.5);
+    --chip-bg: #161618;
+    --chip-line: #26262a;
+    --chip-ink: #c7c8cd;
+    --on-bg: #fff;
+    --on-ink: #0a0a0b;
+    --nav-off: #6e7079;
+    --add-shadow: 0 8px 14px rgb(0 0 0 / 0.55);
+    --chev: #6e7079;
+    --status: #f5f5f7;
+    --o-duo: #1f3a12 7%, #4e9a1f 79%;
+    --o-mj: #1e2633 7%, #3e5372 79%;
+    --o-nf: #3a1512 7%, #8a2a20 79%;
+    --o-sp: #0f3020 7%, #1f7a47 79%;
+  }
+  .home p {
+    margin: 0;
+  }
+
+  /* status bar + Dynamic Island */
+  .time {
+    position: absolute;
+    left: 38px;
+    top: 17px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--status);
+  }
+  .sb {
+    position: absolute;
+    left: 292px;
+    top: 20px;
+    color: var(--status);
+  }
+  .island {
+    position: absolute;
+    left: 134px;
+    top: 11px;
+    width: 126px;
+    height: 37.8px;
+    border-radius: 19px;
+    background: #000;
+  }
+
+  /* header */
+  .head {
+    position: absolute;
+    left: 16px;
+    top: 56px;
+    width: 361px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .bell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow: var(--bell-shadow), inset 0 0 0 1px var(--card-line);
+    color: var(--ink);
+  }
+  .bell-dot {
+    position: absolute;
+    left: 25.5px;
+    top: 8.5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f0573f;
+    box-shadow: 0 0 0 2px var(--card);
+  }
+
+  /* summary */
+  .summary {
+    position: absolute;
+    left: 20px;
+    top: 118px;
+    width: 353px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    white-space: nowrap;
+  }
+  .spend,
+  .saved {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .saved {
+    align-items: flex-end;
+  }
+  .amount {
+    display: flex;
+    align-items: baseline;
+    gap: 1px;
+    font-weight: 700;
+    line-height: 1.19;
+  }
+  .big {
+    font-size: 42px;
+    letter-spacing: -0.01em;
+  }
+  .cents {
+    font-size: 22px;
+    color: var(--cents);
+  }
+  .plus {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--mint);
+  }
+  .k {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  /* section titles */
+  .sec {
+    position: absolute;
+    left: 20px;
+    width: 353px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .sec-z {
+    top: 206px;
+  }
+  .sec-r {
+    top: 514px;
+  }
+  .chev {
+    width: 18px;
+    height: 18px;
+    color: var(--chev);
+  }
+
+  /* zombie carousel (2nd card runs off the screen edge) */
+  .carousel {
+    position: absolute;
+    left: 16px;
+    top: 248px;
+    display: flex;
+    gap: 12px;
+  }
+  .zc {
+    flex: none;
+    width: 214px;
+    padding: 20px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    border-radius: 30px;
+    background: var(--card);
+    box-shadow: var(--card-shadow), inset 0 0 0 1px var(--card-line);
+    white-space: nowrap;
+  }
+  .orb {
+    position: relative;
+    flex: none;
+    width: 104px;
+    height: 104px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+  }
+  .o-duo {
+    background: linear-gradient(143deg, var(--o-duo));
+  }
+  .o-mj {
+    background: linear-gradient(143deg, var(--o-mj));
+  }
+  .o-nf {
+    background: linear-gradient(143deg, var(--o-nf));
+  }
+  .o-sp {
+    background: linear-gradient(143deg, var(--o-sp));
+  }
+  .orb :global(.ot) {
+    position: absolute;
+    left: 21px;
+    top: 19px;
+  }
+  .zn {
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .zs {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .zf {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .zf i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f0573f;
+  }
+
+  /* chips */
+  .chips {
+    position: absolute;
+    left: 16px;
+    top: 556px;
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--chip-line);
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+  .chip svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+  .chip.on {
+    padding-left: 16px;
+    border-color: var(--on-bg);
+    background: var(--on-bg);
+    color: var(--on-ink);
+  }
+
+  /* renewing list */
+  .list {
+    position: absolute;
+    left: 16px;
+    top: 610px;
+    width: 361px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+  }
+  .orb.sm {
+    width: 60px;
+    height: 60px;
+    margin: 0;
+  }
+  .orb.sm :global(.ot) {
+    left: 12px;
+    top: 10px;
+  }
+  .rt {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .rt b {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .rt small {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .pr {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* bottom nav: icons only, over a fade to the screen colour */
+  .fade {
+    position: absolute;
+    left: 0;
+    top: 742px;
+    width: 393px;
+    height: 110px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 0%, transparent) 0%, color-mix(in srgb, var(--bg) 96%, transparent) 45%, var(--bg) 100%);
+  }
+  .nav {
+    position: absolute;
+    left: 32px;
+    top: 766px;
+    width: 329px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ni {
+    width: 26px;
+    height: 26px;
+    color: var(--nav-off);
+  }
+  .ni.on {
+    color: var(--on-bg);
+  }
+  .ni .cut {
+    fill: var(--bg);
+  }
+  .add {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--on-bg);
+    color: var(--on-ink);
+    box-shadow: var(--add-shadow);
+  }
+  .add svg {
+    width: 22px;
+    height: 22px;
+  }
+  .indicator {
+    position: absolute;
+    left: 129.5px;
+    top: 838px;
+    width: 134px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--ink);
+  }
+</style>

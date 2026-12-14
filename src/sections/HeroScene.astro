@@ -182,6 +182,9 @@ const wisps = [
   { src: wisp4, dark: wisp4d, style: 'left:0;width:1430.98px' },
   { src: wisp5, dark: wisp5d, style: 'left:-13.95px;width:1437.95px' },
 ];
+/** Final hero (Dec 2026) shows only smoke + glows; the scan beam, falling tiles and pile
+ *  are kept in code but not rendered unless `legacy` is set. */
+const { legacy = false } = Astro.props as { legacy?: boolean };
 ---
 
 <div class="scene" aria-hidden="true" data-smoke-root style={`--beam-off:${beamOff}s`}>
@@ -204,6 +207,7 @@ const wisps = [
   <span class="glow g-phone-r"></span>
   <span class="glow g-phone-l"></span>
 
+  {legacy && (<>
   <!-- Scan beam (back) -->
   <div class="beam">
     <span class="wake"></span>
@@ -230,10 +234,12 @@ const wisps = [
   <!-- intro: the line's two ends are glowing orbs racing out to the edges -->
   <span class="orb orb-l"></span>
   <span class="orb orb-r"></span>
+  </>)}
 
   <!-- Figma "Phone glow" rendered exactly (ellipse, 22%, 90px blur) — tools/preblur.mjs -->
   <img class="phone-glow" src={phoneGlow.src} alt="" />
 
+  {legacy && (<>
   <!-- Active subscriptions (burst) — alpha-masked to fade into the hero top -->
   <div class="active">
     {
@@ -315,6 +321,7 @@ const wisps = [
       {wisps.map((w) => <img class="only-dark" src={w.dark} alt="" style={w.style} />)}
     </div>
   ))}
+  </>)}
 
 </div>
 

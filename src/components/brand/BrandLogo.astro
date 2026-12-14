@@ -36,6 +36,7 @@ const duo = brand === 'duolingo' ? await getImage({ src: duolingoPng, width: 400
     )
   }
   {brand === 'headspace' && <img class="headspace" src={brandLogos.headspace} alt="" />}
+  {brand === 'youtube' && <img class="youtube" src={brandLogos.youtube} alt="" />}
   {
     brand === 'midjourney' && (
       <span class="mj">
@@ -121,6 +122,13 @@ const duo = brand === 'duolingo' ? await getImage({ src: duolingoPng, width: 400
     height: 133.52%;
     left: -16.7%;
     top: -15.82%;
+  }
+  /* Figma: 38 × 29.56 on a 76 tile, centred → 50 × 38.89 in 100-units */
+  .youtube {
+    left: calc(7 * var(--u));
+    top: calc(12.6 * var(--u));
+    width: calc(50 * var(--u));
+    height: calc(38.89 * var(--u));
   }
   .headspace {
     left: calc(5 * var(--u));
