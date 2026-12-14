@@ -297,7 +297,8 @@ import { links, linkAttrs } from '../config/links';
     translate: 0 -6px;
   }
   .answer p {
-    padding: 2px 0 23px 24px; /* Figma text runs the full row width (2 lines at 1440) */
+    padding: 2px 0 23px 24px;
+    max-width: 624px; /* Final Light: text max-width 600 + 24 inset */ /* Figma text runs the full row width (2 lines at 1440) */
     font-size: 16px;
     line-height: 24px;
     letter-spacing: -0.01em;

@@ -79,7 +79,7 @@ const cells = map.flatMap((row, r) => [...row].map((t, c) => ({ t, r, c })));
     </div>
 
     <p class="note">
-      CentryAI’s use of Google user data follows the Google API Services User Data Policy, including the Limited Use
+      CentryAI’s use of Google user data follows the Google API Services User Data Policy,<br class="nb" /> including the Limited Use
       requirements. <a {...linkAttrs(links.privacyPolicy)}>Read our privacy policy →</a>
     </p>
   </div>
@@ -339,6 +339,12 @@ const cells = map.flatMap((row, r) => [...row].map((t, c) => ({ t, r, c })));
     font-size: 12px;
     line-height: 16px;
     color: var(--note);
+  }
+  /* Final Light/Dark: two centred lines, break after "Policy," */
+  @media (max-width: 767px) {
+    .note .nb {
+      display: none;
+    }
   }
   .note a {
     font-weight: var(--fw-medium);

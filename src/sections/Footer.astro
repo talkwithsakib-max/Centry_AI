@@ -66,7 +66,7 @@ const year = 2026;
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 12.5l5-5M8.5 7.5h4v4" stroke="#2F7BFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </span>
           </a>
-          <p class="fine">Inbox scan runs in the app · Pro, 7-day free trial · read-only, nothing stored</p>
+          <p class="fine">Inbox scan runs in the app · Pro, 7-day free trial</p>
         </div>
       </div>
 
@@ -218,10 +218,14 @@ const year = 2026;
       radial-gradient(40% 30% at 70% 55%, rgb(47 123 255 / 0.05), transparent 100%),
       radial-gradient(30% 25% at 85% 70%, rgb(255 186 112 / 0.08), transparent 100%);
   }
-  /* Dark: Figma card fill + "bg / soft dawn" (1398:10665): warm haze bottom-left,
-     sky haze bottom-right, peach core bottom-centre, 1398 × 926 from the card top */
+  /* Dark (Final Dark footer 2058:18979): near-black fill, warm haze in the bottom-left
+     corner, faint neutral light bottom-centre */
+  /* the CTA note is only in Final Light */
+  :global([data-theme='dark']) .fine {
+    display: none;
+  }
   :global([data-theme='dark']) .card {
-    background: linear-gradient(180deg, #151619 0%, #121317 45%, #111215 70%);
+    background: linear-gradient(180deg, #121317 0%, #0f1014 70%);
   }
   :global([data-theme='dark']) .glow {
     background: var(--dawn) center calc(100% + 32px) / 1398px 926px no-repeat;

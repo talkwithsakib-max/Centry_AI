@@ -60,7 +60,7 @@ import { waitlistEndpoint } from '../config/links';
   <div class="copy">
     <h2 class="title" id="waitlist-title">Coming to iPhone.</h2>
     <p class="sub">
-      CentryAI is on Android today. Leave your email and we’ll write once,<br class="br" /> the day the iPhone version is
+      CentryAI is on Android today. Leave your email and<br class="br br-d" /> we’ll write once,<br class="br br-l" /> the day the iPhone version is
       ready.
     </p>
 
@@ -341,6 +341,16 @@ import { waitlistEndpoint } from '../config/links';
     top: 26px;
     filter: drop-shadow(0 4px 12px rgb(255 186 112 / 0.35)) drop-shadow(0 0 7px rgb(255 255 255 / 0.35));
   }
+  /* the sub breaks after "and" in Final Dark, after "once," in Final Light */
+  .br-d {
+    display: none;
+  }
+  :global([data-theme='dark']) .br-l {
+    display: none;
+  }
+  :global([data-theme='dark']) .br-d {
+    display: inline;
+  }
   :global([data-theme='dark']) .form {
     --pill-bg: #111113;
     --pill-line: rgb(255 255 255 / 0.1);
@@ -523,7 +533,8 @@ import { waitlistEndpoint } from '../config/links';
     .copy {
       padding-top: 104px;
     }
-    .br {
+    .br,
+    :global([data-theme='dark']) .br-d {
       display: none;
     }
     .input {

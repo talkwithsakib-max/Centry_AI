@@ -139,6 +139,13 @@ const stack: { brand: Brand; left: number; top: number; rot: number }[] = [
     gap: 16px;
     text-align: center;
   }
+  /* Final Light (1693:36141) has no eyebrow; Final Dark (1693:30226) keeps it */
+  .eyebrow {
+    display: none;
+  }
+  :global([data-theme='dark']) .eyebrow {
+    display: block;
+  }
   .eyebrow {
     font-family: var(--font-sans);
     font-size: 12px;
