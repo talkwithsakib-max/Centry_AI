@@ -60,8 +60,8 @@ const sparks = [
           <div class="copy c2" data-copy="2">
             <h2 class="title" id="zombie-title">You’re paying for things you forgot exist.</h2>
             <p class="body">
-              A zombie is a subscription you stopped using but still pay for. CentryAI gives every subscription a zombie
-              score, so you know exactly which ones are bleeding your account.
+              A zombie is a subscription you stopped using but still pay for. CentryAI scores each one, so you know
+              exactly what to cut.
             </p>
             <dl class="stats">
               <div><dt>3</dt><dd>zombies found</dd></div>
@@ -432,16 +432,26 @@ const sparks = [
     opacity: 0;
   }
   /* step 2: zombie card comes forward, inbox card drops behind */
+  /* Figma "Zombie alert" step (1693:46703): zombie card 660 × 600 at x28 y0 in front,
+     inbox card becomes the 607 × 552 ghost at x0 y24 behind it */
   .iz[data-step='2'] .card-z {
     z-index: 3;
-    translate: 40px -24px;
+    translate: 28px -24px;
     scale: 1.087;
     transform-origin: left top;
   }
   .iz[data-step='2'] .card-i {
-    translate: 0 24px;
+    transform-origin: left top;
+    translate: -28px 24px;
     scale: 0.92;
-    opacity: 0.6;
+    filter: saturate(0.6);
+    opacity: 0.75;
+  }
+  .card-i > * {
+    transition: opacity 500ms var(--ease-out);
+  }
+  .iz[data-step='2'] .card-i > * {
+    opacity: 0;
   }
   .card-z > * {
     transition: opacity 500ms var(--ease-out);
@@ -458,21 +468,26 @@ const sparks = [
       radial-gradient(45% 20% at 50% 100%, rgb(47 123 255 / 0.22), transparent 100%),
       radial-gradient(22% 30% at 95% 80%, rgb(255 186 112 / 0.18), transparent 100%);
   }
+  /* Final Light zombie card glow (1693:46937): peach left-middle, blue top-right */
   .gz {
     background:
-      radial-gradient(45% 40% at 30% 30%, rgb(255 107 90 / 0.16), transparent 100%),
-      radial-gradient(40% 40% at 90% 90%, rgb(255 186 112 / 0.18), transparent 100%);
+      radial-gradient(166px 193px at 101px 248px, rgb(255 186 112 / 0.2), rgb(255 186 112 / 0.06) 60%, transparent 100%),
+      radial-gradient(239px 193px at 552px 74px, rgb(47 123 255 / 0.22), rgb(47 123 255 / 0.06) 60%, transparent 100%);
+  }
+  :global([data-theme='dark']) .gz {
+    background: radial-gradient(240px 150px at 300px 18px, rgb(255 186 112 / 0.12), transparent 100%);
   }
   :global([data-theme='dark']) .gi {
     background:
       radial-gradient(35% 18% at 50% 10%, rgb(255 186 112 / 0.12), transparent 100%),
       radial-gradient(45% 20% at 50% 100%, rgb(222 232 255 / 0.08), transparent 100%);
   }
+  /* Figma "clip" 640 × 540 at x10 y40 of the 660 × 600 card (card is drawn at 607 and scaled ×1.087) */
   .zwrap {
     position: absolute;
-    left: -16px;
-    top: 6px;
-    scale: 0.95;
+    left: 9.2px;
+    top: 36.8px;
+    scale: 0.92;
     transform-origin: left top;
   }
 
