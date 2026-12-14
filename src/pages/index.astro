@@ -13,6 +13,10 @@ import FAQ from '../sections/FAQ.astro';
 import GetTheApp from '../sections/GetTheApp.astro';
 import Waitlist from '../sections/Waitlist.astro';
 import Footer from '../sections/Footer.astro';
+
+/* "Get the app" CTA is not in the Nov 2026 Figma (hidden in Dark New, absent in Light New).
+   Kept in code, hidden; set to true to show it again. */
+const SHOW_GET_THE_APP = false;
 ---
 
 <BaseLayout>
@@ -27,7 +31,7 @@ import Footer from '../sections/Footer.astro';
     <Privacy />
     <Pricing />
     <FAQ />
-    <GetTheApp />
+    {SHOW_GET_THE_APP && <GetTheApp />}
     <Waitlist />
   </main>
   <Footer />
