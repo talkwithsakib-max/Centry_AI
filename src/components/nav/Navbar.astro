@@ -206,6 +206,14 @@ import { anchors, links, linkAttrs } from '../../config/links';
   :global([data-theme='dark']) .download {
     box-shadow: none;
   }
+  /* Figma dark arrow-chip (1616:25461): #efeeee, 0 1 1 rgba(20,14,90,.25), inset 0 −1 0 rgba(20,14,90,.08) */
+  :global([data-theme='dark']) .arrow-chip {
+    background: #efeeee;
+    color: #09090b;
+    box-shadow:
+      0 1px 1px rgba(20, 14, 90, 0.25),
+      inset 0 -1px 0 rgba(20, 14, 90, 0.08);
+  }
   /* "Log in": Figma 12px, padding 7 / 11 */
   .login {
     padding: 7px 11px;

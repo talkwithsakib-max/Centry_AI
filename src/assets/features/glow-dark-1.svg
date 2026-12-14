@@ -1,38 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="740" height="520" viewBox="0 0 740 520" fill="none">
-<g id="glow / cool">
-<mask id="mask0_0_6_d1" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="740" height="520">
-<rect id="mask" width="740" height="520" fill="url(#paint0_radial_0_6_d1)"/>
-</mask>
-<g mask="url(#mask0_0_6_d1)">
-<g id="light" filter="url(#filter0_n_0_6_d1)">
-<rect width="740" height="520" fill="#DEE8FF" fill-opacity="0.13"/>
-</g>
-<path id="abstract / circuit" d="M2 0H0L34 34H72M742 0H744L710 34H672M2 26H6L23 43H72M742 26H738L721 43H672M2 52H12H72M742 52H732H672M2 78H6L23 61H72M742 78H738L721 61H672M2 104H0L34 70H72M742 104H744L710 70H672" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.9"/>
-</g>
-</g>
+<g id="glow-cool"><rect width="740" height="520" fill="url(#glowdark1_f0)"/><path d="M2 0H0L34 34H72M742 0H744L710 34H672M2 26H6L23 43H72M742 26H738L721 43H672M2 52H12H72M742 52H732H672M2 78H6L23 61H72M742 78H738L721 61H672M2 104H0L34 70H72M742 104H744L710 70H672" stroke="url(#glowdark1_s0)" stroke-linecap="round" stroke-linejoin="round"/></g>
 <defs>
-<filter id="filter0_n_0_6_d1" x="0" y="0" width="740" height="520" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feTurbulence type="fractalNoise" baseFrequency="1.25 1.25" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
-<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
-<feComponentTransfer in="alphaNoise" result="coloredNoise1">
-<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
-</feComponentTransfer>
-<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
-<feFlood flood-color="rgba(255, 255, 255, 0.5)" result="color1Flood" />
-<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
-<feMerge result="effect1_noise_0_6">
-<feMergeNode in="shape" />
-<feMergeNode in="color1" />
-</feMerge>
-</filter>
-<radialGradient id="paint0_radial_0_6_d1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 165.5) scale(355.2 170)">
-<stop stop-color="white" stop-opacity="0.8"/>
-<stop offset="0.3" stop-color="white" stop-opacity="0.4"/>
-<stop offset="0.65" stop-color="white" stop-opacity="0.112"/>
-<stop offset="1" stop-color="white" stop-opacity="0"/>
-</radialGradient>
+
+
 </defs>
 
 <g >
@@ -53,4 +23,14 @@
 <stop offset="1" stop-color="#FFBA70" stop-opacity="0.0000"/>
 </radialGradient>
 </defs>
-</svg>
+<defs><radialGradient id="glowdark1_f0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 165.5) scale(355.2 170)">
+<stop stop-color="#DEE8FF" stop-opacity="0.1040"/>
+<stop offset="0.3" stop-color="#DEE8FF" stop-opacity="0.0520"/>
+<stop offset="0.65" stop-color="#DEE8FF" stop-opacity="0.0146"/>
+<stop offset="1" stop-color="#DEE8FF" stop-opacity="0.0000"/>
+</radialGradient><radialGradient id="glowdark1_s0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370 165.5) scale(355.2 170)">
+<stop stop-color="white" stop-opacity="0.7200"/>
+<stop offset="0.3" stop-color="white" stop-opacity="0.3600"/>
+<stop offset="0.65" stop-color="white" stop-opacity="0.1008"/>
+<stop offset="1" stop-color="white" stop-opacity="0.0000"/>
+</radialGradient></defs></svg>
