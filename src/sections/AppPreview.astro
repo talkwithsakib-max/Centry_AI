@@ -1,375 +1,319 @@
 ---
 /**
- * Figma "App preview" (436:3969): six tabs switch the silver phone's screen and
- * the detail panel (Figma keeps tabs 2–6 as hidden layers). Script: tabs.ts.
+ * Figma "App preview" — Light 1381:9324, Dark 1113:7044. One rounded card: centred title,
+ * a fan of five phones (centre 264 wide, then 198, then 173 with a depth shade) and a
+ * caption with prev / next arrows, "label · screen · 01 / 05" and dots.
+ * Phone screens reuse the screens already in code (Sakib, 2026-12-14: no new app screens):
+ * Home = App/Home (dark); the others are the existing centry/* screens.
+ * Previous version (scroll-driven tabs): _legacy/AppPreview.pre-figma-build.astro.
  */
-import SectionHeading from '../components/ui/SectionHeading.astro';
-import IconBadge from '../components/ui/IconBadge.astro';
 import IPhone from '../components/devices/IPhone.astro';
+import AppHome from '../components/screens/app/AppHome.astro';
 import InsightsScreen from '../components/screens/centry/InsightsScreen.astro';
 import SubscriptionsScreen from '../components/screens/centry/SubscriptionsScreen.astro';
 import CalendarScreen from '../components/screens/centry/CalendarScreen.astro';
-import AskScreen from '../components/screens/centry/AskScreen.astro';
 import ScanScreen from '../components/screens/centry/ScanScreen.astro';
-import DetailScreen from '../components/screens/centry/DetailScreen.astro';
-import smokeB from '../assets/textures/panel-smoke-b-app.webp';
-import badge from '../assets/icons/badges/sparkle-24.svg?url';
-import sparkleBtn from '../assets/icons/sparkle-btn.svg?url';
-import { links, linkAttrs } from '../config/links';
 
-const tabs = [
-  { label: 'At a glance', meta: 'Spending dashboard', big: '$521', small: '.64', desc: 'See where every dollar goes, by category. Switch between 1M, 3M, 6M and 1Y in a tap.', cta: 'See my spending', note: 'Works with every currency you pay in.' },
-  { label: 'Every subscription', meta: 'Subscriptions', big: '9', small: 'subs', desc: 'Zombies and active subscriptions, split apart and scored, so you know exactly what to cut first.', cta: 'Find my subscriptions', note: 'No manual entry needed.' },
-  { label: 'Never surprised', meta: 'Renewal calendar', big: '2', small: 'days', desc: 'Every renewal on one calendar, with a heads-up before each one hits your card.', cta: 'Turn on reminders', note: 'Push and email reminders.' },
-  { label: 'Just ask', meta: 'AI cancel finder', big: '30', small: 'sec', desc: 'Ask how to cancel anything and get the direct cancel link in seconds.', cta: 'Ask Cancel Finder', note: 'No googling. No hold music.' },
-  { label: 'Inbox, scanned', meta: 'Inbox scanner', big: '60', small: 'sec', desc: 'Connect Gmail or iCloud and every receipt is found in under a minute.', cta: 'Scan my inbox', note: 'Read-only. Nothing is stored.' },
-  { label: 'Worth knowing', meta: 'Subscription detail', big: '99', small: '/100', desc: 'Zombie score, price history and the next charge for every single service.', cta: 'Check my zombie scores', note: 'Scores update as you use your apps.' },
+const items = [
+  { label: 'At a glance', screen: 'Home', C: AppHome },
+  { label: 'Never surprised', screen: 'Calendar', C: CalendarScreen },
+  { label: 'Inbox, scanned', screen: 'Scan', C: ScanScreen },
+  { label: 'Every subscription', screen: 'Subscriptions', C: SubscriptionsScreen },
+  { label: 'Where it goes', screen: 'Analytics', C: InsightsScreen },
 ];
-const screens = [InsightsScreen, SubscriptionsScreen, CalendarScreen, AskScreen, ScanScreen, DetailScreen];
 ---
 
-<section class="app-preview" id="app-preview" aria-labelledby="ap-title">
-  <!-- Scroll-driven tabs (user, 2026-11-17): on desktop the .pin sticks while you
-       scroll through .track, and each step reveals the next tab (scripts/tabs.ts).
-       Clicking a tab scrolls to its step, so scroll and tab always agree. -->
-  <div class="pin">
-  <!-- Smoke spans the full screen width (user, 2026-11-10); the content stays centred -->
-  <div class="smoke-bleed" aria-hidden="true" data-smoke-root>
-    <img class="smoke only-light" src={smokeB.src} alt="" />
-    <span class="smoke dark-smoke only-dark" style={`--mask:url(${smokeB.src})`}></span>
-    <!-- drifting smoke (WebGL, scripts/smoke.ts, calm motion); replaces the two layers above once drawing -->
-    <canvas class="smoke smoke-gl" data-smoke data-motion="calm" data-src={smokeB.src}></canvas>
-  </div>
-  <div class="card" data-tabs data-scroll-tabs>
+<section class="app-preview" id="app-preview" aria-labelledby="ap-title" data-reveal>
+  <div class="container">
+    <div class="card" data-carousel data-i="0">
+      <span class="glow" aria-hidden="true"></span>
+      <h2 class="title" id="ap-title">See CentryAI in action.</h2>
 
-    <div class="left">
-      <SectionHeading eyebrow="App preview" line1="See CentryAI" line2="in action." id="ap-title" />
-      <div class="tabs" role="tablist" aria-label="App screens">
+      <div class="screens" aria-hidden="true">
         {
-          tabs.map((t, i) => (
-            <button
-              class="tab"
-              type="button"
-              role="tab"
-              id={`ap-tab-${i}`}
-              aria-selected={i === 0 ? 'true' : 'false'}
-              aria-controls={`ap-panel-${i}`}
-              tabindex={i === 0 ? 0 : -1}
-              data-tab={i}
-            >
-              <span class="num">{String(i + 1).padStart(2, '0')}</span>
-              <span class="lab">{t.label}</span>
-            </button>
-          ))
-        }
-      </div>
-    </div>
-
-    <div class="phone" aria-hidden="true">
-      <IPhone finish="silver" width={330}>
-        {
-          screens.map((S, i) => (
-            <div class="screen" data-panel={i} hidden={i !== 0}>
-              <S />
+          items.map((it, i) => (
+            <div class="ph" data-item={i}>
+              <IPhone width={264}>
+                <it.C />
+              </IPhone>
+              <span class="shade" />
             </div>
           ))
         }
-      </IPhone>
-    </div>
+      </div>
 
-    <div class="details">
-      {
-        tabs.map((t, i) => (
-          <div class="detail" id={`ap-panel-${i}`} role="tabpanel" aria-labelledby={`ap-tab-${i}`} data-panel={i} hidden={i !== 0}>
-            <p class="meta">
-              <IconBadge src={badge} size={24} />
-              {t.meta}
-            </p>
-            <p class="display">
-              <span class="big">{t.big}</span>
-              <span class="small">{t.small}</span>
-            </p>
-            <p class="desc">{t.desc}</p>
-            <a class="cta" {...linkAttrs(links.downloadApp)}>
-              <img src={sparkleBtn} alt="" width="16" height="16" />
-              {t.cta}
-            </a>
-            <p class="note">{t.note}</p>
-          </div>
-        ))
-      }
+      <div class="bottom">
+        <div class="caption">
+          <button class="nav-btn" type="button" data-prev aria-label="Previous screen">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <p class="label" aria-live="polite">
+            <span class="l1" data-l1>{items[0].label}</span>
+            <span class="l2" data-l2>{items[0].screen}</span>
+            <span class="l3" data-l3>01 / 05</span>
+          </p>
+          <button class="nav-btn" type="button" data-next aria-label="Next screen">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+        <div class="dots" role="tablist" aria-label="App screens">
+          {items.map((it, i) => <button class="dot" type="button" role="tab" data-dot={i} aria-label={`${it.label}: ${it.screen}`} aria-selected={i === 0 ? 'true' : 'false'} />)}
+        </div>
+      </div>
     </div>
   </div>
-  </div>
-  <div class="track" aria-hidden="true"></div>
 </section>
 
 <script>
-  import { initTabs } from '../scripts/tabs';
-  initTabs();
+  const data = JSON.parse(
+    '[{"l":"At a glance","s":"Home"},{"l":"Never surprised","s":"Calendar"},{"l":"Inbox, scanned","s":"Scan"},{"l":"Every subscription","s":"Subscriptions"},{"l":"Where it goes","s":"Analytics"}]',
+  ) as { l: string; s: string }[];
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const phones = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const n = phones.length;
+    const slot = (off: number) => (['c', 'r1', 'r2', 'l2', 'l1'] as const)[((off % n) + n) % n];
+    const go = (i: number) => {
+      i = ((i % n) + n) % n;
+      root.dataset.i = String(i);
+      phones.forEach((p, k) => (p.dataset.slot = slot(k - i)));
+      dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === i)));
+      root.querySelector('[data-l1]')!.textContent = data[i].l;
+      root.querySelector('[data-l2]')!.textContent = data[i].s;
+      root.querySelector('[data-l3]')!.textContent = `0${i + 1} / 0${n}`;
+    };
+    root.querySelector('[data-prev]')?.addEventListener('click', () => go(Number(root.dataset.i) - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => go(Number(root.dataset.i) + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    phones.forEach((p, k) => p.addEventListener('click', () => go(k)));
+    go(0);
+  });
 </script>
 
 <style>
   .app-preview {
-    position: relative;
-    padding: var(--section-inset);
-    /* clip (not hidden): hidden would make a scroll container and break the sticky pin */
-    overflow: clip;
-    --steps: 6;
-    --step: 55vh; /* scroll distance per tab */
+    --ap-card: #ffffff;
+    --ap-line: rgb(0 0 0 / 0.08);
+    --ap-shadow: 0 1px 2px rgb(15 18 26 / 0.05), 0 4px 12px rgb(15 18 26 / 0.04), 0 16px 32px -12px rgb(15 18 26 / 0.05);
+    --shade: rgb(246 246 247 / 0.55);
+    --btn: #ffffff;
+    --btn-line: rgb(0 0 0 / 0.08);
+    --grey: #6e717b;
+    --dot: rgb(0 0 0 / 0.14);
+    --dot-on: #0a0a0c;
+    padding: 56px 0;
   }
-  .pin {
-    position: relative;
+  :global([data-theme='dark']) .app-preview {
+    --ap-card: #0e0e10;
+    --ap-line: rgb(255 255 255 / 0.08);
+    --ap-shadow: none;
+    --shade: rgb(8 8 8 / 0.5);
+    --btn: rgb(255 255 255 / 0.06);
+    --btn-line: rgb(255 255 255 / 0.1);
+    --grey: #8b8e97;
+    --dot: rgb(255 255 255 / 0.18);
+    --dot-on: #ffffff;
   }
-  .track {
-    display: none;
-  }
-  /* desktop with room for the whole card: pin it and scroll through the tabs */
-  @media (min-width: 1200px) and (min-height: 760px) {
-    .pin {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-    }
-    .pin > .card {
-      height: 100%;
-      min-height: 0;
-      padding-block: 0;
-    }
-    .track {
-      display: block;
-      height: calc(var(--steps) * var(--step));
-    }
+  .container {
+    max-width: calc(1244px + 2 * var(--gutter));
   }
   .card {
     position: relative;
-    max-width: 1424px;
-    min-height: 900px;
-    margin-inline: auto;
-    display: grid;
-    grid-template-columns: 268px 330px 360px;
-    justify-content: space-between;
-    align-items: center;
-    padding: 105px 100px;
-  }
-  /* No card fill (user): only the smoke, on the page background, edge to edge */
-  .smoke-bleed {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    /* soft top + bottom edges, so the smoke melts into the sections around it
-       instead of ending in a hard band (user, 2026-11-10) */
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
-  }
-  .smoke-bleed > * {
-    position: absolute;
-    left: -20px;
-    top: -20px;
-    width: calc(100% + 40px);
-    height: calc(100% + 40px);
-    max-width: none;
-    object-fit: cover;
-    opacity: 0.28;
-  }
-  /* Dark: "Dark smoke" at 75% (Figma) */
-  :global([data-theme='dark']) .smoke-bleed > .dark-smoke,
-  :global([data-theme='dark']) .smoke-bleed > .smoke-gl {
-    opacity: 0.75;
-  }
-  .smoke-bleed > .smoke-gl {
-    display: none;
-  }
-  .smoke-bleed:global(.smoke-gl-on) > .smoke-gl {
-    display: block;
-  }
-  .smoke-bleed:global(.smoke-gl-on) > :not(.smoke-gl) {
-    display: none !important;
-  }
-  .left,
-  .phone,
-  .details {
-    position: relative;
-    min-width: 0;
-  }
-  .tabs {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 36px;
-  }
-  .tab {
-    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 20px 12px 18px;
-    border-radius: var(--radius-pill);
-    background: var(--color-fill-1);
-    line-height: 20px;
-    white-space: nowrap;
-    transition: background var(--dur-base) var(--ease-out);
+    padding: 57px 24px 57px;
+    border-radius: 16px;
+    background: var(--ap-card);
+    box-shadow:
+      inset 0 0 0 1px var(--ap-line),
+      var(--ap-shadow);
+    overflow: hidden;
+    isolation: isolate;
   }
-  .tab:hover {
-    background: var(--color-fill-2);
+  .glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(45% 40% at 50% 55%, rgb(47 123 255 / 0.08), transparent 100%);
   }
-  .tab[aria-selected='true'] {
-    background: linear-gradient(90deg, rgb(var(--brand-rgb) / 0.28) 0%, rgb(var(--brand-light-rgb) / 0.22) 100%);
+  :global([data-theme='dark']) .glow {
+    background: radial-gradient(45% 40% at 50% 55%, rgb(222 232 255 / 0.05), transparent 100%);
   }
-  .num {
-    font-size: 15px;
-    font-weight: var(--fw-medium);
-    color: var(--color-ink-2);
-  }
-  .lab {
-    font-size: 16px;
+  .title {
+    font-family: var(--font-heading);
+    font-size: clamp(34px, 1.6rem + 1.8vw, 48px);
     font-weight: var(--fw-semibold);
-    letter-spacing: -0.2px;
-    color: rgba(var(--mock-ink-rgb), 0.8);
-  }
-  [aria-selected='true'] .num {
-    color: var(--color-mint-ink);
-  }
-  [aria-selected='true'] .lab {
+    line-height: 1.0834;
+    letter-spacing: -0.03em;
+    text-align: center;
     color: var(--color-ink);
   }
 
-  /* tab switch motion lives in scripts/tabs.ts (cross-fade + staggered rise) */
-  .screen {
+  /* ---- fan of phones (Figma "Screens" 814 × 552) ---- */
+  .screens {
+    position: relative;
+    width: 814px;
+    height: 552px;
+    margin-top: 32px;
+  }
+  .ph {
+    position: absolute;
+    left: 275px;
+    top: 0;
+    width: 264px;
+    transform-origin: center center;
+    transition:
+      translate 600ms cubic-bezier(0.65, 0, 0.35, 1),
+      scale 600ms cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 600ms var(--ease-out);
+    cursor: pointer;
+  }
+  .shade {
     position: absolute;
     inset: 0;
+    border-radius: 40px;
+    background: var(--shade);
+    opacity: 0;
+    transition: opacity 600ms var(--ease-out);
+    pointer-events: none;
   }
-  .screen[hidden],
-  .detail[hidden] {
-    display: none;
+  /* slots: centre → 264 wide; ±1 → 198 (×0.75) at x121 / x495; ±2 → 173 (×0.655) at x0 / x641 */
+  .ph[data-slot='c'] {
+    z-index: 5;
+    cursor: default;
   }
-  .meta {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 17px;
-    font-weight: var(--fw-medium);
-    line-height: 22px;
-    letter-spacing: -0.2px;
-    color: var(--color-ink-2);
+  .ph[data-slot='l1'] {
+    z-index: 4;
+    translate: -187px 77px;
+    scale: 0.75;
   }
-  .display {
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-    margin-top: 8px;
-    white-space: nowrap;
+  .ph[data-slot='r1'] {
+    z-index: 4;
+    translate: 187px 77px;
+    scale: 0.75;
   }
-  .big {
-    font-size: 128px;
-    font-weight: var(--fw-semibold);
-    line-height: 128px;
-    letter-spacing: -0.05em;
+  .ph[data-slot='l2'] {
+    z-index: 3;
+    translate: -361px 78px;
+    scale: 0.655;
   }
-  .small {
-    font-size: 32px;
-    font-weight: var(--fw-semibold);
-    line-height: 44px;
-    letter-spacing: -0.8px;
+  .ph[data-slot='r2'] {
+    z-index: 3;
+    translate: 361px 78px;
+    scale: 0.655;
   }
-  .desc {
-    margin-top: 28px;
-    font-size: var(--text-body);
-    line-height: var(--text-body-lh);
-    color: var(--color-ink-2);
+  .ph[data-slot='l1'] .shade,
+  .ph[data-slot='r1'] .shade {
+    opacity: 0.45;
   }
-  .cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    height: 48px;
-    margin-top: 32px;
-    padding: 0 24px 0 22px;
-    border-radius: var(--radius-button);
-    background: var(--gradient-btn);
-    box-shadow: var(--elevation-small);
-    color: var(--color-btn-ink);
-    font-size: 16px;
-    font-weight: var(--fw-semibold);
-    letter-spacing: -0.2px;
-    transition:
-      background var(--dur-base) var(--ease-out),
-      transform var(--dur-fast) var(--ease-out);
-  }
-  @media (hover: hover) {
-    .cta:hover {
-      background: var(--gradient-btn-hover);
-    }
-  }
-  .cta:active {
-    transform: translateY(1px);
-  }
-  .note {
-    margin-top: 14px;
-    font-size: 14px;
-    line-height: 20px;
-    letter-spacing: -0.1px;
-    color: var(--color-ink-3);
+  .ph[data-slot='l2'] .shade,
+  .ph[data-slot='r2'] .shade {
+    opacity: 0.75;
   }
 
-  /* ---------- Tablet ---------- */
-  @media (max-width: 1199px) {
-    .card {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas:
-        'left left'
-        'phone details';
-      gap: 48px 40px;
-      padding: 80px var(--gutter);
-      min-height: 0;
-    }
-    .left {
-      grid-area: left;
-    }
-    .phone {
-      grid-area: phone;
-      justify-self: center;
-    }
-    .details {
-      grid-area: details;
-    }
-    .tabs {
-      flex-direction: row;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      margin-inline: calc(var(--gutter) * -1);
-      padding: 4px var(--gutter);
-      max-width: calc(100% + 2 * var(--gutter));
-    }
-    .tabs::-webkit-scrollbar {
-      display: none;
-    }
-    .tab {
-      scroll-snap-align: start;
-      flex: none;
+  /* ---- caption ---- */
+  .bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .caption {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .nav-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--btn);
+    box-shadow:
+      inset 0 0 0 1px var(--btn-line),
+      0 1px 2px rgb(0 0 0 / 0.06);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: translate 200ms var(--ease-out);
+  }
+  .nav-btn:hover {
+    translate: 0 -1px;
+  }
+  .label {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 230px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .l1 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  .l2,
+  .l3 {
+    font-size: 14px;
+    font-weight: var(--fw-medium);
+    color: var(--grey);
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--dot);
+    cursor: pointer;
+    transition:
+      width 300ms var(--ease-out),
+      background 300ms var(--ease-out);
+  }
+  .dot[aria-selected='true'] {
+    width: 20px;
+    background: var(--dot-on);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ph,
+    .shade {
+      transition: none;
     }
   }
-  /* ---------- Mobile ---------- */
+  /* narrower screens: scale the whole fan */
+  @media (max-width: 1023px) {
+    .screens {
+      zoom: 0.8;
+    }
+  }
   @media (max-width: 767px) {
     .card {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'left' 'phone' 'details';
-      gap: 40px;
-      padding: 64px var(--gutter);
-      border-radius: 20px;
+      padding: 40px 12px;
     }
-    .phone :global(.iphone) {
-      --k: 0.9 !important;
+    .screens {
+      zoom: 0.44;
+      margin-top: 24px;
     }
-    .big {
-      font-size: 96px;
-      line-height: 96px;
+    .ph[data-slot='l2'],
+    .ph[data-slot='r2'] {
+      opacity: 0;
     }
-    .desc {
-      font-size: 18px;
-      line-height: 27px;
+    .label {
+      min-width: 0;
+      flex-wrap: wrap;
+      gap: 2px 8px;
+    }
+    .l1 {
+      font-size: 17px;
     }
   }
 </style>
-
