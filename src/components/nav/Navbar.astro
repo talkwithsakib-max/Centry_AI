@@ -1,12 +1,12 @@
 ---
 /**
- * Figma "Navbar" (419:2457): 846×52 glass pill, centred 20px below the hero top.
+ * Figma "Navbar" (1616:25621): 826 × 62 glass pill, 21px below the hero top. No theme toggle
+ * here in the Nov 2026 design — the switch lives in the footer.
  * Below 900px it collapses to brand · Download · menu button (MobileMenu).
  */
 import CentryMark from '../brand/CentryMark.astro';
 import FeaturesDropdown from './FeaturesDropdown.astro';
 import MobileMenu from './MobileMenu.astro';
-import ThemeToggle from '../ui/ThemeToggle.astro';
 import { anchors, links, linkAttrs } from '../../config/links';
 ---
 
@@ -14,7 +14,7 @@ import { anchors, links, linkAttrs } from '../../config/links';
   <nav class="navbar" aria-label="Main">
     <div class="left">
       <a class="brand" href={anchors.top} aria-label="CentryAI home">
-        <CentryMark size={24} />
+        <span class="logo-tile"><CentryMark size={16} /></span>
         <span class="wordmark">CentryAI</span>
       </a>
     </div>
@@ -27,7 +27,6 @@ import { anchors, links, linkAttrs } from '../../config/links';
     </ul>
 
     <div class="right">
-      <ThemeToggle class="nav-theme" />
       <a class="nav-link login" {...linkAttrs(links.logIn)}>Log in</a>
       <a class="download" {...linkAttrs(links.downloadApp)}>
         <span class="download-label">Download<span class="download-app"> app</span></span>
@@ -41,7 +40,7 @@ import { anchors, links, linkAttrs } from '../../config/links';
 <style>
   .nav-wrap {
     position: absolute;
-    top: 20px;
+    top: 13px; /* Figma Navbar y13 inside the 8px-inset hero card */
     left: 0;
     right: 0;
     z-index: 50;
@@ -53,23 +52,20 @@ import { anchors, links, linkAttrs } from '../../config/links';
   .navbar {
     pointer-events: auto;
     position: relative;
-    width: 846px;
+    width: 826px;
     max-width: 100%;
-    height: 60px;
-    display: grid;
-    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    height: 62px;
+    display: flex;
+    justify-content: space-between; /* Figma: logo · links · right, equal gaps */
     align-items: center;
-    padding: 0 8px 0 22px;
-    border-radius: var(--radius-pill);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    padding: 0 12px 0 20px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     box-shadow:
-      0 30px 60px -20px rgba(0, 0, 0, 0.1),
-      0 14px 32px -8px rgba(0, 0, 0, 0.14),
-      0 4px 10px -2px rgba(0, 0, 0, 0.08),
-      0 1px 2px 0 rgba(0, 0, 0, 0.08),
-      inset 0 1px 0 0 var(--hl-100);
+      inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 8px 12px rgba(0, 0, 0, 0.05);
   }
   .left,
   .right {
@@ -80,40 +76,58 @@ import { anchors, links, linkAttrs } from '../../config/links';
   }
   .right {
     justify-content: flex-end;
-    gap: 2px;
-  }
-  .right :global(.download) {
-    margin-left: 4px;
+    gap: 8px;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 6.3px;
+    gap: 8px;
     border-radius: 8px;
   }
+  /* Figma "Centry / Logo tile" 28 */
+  .logo-tile {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 50%, #ececf0 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0 #ffffff,
+      0 2px 5px rgba(0, 0, 0, 0.06),
+      0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  :global([data-theme='dark']) .logo-tile {
+    background: linear-gradient(180deg, #2a2a2e 0%, #1a1a1d 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
   .wordmark {
-    font-size: 16.2px;
+    font-size: 16px;
     font-weight: var(--fw-semibold);
-    letter-spacing: -0.162px;
+    line-height: 24px;
+    letter-spacing: -0.01em;
     color: var(--color-ink);
   }
   .links {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 0;
   }
 
   /* Shared nav link (also used by FeaturesDropdown trigger) */
   :global(.nav-link) {
     display: inline-flex;
     align-items: center;
-    padding: 7px 12px;
-    border-radius: var(--radius-pill);
+    padding: 6px 8px;
+    border-radius: 15.5px;
     font-size: 14px;
     font-weight: var(--fw-medium);
-    letter-spacing: -0.15px;
-    line-height: 17px;
-    color: var(--color-link);
+    letter-spacing: 0.01em;
+    line-height: 16px;
+    color: #52555e;
     white-space: nowrap;
     transition:
       background var(--dur-base) var(--ease-out),
@@ -133,18 +147,17 @@ import { anchors, links, linkAttrs } from '../../config/links';
     align-items: center;
     gap: 10px;
     height: 44px;
-    padding: 6px 6px 6px 20px;
+    padding: 6px 8px 6px 16px;
     border-radius: var(--radius-pill);
     background: var(--gradient-nav-button);
     box-shadow:
-      0 1px 2px 0 rgba(0, 0, 0, 0.12),
-      0 6px 14px -4px rgba(0, 0, 0, 0.16),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 6px 8px rgba(47, 123, 255, 0.28);
     color: var(--color-btn-ink);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: var(--fw-semibold);
-    letter-spacing: -0.15px;
-    line-height: 17px;
+    letter-spacing: -0.01em;
+    line-height: 24px;
     white-space: nowrap;
     transition:
       background var(--dur-base) var(--ease-out),
@@ -179,22 +192,25 @@ import { anchors, links, linkAttrs } from '../../config/links';
 
   /* ---------- Dark (Figma "Home 2 — Dark" navbar) ---------- */
   :global([data-theme='dark']) .navbar {
-    background: linear-gradient(180deg, rgba(18, 19, 23, 0.88) 0%, rgba(18, 19, 23, 0.72) 100%);
+    background: rgba(17, 17, 19, 0.72);
     box-shadow:
-      0 30px 60px -20px rgba(0, 0, 0, 0.3),
-      0 14px 32px -8px rgba(0, 0, 0, 0.42),
-      0 4px 10px -2px rgba(0, 0, 0, 0.24),
-      0 1px 2px 0 rgba(0, 0, 0, 0.24),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 8px 12px rgba(0, 0, 0, 0.3);
+  }
+  :global([data-theme='dark']) :global(.nav-link) {
+    color: #acafb9;
   }
   :global([data-theme='dark']) .wordmark {
     color: var(--color-ink-1);
   }
   :global([data-theme='dark']) .download {
-    box-shadow:
-      0 1px 2px 0 rgba(0, 0, 0, 0.36),
-      0 6px 14px -4px rgba(0, 0, 0, 0.48),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+  }
+  /* "Log in": Figma 12px, padding 7 / 11 */
+  .login {
+    padding: 7px 11px;
+    font-size: 12px;
+    letter-spacing: -0.01em;
   }
 
   /* ---------- Compact (tablet + mobile) ---------- */

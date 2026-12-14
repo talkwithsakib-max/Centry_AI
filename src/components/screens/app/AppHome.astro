@@ -12,10 +12,6 @@
  */
 import SubTile from '../../brand/SubTile.astro';
 import CentryMark from '../../brand/CentryMark.astro';
-import dotsHealthy from '../../../assets/app-home/dots-healthy.png';
-import dotsZombie from '../../../assets/app-home/dots-zombie-arc.png';
-import dotActive from '../../../assets/app-home/dot-active.png';
-import dotZombie from '../../../assets/app-home/dot-zombie.png';
 import chevron from '../../../assets/app-home/chevron.png';
 import tabHome from '../../../assets/app-home/tab-home.png';
 import tabAnalytics from '../../../assets/app-home/tab-analytics.png';
@@ -41,15 +37,35 @@ const tabs = [
 <div class="ah" aria-hidden="true">
   <span class="shade"></span>
 
-  <!-- dot ring: healthy dots + zombie arc, total in the middle -->
-  <div class="ring">
-    <img class="dots" src={dotsHealthy.src} alt="" />
-    <img class="dots" src={dotsZombie.src} alt="" />
+  <!-- spend summary (Figma App / Home, hero 1346:8829): total, delta chip, split bar, legend -->
+  <div class="spend">
+    <p class="k">This month</p>
     <p class="total"><span class="dim">$</span>86<span class="cents">.94</span></p>
-    <p class="caption">spent this month</p>
+    <span class="delta">
+      <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M4.5 1.2v6.2M1.9 4.9l2.6 2.6 2.6-2.6" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      $12.40 less than October
+    </span>
+    <span class="split">
+      <i style="width:43.19px;background:rgb(255 255 255 / 0.92)"></i>
+      <i style="width:39px;background:rgb(255 255 255 / 0.72)"></i>
+      <i style="width:37.64px;background:rgb(255 255 255 / 0.54)"></i>
+      <i style="width:30.64px;background:rgb(255 255 255 / 0.38)"></i>
+      <i style="width:8.34px;background:rgb(255 255 255 / 0.26)"></i>
+      <i style="width:36.22px;background:#ff6b59"></i>
+      <i style="width:27.88px;background:#ff8c61"></i>
+      <i style="width:19.49px;background:#ffb26e"></i>
+    </span>
     <span class="legend">
-      <span class="lg"><img class="ld" src={dotActive.src} alt="" />8 active</span>
-      <span class="lg"><span class="ld-wrap"><img src={dotZombie.src} alt="" /></span>3 zombies</span>
+      <span class="lg">
+        <span class="lk"><i style="background:#f2f2f2"></i>Active</span>
+        <b>$56.96</b>
+        <span class="lm">5 subscriptions</span>
+      </span>
+      <span class="lg r">
+        <span class="lk"><i style="background:#ff6b59"></i>Zombies</span>
+        <b class="z">$29.98</b>
+        <span class="lm">34% of what you pay</span>
+      </span>
     </span>
   </div>
 
@@ -103,6 +119,7 @@ const tabs = [
 
   <span class="scrim-t"></span>
   <span class="time">9:41</span>
+  <span class="island"></span>
   <img class="status" src={statusIcons.src} alt="" />
   <span class="brand">
     <CentryMark size={17.16} />
@@ -142,6 +159,118 @@ const tabs = [
   }
 
   /* ---- dot ring ---- */
+  .spend {
+    position: absolute;
+    left: 14.3px;
+    top: 88.66px;
+    width: 252.4px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.86px;
+    white-space: nowrap;
+  }
+  .spend > *,
+  .spend p {
+    position: static !important;
+  }
+  .spend .k {
+    font-size: 9.3px;
+    font-weight: 500;
+    color: #8e8e93;
+  }
+  .spend .total {
+    position: static;
+    font-size: 45.76px;
+    font-weight: 600;
+    line-height: normal;
+    letter-spacing: -1.37px;
+    color: #f2f2f2;
+  }
+  .spend .total .dim,
+  .spend .total .cents {
+    color: #9e9ea3;
+  }
+  .spend .total .cents {
+    font-size: 22.88px;
+  }
+  .delta {
+    display: flex;
+    align-items: center;
+    gap: 5.72px;
+    padding: 2.86px 7.15px 2.86px 5.72px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    box-shadow: inset 0 0 0 0.715px rgb(255 255 255 / 0.16);
+    font-size: 9.3px;
+    font-weight: 500;
+    color: #ffffff;
+  }
+  .split {
+    display: flex;
+    gap: 1.43px;
+    width: 100%;
+    height: 8.58px;
+    margin-top: 17.16px;
+    border-radius: 4.29px;
+    overflow: hidden;
+  }
+  .split i {
+    flex: none;
+    height: 100%;
+    border-radius: 1.07px;
+  }
+  .spend .legend {
+    position: static;
+    left: auto;
+    top: auto;
+    gap: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    backdrop-filter: none;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 12.87px;
+  }
+  .spend .lg {
+    font-size: inherit;
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 2.15px;
+  }
+  .spend .lg.r {
+    align-items: flex-end;
+  }
+  .lk {
+    display: flex;
+    align-items: center;
+    gap: 4.29px;
+    font-size: 9.3px;
+    font-weight: 500;
+    color: #8e8e93;
+  }
+  .lk i {
+    width: 5.72px;
+    height: 5.72px;
+    border-radius: 50%;
+  }
+  .spend b {
+    font-size: 14.3px;
+    font-weight: 600;
+    letter-spacing: -0.29px;
+    color: #f2f2f2;
+  }
+  .spend b.z {
+    color: #ff6b59;
+  }
+  .lm {
+    font-size: 9.3px;
+    color: #8e8e93;
+  }
   .ring {
     left: 46.12px;
     top: 74.36px;
@@ -515,6 +644,15 @@ const tabs = [
     letter-spacing: -0.12px;
     line-height: normal;
     color: var(--app-text);
+  }
+  /* Dynamic Island — Figma phone "sb-island" (90.1 × 26.5, r 13.2) */
+  .island {
+    left: 95.5px;
+    top: 7.9px;
+    width: 90.1px;
+    height: 26.5px;
+    border-radius: 13.2px;
+    background: #000;
   }
   .status {
     left: 208.78px;

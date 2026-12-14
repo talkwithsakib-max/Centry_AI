@@ -305,6 +305,9 @@ const wisps = [
   </div>
   ))}
 
+  <!-- Figma "pile fade": 180px band over the bottom of the pile -->
+  <span class="pile-fade"></span>
+
   <!-- Ghost wisps (front of pile) -->
   {[0, -1424, 1424].map((dx) => (
     <div class:list={['wisps', dx !== 0 && 'bleed-copy']} style={`transform:translateX(${dx}px)`}>
@@ -1088,6 +1091,33 @@ const wisps = [
   }
   :global([data-theme='dark']) .g-phone-l {
     --c: var(--glow-warm-rgb);
+  }
+  /* ---- Figma parity (Light 1338:33315 / Dark 1113:5768) ---- */
+  .pile-fade {
+    left: calc(-1 * var(--b));
+    top: 828px;
+    width: calc(1424px + 2 * var(--b));
+    height: 180px;
+    background: linear-gradient(180deg, rgb(243 243 244 / 0) 0%, rgb(243 243 244 / 0.85) 100%);
+    pointer-events: none;
+  }
+  :global([data-theme='dark']) .pile-fade {
+    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--app-bg) 85%, transparent) 100%);
+  }
+  /* the wisps are not visible in the Figma light frame either */
+  .wisps {
+    display: none;
+  }
+  /* dark mist: Figma "mist smoke-gl" — 16%, Screen, desaturated, faded out by 62% */
+  :global([data-theme='dark']) .scene .mist.smoke-gl,
+  :global([data-theme='dark']) .scene:not(.smoke-gl-on) img.mist.only-light {
+    filter: grayscale(1);
+    opacity: 0.16;
+  }
+  /* dark: Figma "tile drop (zombie hint)" — the first two falling greys carry a coral halo
+     (drop shadow 0 0 16 −2, #FF6B5A 45%); drawn after the darkening so it stays bright */
+  :global([data-theme='dark']) .falling .half.below :global(.tile:nth-child(-n + 2)) {
+    filter: brightness(0.42) contrast(1.05) drop-shadow(0 0 14px color-mix(in srgb, var(--app-zombie) 45%, transparent));
   }
 </style>
 
