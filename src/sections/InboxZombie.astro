@@ -109,23 +109,31 @@ const sparks = [
                       <span class="corners" />
                     </div>
                   ))}
-                  <div class="row raw">
+                  <div class="row raw found">
                     <SubTile brand="netflix" size={36} />
                     <span class="rt">
                       <span class="rn">Netflix</span>
-                      <span class="rm g">Your Netflix bill</span>
+                      <span class="mw"><span class="rm g m0">Your Netflix bill</span><span class="rm m1">Subscription · renews Nov 28</span></span>
                     </span>
-                    <span class="rd">Oct 28</span>
+                    <span class="rr">
+                      <span class="rd">Oct 28</span>
+                      <span class="tag">$15.49/mo</span>
+                    </span>
+                    <span class="corners" />
                   </div>
-                  <div class="row raw">
+                  <div class="row raw found">
                     <span class="yt">
                       <svg width="18" height="14" viewBox="0 0 18 14" fill="none"><rect x="0.5" y="1" width="17" height="12" rx="3.5" fill="#fff" /><path d="M7.4 4.6v4.8L11.4 7 7.4 4.6Z" fill="#E00" /></svg>
                     </span>
                     <span class="rt">
                       <span class="rn">YouTube Premium</span>
-                      <span class="rm g">Your YouTube Premium receipt</span>
+                      <span class="mw"><span class="rm g m0">Your YouTube Premium receipt</span><span class="rm m1">Subscription · renews Nov 22</span></span>
                     </span>
-                    <span class="rd">Oct 22</span>
+                    <span class="rr">
+                      <span class="rd">Oct 22</span>
+                      <span class="tag">$13.99/mo</span>
+                    </span>
+                    <span class="corners" />
                   </div>
                 </div>
                 <!-- scan beam: glow band trails above a crisp line -->
@@ -862,6 +870,31 @@ const sparks = [
   }
   .sweep .beam {
     will-change: translate, opacity;
+  }
+  /* Netflix + YouTube Premium: raw email subject until the beam reads them, then they
+     are detected like the rows above (subscription line, price tag, brackets). Without
+     the sweep (no JS / reduced motion) they keep the Figma mid-scan "raw" look. */
+  .mw {
+    display: grid;
+  }
+  .mw > * {
+    grid-area: 1 / 1;
+    transition: opacity 300ms ease;
+  }
+  .m1 {
+    opacity: 0;
+  }
+  .row.raw .tag,
+  .row.raw .corners {
+    opacity: 0;
+  }
+  .sweep .row.raw.read .m0 {
+    opacity: 0;
+  }
+  .sweep .row.raw.read .m1,
+  .sweep .row.raw.read .tag,
+  .sweep .row.raw.read .corners {
+    opacity: 1;
   }
 
   @media (prefers-reduced-motion: reduce) {
