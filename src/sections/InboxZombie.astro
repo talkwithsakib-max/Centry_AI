@@ -693,9 +693,9 @@ const sparks = [
   .corners {
     position: absolute;
     left: 0;
+    right: 0; /* full row width (was 400 of 434) */
     top: 0;
-    width: 400px;
-    height: 62px;
+    height: 100%;
     pointer-events: none;
     background:
       linear-gradient(var(--corner), var(--corner)) 0 0 / 8px 2px,
