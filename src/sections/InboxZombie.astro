@@ -19,11 +19,62 @@ const found = [
   { b: 'spotify', name: 'Spotify', meta: 'Subscription · renews Dec 1', date: 'Nov 1', price: '$10.99/mo' },
   { b: 'headspace', name: 'Headspace', meta: 'Subscription · renews Nov 30', date: 'Oct 30', price: '$12.99/mo' },
 ] as const;
-/* deterministic sparkles near the beam (x, y in the 400 × 120 band, size) */
-const sparks = [
-  [42, 106, 9], [115, 95, 5], [168, 111, 7], [234, 88, 4], [257, 103, 10], [328, 99, 6], [86, 80, 4], [202, 74, 3],
-  [299, 71, 3], [369, 109, 6], [138, 117, 2], [94, 100, 2], [332, 110, 2], [61, 110, 2], [376, 67, 2], [170, 66, 2],
-];
+/* Sparkles: fine light dust lifted by the scan beam (2026-12-15 polish).
+   Deterministic (seeded) so the build is stable. Band = 400 × 120, the beam line is at
+   y 120. 44 sparkles (~30% fewer than the Figma's ~65): 28 tiny 1px dots, 11 small 2px
+   dots, 5 hero 4–8px soft 4-point stars. Density and opacity fall off with distance
+   from the line (near ≈ 0.9, top ≈ 0.1). Tone: b = brand blue, s = light sky, w = white
+   (mapped per theme in CSS; white is kept rare and swapped for pale blue in Light). */
+const rnd = (() => {
+  let a = 20261215;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+})();
+type Spark = { x: number; y: number; s: number; o: number; tone: 'b' | 's' | 'w'; hero: boolean; tw: number; td: number; dd: number; dl: number; dy: number };
+const spark = (y: number, x: number, s: number, hero: boolean, tone: Spark['tone']): Spark => ({
+  x: Math.round(x * 10) / 10,
+  y: Math.round(y * 10) / 10,
+  s,
+  hero,
+  tone,
+  o: Math.round((0.1 + 0.8 * Math.pow(y / 120, 1.3)) * 100) / 100,
+  tw: Math.round((1.6 + rnd() * 1.6) * 100) / 100, // twinkle 1.6–3.2s
+  td: -Math.round(rnd() * 320) / 100, // random phase
+  dd: Math.round((5.5 + rnd() * 4) * 100) / 100, // drift 5.5–9.5s, very slow
+  dl: -Math.round(rnd() * 950) / 100,
+  dy: Math.round(6 + rnd() * 8), // float up 6–14px
+});
+const heroes: Spark[] = [];
+for (const s of [8, 6, 5, 7, 4]) {
+  let x = 0, y = 0;
+  for (let k = 0; k < 40; k++) {
+    x = 14 + rnd() * 372;
+    y = 72 + rnd() * 40; // close above the line
+    if (heroes.every((h) => Math.hypot(h.x - x, h.y - y) > 52)) break;
+  }
+  heroes.push(spark(y, x, s, true, heroes.length % 2 ? 's' : 'b'));
+}
+const dust: Spark[] = [];
+for (let i = 0; i < 39; i++) {
+  const small = i < 11;
+  const y = 118 - 112 * Math.pow(rnd(), 1.9); // densest right above the line
+  const r = rnd();
+  const tone: Spark['tone'] = small ? (r < 0.5 ? 'b' : 's') : r < 0.25 ? 'w' : r < 0.6 ? 's' : 'b';
+  dust.push(spark(y, 4 + rnd() * 392, small ? 2 : 1, false, tone));
+}
+const sparks = [...dust, ...heroes];
+/* soft 4-point star: an astroid (|x|^⅔ + |y|^⅔ = 1), 28 points, as a clip-path */
+const starClip = `polygon(${Array.from({ length: 28 }, (_, i) => {
+  const t = (i / 28) * Math.PI * 2;
+  const x = 50 + 50 * Math.sign(Math.cos(t)) * Math.abs(Math.cos(t)) ** 3;
+  const y = 50 + 50 * Math.sign(Math.sin(t)) * Math.abs(Math.sin(t)) ** 3;
+  return `${x.toFixed(1)}% ${y.toFixed(1)}%`;
+}).join(', ')})`;
 ---
 
 <section class="iz" id="inbox-zombie" aria-labelledby="scanner-title" data-iz data-step="1" data-reveal>
@@ -137,11 +188,19 @@ const sparks = [
                   </div>
                 </div>
                 <!-- scan beam: glow band trails above a crisp line -->
+                <!-- sparkles sit behind the row content (z 0) and travel with the beam -->
+                <span class="sparks" aria-hidden="true" style={`--star:${starClip}`}>
+                  {sparks.map((p) => (
+                    <i
+                      class:list={[p.hero && 'hero', `t-${p.tone}`]}
+                      style={`left:${p.x}px;top:${p.y}px;--s:${p.s}px;--o:${p.o};--tw:${p.tw}s;--td:${p.td}s;--dd:${p.dd}s;--dl:${p.dl}s;--dy:${p.dy}px`}
+                    >
+                      <b />
+                    </i>
+                  ))}
+                </span>
                 <div class="beam">
                   <span class="band"></span>
-                  <span class="sparks">
-                    {sparks.map(([x, y, s], i) => <i style={`left:${x}px;top:${y}px;--s:${s}px;--d:${(i % 6) * 0.35}s`} />)}
-                  </span>
                   <span class="line"></span>
                   <span class="chip"><span class="dot"></span><span data-reading>Reading 3 of 5</span></span>
                 </div>
@@ -211,6 +270,7 @@ const sparks = [
     const rows = [...rowsWrap.querySelectorAll<HTMLElement>('.row')];
     const reading = box.querySelector<HTMLElement>('[data-reading]');
     const sofar = root?.querySelector<HTMLElement>('[data-sofar]');
+    const sparks = box.querySelector<HTMLElement>('.sparks');
     const LINE = 185 + beam.offsetTop; // line y inside the inbox card at rest
     const SWEEP = 2800; // ms, top edge → bottom edge
     const REST = 900; // ms, beam gone before the next pass
@@ -227,6 +287,10 @@ const sparks = [
       const y = p * h;
       beam.style.translate = `0 ${(y - LINE).toFixed(1)}px`;
       beam.style.opacity = t > SWEEP ? '0' : String(Math.min(1, t / 250, (SWEEP - t) / 250 + 0.001));
+      if (sparks) {
+        sparks.style.translate = beam.style.translate;
+        sparks.style.opacity = beam.style.opacity;
+      }
       let read = 0;
       let found = 0;
       let current = 0;
@@ -260,6 +324,10 @@ const sparks = [
         box.classList.remove('sweep');
         beam.style.translate = '';
         beam.style.opacity = '';
+        if (sparks) {
+          sparks.style.translate = '';
+          sparks.style.opacity = '';
+        }
         rows.forEach((r) => r.classList.remove('read'));
         if (reading) reading.textContent = 'Reading 3 of 5';
         if (sofar) sofar.textContent = '2 receipts so far';
@@ -741,31 +809,104 @@ const sparks = [
     filter: blur(2px);
     background: linear-gradient(180deg, rgb(125 216 255 / 0) 0%, rgb(125 216 255 / 0.015) 30%, rgb(47 123 255 / 0.05) 55%, rgb(47 123 255 / 0.11) 75%, rgb(47 123 255 / 0.2) 90%, rgb(47 123 255 / 0.3) 100%);
   }
+  /* ---- sparkles: fine light dust lifted by the beam ----
+     Band 400 × 120 above the line (inbox y 165–285 at rest), centred on the 434 card.
+     z 0 = behind the rows/head/search (z 1); the beam glow + line stay on top (z 2).
+     Outer <i>: slow upward drift that fades out and respawns near the line.
+     Inner <b>: twinkle (opacity), heroes also pulse in scale. transform/opacity only. */
+  .inbox {
+    isolation: isolate;
+  }
+  .ib-head,
+  .ib-search,
+  .rows {
+    position: relative;
+    z-index: 1;
+  }
+  .beam {
+    z-index: 2;
+  }
   .sparks {
+    --t-b: #2f7bff;
+    --t-s: #5aaeff;
+    --t-w: #9cc8ff; /* Light: pale blue instead of white so it stays visible */
+    --hero-glow: rgb(47 123 255 / 0.35);
     position: absolute;
-    left: 17px; /* the 400px spark band, centred on the 434px card */
-    top: 65px;
+    z-index: 0;
+    left: 17px;
+    top: 165px;
     width: 400px;
     height: 120px;
+    pointer-events: none;
+  }
+  :global([data-theme='dark']) .sparks {
+    --t-b: #7dd8ff; /* Dark: light sky + white, a touch of brand */
+    --t-s: #a8e3ff;
+    --t-w: #ffffff;
+    --hero-glow: rgb(125 216 255 / 0.55);
   }
   .sparks i {
     position: absolute;
     width: var(--s);
     height: var(--s);
-    background: #2f7bff;
-    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-    opacity: 0.7;
-    animation: twinkle 2.1s ease-in-out var(--d) infinite;
+    margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+    opacity: var(--o);
+    animation: s-drift var(--dd) ease-out var(--dl) infinite;
   }
-  @keyframes twinkle {
+  .sparks b {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--t-b);
+    animation: s-twinkle var(--tw) ease-in-out var(--td) infinite;
+  }
+  .sparks .t-s b {
+    background: var(--t-s);
+  }
+  .sparks .t-w b {
+    background: var(--t-w);
+  }
+  .sparks .hero {
+    filter: drop-shadow(0 0 2.5px var(--hero-glow));
+  }
+  .sparks .hero b {
+    border-radius: 0;
+    clip-path: var(--star);
+    animation-name: s-twinkle-hero;
+  }
+  @keyframes s-drift {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    18%,
+    62% {
+      opacity: var(--o);
+    }
+    100% {
+      transform: translateY(calc(var(--dy) * -1));
+      opacity: 0;
+    }
+  }
+  @keyframes s-twinkle {
     0%,
     100% {
-      opacity: 0.15;
-      scale: 0.6;
+      opacity: 0.35;
     }
     50% {
-      opacity: 0.9;
-      scale: 1;
+      opacity: 1;
+    }
+  }
+  @keyframes s-twinkle-hero {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
     }
   }
   .line {
@@ -899,8 +1040,13 @@ const sparks = [
 
   @media (prefers-reduced-motion: reduce) {
     .sparks i,
+    .sparks b,
     .dot {
       animation: none;
+    }
+    /* static, slightly dimmer dust */
+    .sparks i {
+      opacity: calc(var(--o) * 0.8);
     }
     .card,
     .copy {
