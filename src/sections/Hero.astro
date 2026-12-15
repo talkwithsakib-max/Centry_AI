@@ -209,8 +209,9 @@ import HeroScene from './HeroScene.astro';
     font-size: calc(18px * var(--s));
     letter-spacing: -0.36px;
   }
-  .badges :global(.google .big) {
-    align-self: center;
+  /* Final Light 1693:35928: label 114px wide, both lines left-aligned → 196px pill */
+  .badges :global(.google .label) {
+    width: calc(114px * var(--s));
   }
   .badges :global(.apple) {
     box-shadow:
@@ -227,6 +228,9 @@ import HeroScene from './HeroScene.astro';
   }
   :global([data-theme='dark']) .badges :global(.google .label) {
     width: calc(118px * var(--s));
+  }
+  :global([data-theme='dark']) .badges :global(.google .big) {
+    align-self: center;
   }
   :global([data-theme='dark']) .badges :global(.small) {
     letter-spacing: -0.01em;
