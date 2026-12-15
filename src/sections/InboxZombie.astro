@@ -255,6 +255,28 @@ const starClip = `polygon(${Array.from({ length: 28 }, (_, i) => {
     onScroll();
   });
 
+  /* Zombie alert story: replay each time step 2 comes forward (see ZombieAlert.astro). */
+  import { countUp } from '../scripts/reveal';
+  document.querySelectorAll<HTMLElement>('[data-iz]').forEach((root) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const stage = root.querySelector<HTMLElement>('.card-z .zstage');
+    if (!stage) return;
+    let last = root.dataset.step;
+    const play = () => {
+      stage.classList.remove('z-play');
+      void stage.offsetWidth;
+      stage.classList.add('z-play');
+      stage.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => countUp(el));
+    };
+    new MutationObserver(() => {
+      const step = root.dataset.step;
+      if (step === last) return;
+      last = step;
+      if (step === '2') play();
+      else stage.classList.remove('z-play');
+    }).observe(root, { attributes: true, attributeFilter: ['data-step'] });
+  });
+
   /* Scan sweep (2026-12-15): like a flatbed scanner, the beam line travels the inbox
      card from its top edge to its bottom edge (2.8s, eased in and out), then the next pass
      starts from the top. Rows under the line are still unread (faded); a row is read

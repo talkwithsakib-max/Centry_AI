@@ -29,7 +29,7 @@ const { variant = 'section' } = Astro.props;
     <div class="clip fx-loop">
       <div class="mock-card list">
         <span class="lh">Zombie scores</span>
-        <span class="mock-pill count">3 zombies</span>
+        <span class="mock-pill count" data-count="3" data-format="{n} zombies" data-at="1.2" data-for="0.6">3 zombies</span>
         {rows.map((r, i) => (
           <div class="row" style={`top:${56 + i * 76}px;--i:${i}`}>
             <SubTile brand={r.b} state={r.zombie ? 'cancelled' : 'active'} size={42} style="position:absolute;left:18px;top:14px" />
@@ -38,7 +38,7 @@ const { variant = 'section' } = Astro.props;
             <span class="track">
               <span class:list={['fill', !r.zombie && 'ok']} style={`width:${r.fill}px`} />
             </span>
-            <span class:list={['score', scoreTone(r.score) !== 'zombie' && scoreTone(r.score)]}>{r.score}</span>
+            <span class:list={['score', scoreTone(r.score) !== 'zombie' && scoreTone(r.score)]} data-count={r.score} data-at={(0.45 + i * 0.12).toFixed(2)} data-for="1">{r.score}</span>
             <span class="price">{r.price}</span>
             {i < 3 && <span class="rule" />}
           </div>
@@ -46,7 +46,7 @@ const { variant = 'section' } = Astro.props;
       </div>
       <img class="hand" src={hand} alt="" />
       <div class="waste">
-        <span class="w1">$359.76</span>
+        <span class="w1" data-count="359.76" data-format="${int}.{dec}" data-at="1.75" data-for="1.1">$359.76</span>
         <span class="w2">burned on zombies a year</span>
       </div>
     </div>
@@ -503,5 +503,36 @@ const { variant = 'section' } = Astro.props;
     22% {
       translate: 1px 0;
     }
+  }
+
+  /* ---- Card variant story (2026-12-15), played by InboxZombie.astro each time the
+     Zombie alert step comes forward (.z-play). The list lands → rows arrive, each
+     meter fills while its score counts → "3 zombies" lands → the hand rises and grabs
+     the card → the yearly loss pops with a red glow → one tug, then a gentle tug
+     every 6s. Without .z-play (no JS / reduced motion) it is the Figma design. ---- */
+  .zstage.z-play .list {
+    animation:
+      z-card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+      z-card-tug 6s ease-in-out 2.35s infinite;
+  }
+  .zstage.z-play .row {
+    animation: z-row-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--i) * 0.12s) backwards;
+  }
+  .zstage.z-play .fill {
+    transform-origin: left center;
+    animation: z-fill 1s cubic-bezier(0.33, 1, 0.68, 1) calc(0.45s + var(--i) * 0.12s) backwards;
+  }
+  .zstage.z-play .count {
+    animation: z-pop 0.5s cubic-bezier(0.34, 1.45, 0.64, 1) 1.15s backwards;
+  }
+  .zstage.z-play .hand {
+    animation:
+      z-hand-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1.1s backwards,
+      z-hand-tug 6s ease-in-out 2.35s infinite;
+  }
+  .zstage.z-play .waste {
+    animation:
+      z-pop 0.6s cubic-bezier(0.34, 1.45, 0.64, 1) 1.7s backwards,
+      z-red-glow 2.6s ease-out 2.05s backwards;
   }
 </style>
