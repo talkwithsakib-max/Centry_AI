@@ -189,7 +189,7 @@ const sparks = [
   });
 
   /* Scan sweep (2026-12-15): like a flatbed scanner, the beam line travels the inbox
-     card from its top edge to its bottom edge at a constant speed, then the next pass
+     card from its top edge to its bottom edge (2.8s, eased in and out), then the next pass
      starts from the top. Rows under the line are still unread (faded); a row is read
      when the line passes its centre (found rows get their tint, tag and brackets).
      "Reading N of 5" and "N receipts so far" follow the line. Without JS, with reduced
@@ -204,8 +204,9 @@ const sparks = [
     const reading = box.querySelector<HTMLElement>('[data-reading]');
     const sofar = root?.querySelector<HTMLElement>('[data-sofar]');
     const LINE = 185 + beam.offsetTop; // line y inside the inbox card at rest
-    const SWEEP = 4200; // ms, top edge → bottom edge
-    const REST = 1300; // ms, beam gone before the next pass
+    const SWEEP = 2800; // ms, top edge → bottom edge
+    const REST = 900; // ms, beam gone before the next pass
+    const ease = (x: number) => 0.5 - Math.cos(Math.PI * x) / 2; // soft start and stop
     let raf = 0;
     let t0 = 0;
     let visible = false;
@@ -214,7 +215,7 @@ const sparks = [
       if (!t0) t0 = now;
       const h = box.offsetHeight;
       const t = (now - t0) % (SWEEP + REST);
-      const p = Math.min(1, t / SWEEP);
+      const p = ease(Math.min(1, t / SWEEP));
       const y = p * h;
       beam.style.translate = `0 ${(y - LINE).toFixed(1)}px`;
       beam.style.opacity = t > SWEEP ? '0' : String(Math.min(1, t / 250, (SWEEP - t) / 250 + 0.001));
@@ -717,8 +718,8 @@ const sparks = [
   .beam {
     position: absolute;
     left: 0;
+    right: 0; /* full inbox-card width (was 398 of 434 → looked cut on the right) */
     top: 100px;
-    width: 398px;
     height: 188px;
     pointer-events: none;
     background: linear-gradient(180deg, rgb(47 123 255 / 0) 0%, rgb(47 123 255 / 0.03) 60%, rgb(47 123 255 / 0.07) 90%, rgb(47 123 255 / 0.12) 100%);
@@ -726,17 +727,15 @@ const sparks = [
   .band {
     position: absolute;
     left: 0;
+    right: 0;
     top: 65px;
-    width: 400px;
     height: 120px;
     filter: blur(2px);
     background: linear-gradient(180deg, rgb(125 216 255 / 0) 0%, rgb(125 216 255 / 0.015) 30%, rgb(47 123 255 / 0.05) 55%, rgb(47 123 255 / 0.11) 75%, rgb(47 123 255 / 0.2) 90%, rgb(47 123 255 / 0.3) 100%);
-    -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 70%, transparent 100%);
   }
   .sparks {
     position: absolute;
-    left: 0;
+    left: 17px; /* the 400px spark band, centred on the 434px card */
     top: 65px;
     width: 400px;
     height: 120px;
@@ -764,10 +763,10 @@ const sparks = [
   .line {
     position: absolute;
     left: 0;
+    right: 0;
     top: 185px;
-    width: 400px;
     height: 2px;
-    background: linear-gradient(90deg, #2f7bff 0%, #2f7bff 85%, rgb(47 123 255 / 0.2) 100%);
+    background: #2f7bff;
     box-shadow: 0 -1px 3px rgb(47 123 255 / 0.5);
   }
   .chip {
