@@ -85,7 +85,7 @@ const sparks = [
             <!-- card 1: inbox scanner (Figma "Card Container" 660 × 597) -->
             <div class="card card-i">
               <span class="glow gi"></span>
-              <div class="inbox">
+              <div class="inbox" data-scanbox>
                 <div class="ib-head">
                   <span class="ib-title">Inbox</span>
                   <span class="ib-pill">Scanning receipts</span>
@@ -96,7 +96,7 @@ const sparks = [
                 </div>
                 <div class="rows">
                   {found.map((r, i) => (
-                    <div class:list={['row', `r${i + 1}`]}>
+                    <div class:list={['row', 'found', `r${i + 1}`]}>
                       <SubTile brand={r.b} size={36} />
                       <span class="rt">
                         <span class="rn">{r.name}</span>
@@ -135,13 +135,13 @@ const sparks = [
                     {sparks.map(([x, y, s], i) => <i style={`left:${x}px;top:${y}px;--s:${s}px;--d:${(i % 6) * 0.35}s`} />)}
                   </span>
                   <span class="line"></span>
-                  <span class="chip"><span class="dot"></span>Reading 3 of 5</span>
+                  <span class="chip"><span class="dot"></span><span data-reading>Reading 3 of 5</span></span>
                 </div>
               </div>
               <div class="toast">
                 <span class="tlogo"><CentryMark size={22} /></span>
                 <span class="tt">
-                  <span class="t1">2 receipts so far</span>
+                  <span class="t1" data-sofar>2 receipts so far</span>
                   <span class="t2">Scanning 1,284 emails…</span>
                 </span>
               </div>
@@ -186,6 +186,81 @@ const sparks = [
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     onScroll();
+  });
+
+  /* Scan sweep (2026-12-15): like a flatbed scanner, the beam line travels the inbox
+     card from its top edge to its bottom edge at a constant speed, then the next pass
+     starts from the top. Rows under the line are still unread (faded); a row is read
+     when the line passes its centre (found rows get their tint, tag and brackets).
+     "Reading N of 5" and "N receipts so far" follow the line. Without JS, with reduced
+     motion, or while step 2 is shown, the card keeps the static Figma mid-scan state. */
+  document.querySelectorAll<HTMLElement>('[data-scanbox]').forEach((box) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = box.closest<HTMLElement>('[data-iz]');
+    const beam = box.querySelector<HTMLElement>('.beam');
+    const rowsWrap = box.querySelector<HTMLElement>('.rows');
+    if (!beam || !rowsWrap) return;
+    const rows = [...rowsWrap.querySelectorAll<HTMLElement>('.row')];
+    const reading = box.querySelector<HTMLElement>('[data-reading]');
+    const sofar = root?.querySelector<HTMLElement>('[data-sofar]');
+    const LINE = 185 + beam.offsetTop; // line y inside the inbox card at rest
+    const SWEEP = 4200; // ms, top edge → bottom edge
+    const REST = 1300; // ms, beam gone before the next pass
+    let raf = 0;
+    let t0 = 0;
+    let visible = false;
+
+    const frame = (now: number) => {
+      if (!t0) t0 = now;
+      const h = box.offsetHeight;
+      const t = (now - t0) % (SWEEP + REST);
+      const p = Math.min(1, t / SWEEP);
+      const y = p * h;
+      beam.style.translate = `0 ${(y - LINE).toFixed(1)}px`;
+      beam.style.opacity = t > SWEEP ? '0' : String(Math.min(1, t / 250, (SWEEP - t) / 250 + 0.001));
+      let read = 0;
+      let found = 0;
+      let current = 0;
+      rows.forEach((r, i) => {
+        const top = rowsWrap.offsetTop + r.offsetTop;
+        const done = t <= SWEEP && y >= top + r.offsetHeight / 2;
+        r.classList.toggle('read', done || t > SWEEP);
+        if (done) {
+          read++;
+          if (r.classList.contains('found')) found++;
+        }
+        if (y >= top) current = i + 1;
+      });
+      if (t > SWEEP) {
+        read = rows.length;
+        found = rows.filter((r) => r.classList.contains('found')).length;
+      }
+      if (reading) reading.textContent = `Reading ${Math.max(1, current)} of ${rows.length}`;
+      if (sofar) sofar.textContent = `${found} ${found === 1 ? 'receipt' : 'receipts'} so far`;
+      raf = requestAnimationFrame(frame);
+    };
+    const run = () => {
+      const on = visible && root?.dataset.step !== '2';
+      if (on && !raf) {
+        box.classList.add('sweep');
+        t0 = 0;
+        raf = requestAnimationFrame(frame);
+      } else if (!on && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        box.classList.remove('sweep');
+        beam.style.translate = '';
+        beam.style.opacity = '';
+        rows.forEach((r) => r.classList.remove('read'));
+        if (reading) reading.textContent = 'Reading 3 of 5';
+        if (sofar) sofar.textContent = '2 receipts so far';
+      }
+    };
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      run();
+    }, { threshold: 0.2 }).observe(box);
+    if (root) new MutationObserver(run).observe(root, { attributes: true, attributeFilter: ['data-step'] });
   });
 </script>
 
@@ -759,6 +834,35 @@ const sparks = [
     font-size: 12px;
     line-height: 16px;
     color: var(--grey);
+  }
+
+  /* ---- scan sweep (JS adds .sweep; see the script) ---- */
+  .sweep .row {
+    transition:
+      opacity 300ms ease,
+      background 300ms ease;
+  }
+  .sweep .row:not(.read) {
+    opacity: 0.38;
+    background: none;
+  }
+  .sweep .row.found.read {
+    opacity: 1;
+    background: var(--row-found);
+  }
+  .sweep .row.raw.read {
+    opacity: 1;
+  }
+  .sweep .row .tag,
+  .sweep .row .corners {
+    transition: opacity 300ms ease;
+  }
+  .sweep .row:not(.read) .tag,
+  .sweep .row:not(.read) .corners {
+    opacity: 0;
+  }
+  .sweep .beam {
+    will-change: translate, opacity;
   }
 
   @media (prefers-reduced-motion: reduce) {
