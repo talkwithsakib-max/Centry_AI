@@ -192,18 +192,22 @@ import HeroScene from './HeroScene.astro';
     align-items: center;
   }
   /* Store badges in the hero: h54 pills (DESIGN_SPEC §4); colours from tokens */
-  /* Final Light 1693:35926: 60px pills, padding 8 24 8 12, labels 12/16 + 20/28 stacked */
+  /* Final Light 1693:35927: 60px pills, padding 8 32 8 16, icon–label gap 8,
+     labels 12/16 (−0.12px) + 18/28 SemiBold (−0.36px) */
   .badges :global(.badge) {
     box-sizing: border-box;
     height: calc(60px * var(--s));
-    padding: calc(8px * var(--s)) calc(24px * var(--s)) calc(8px * var(--s)) calc(12px * var(--s));
+    gap: calc(8px * var(--s));
+    padding: calc(8px * var(--s)) calc(32px * var(--s)) calc(8px * var(--s)) calc(16px * var(--s));
     border-radius: var(--radius-pill);
   }
   .badges :global(.small) {
     margin-bottom: 0;
+    letter-spacing: -0.12px;
   }
-  .badges :global(.google .label) {
-    width: calc(118px * var(--s));
+  .badges :global(.big) {
+    font-size: calc(18px * var(--s));
+    letter-spacing: -0.36px;
   }
   .badges :global(.google .big) {
     align-self: center;
@@ -213,10 +217,23 @@ import HeroScene from './HeroScene.astro';
       inset 0 4px 8px rgba(0, 0, 0, 0.12),
       0 8px 8px rgba(10, 10, 12, 0.1);
   }
-  /* Final Dark (1693:29433) keeps the 54px badges and the phone at y573 */
+  /* Final Dark (1693:29856) is unchanged: 54px badges, padding 12/24, labels 12/16 + 20/28 */
   :global([data-theme='dark']) .badges :global(.badge) {
     height: calc(54px * var(--s));
-    padding-block: 0;
+    padding: 0 calc(24px * var(--s)) 0 calc(12px * var(--s));
+  }
+  :global([data-theme='dark']) .badges :global(.google) {
+    gap: calc(10px * var(--s));
+  }
+  :global([data-theme='dark']) .badges :global(.google .label) {
+    width: calc(118px * var(--s));
+  }
+  :global([data-theme='dark']) .badges :global(.small) {
+    letter-spacing: -0.01em;
+  }
+  :global([data-theme='dark']) .badges :global(.big) {
+    font-size: calc(20px * var(--s));
+    letter-spacing: -0.01em;
   }
   @media (min-width: 1024px) {
     :global([data-theme='dark']) .copy {
