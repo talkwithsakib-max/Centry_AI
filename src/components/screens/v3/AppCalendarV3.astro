@@ -1,0 +1,257 @@
+---
+/**
+ * Figma "App / Calendar v2 · Light" (2419:10063; instance 2443:24523).
+ * Dark = Dark variable mode (2443:24530). Today = Tue 24 Nov 2026.
+ */
+import './app-v3.css';
+import V3StatusBar from './V3StatusBar.astro';
+import V3TabBar from './V3TabBar.astro';
+import SubTile from '../../brand/SubTile.astro';
+import type { Brand } from '../../brand/brands';
+
+type Day = { d?: number; brand?: Brand; amt?: string; tone?: 'past' | 'zombie-past' | 'zombie' | 'ink' };
+const bills: Record<number, Day> = {
+  1: { brand: 'spotify', amt: '$10.99', tone: 'past' },
+  3: { brand: 'youtube', amt: '$13.99', tone: 'past' },
+  9: { brand: 'disney-plus', amt: '$13.50', tone: 'past' },
+  14: { brand: 'icloud', amt: '$2.99', tone: 'past' },
+  18: { brand: 'duolingo', amt: '$6.99', tone: 'zombie-past' },
+  21: { brand: 'midjourney', amt: '$10.00', tone: 'zombie-past' },
+  28: { brand: 'netflix', amt: '$15.49', tone: 'ink' },
+  30: { brand: 'headspace', amt: '$12.99', tone: 'zombie' },
+};
+const TODAY = 24;
+const weeks: Day[][] = [];
+for (let w = 0; w < 5; w++) {
+  const row: Day[] = [];
+  for (let k = 0; k < 7; k++) {
+    const d = w * 7 + k + 1;
+    row.push(d <= 30 ? { d, ...bills[d] } : {});
+  }
+  weeks.push(row);
+}
+---
+
+<div class="av3 cal" aria-hidden="true">
+  <V3StatusBar />
+
+  <div class="content">
+    <div class="title-row">
+      <p class="av3-h1">Calendar</p>
+      <span class="av3-ibtn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 6.666a5 5 0 0 1 10 0c0 5.834 2.5 7.5 2.5 7.5h-15S5 12.5 5 6.666ZM8.583 17.5a1.6 1.6 0 0 0 2.833 0" stroke="currentColor" stroke-width="1.458" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+    </div>
+
+    <div class="stats">
+      <div class="av3-card stat">
+        <p class="av3-price sv"><b>$86</b><i>.94</i></p>
+        <p class="sl">Total this month</p>
+        <p class="sn">8 renewals</p>
+      </div>
+      <div class="av3-card stat">
+        <p class="av3-price sv"><b>$28</b><i>.48</i></p>
+        <p class="sl">Still to pay</p>
+        <p class="sn">Next in 4 days</p>
+      </div>
+    </div>
+
+    <div class="av3-card month">
+      <div class="mh">
+        <p>November 2026</p>
+        <div class="sw">
+          <span class="mb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12 6 8l4-4" stroke="currentColor" stroke-width="1.167" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <span class="mb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 12 4-4-4-4" stroke="currentColor" stroke-width="1.167" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+        </div>
+      </div>
+      <div class="wk">{['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((l) => <span>{l}</span>)}</div>
+      {
+        weeks.map((row, i) => (
+          <>
+            {i > 0 && <span class="wline" />}
+            <div class="week">
+              {row.map((day) => (
+                <div class:list={['day', day.d === TODAY && 'today']}>
+                  {day.d === TODAY ? (
+                    <span class="tc">{day.d}</span>
+                  ) : (
+                    day.d && <p class:list={['dn', day.d < TODAY && 'past']}>{day.d}</p>
+                  )}
+                  {day.brand && <SubTile brand={day.brand} size={22} />}
+                  {day.amt && <p class:list={['amt', day.tone]}>{day.amt}</p>}
+                </div>
+              ))}
+            </div>
+          </>
+        ))
+      }
+    </div>
+  </div>
+
+  <V3TabBar active="calendar" />
+</div>
+
+<style>
+  .content {
+    position: absolute;
+    left: 0;
+    top: 54px;
+    width: 393px;
+    padding: 16px 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .stats {
+    display: flex;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .stat {
+    flex: 1 0 0;
+    min-width: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sv {
+    line-height: 30px;
+    letter-spacing: -0.025em;
+  }
+  .sv b {
+    font-size: 24px;
+  }
+  .sv i {
+    font-size: 16px;
+  }
+  .sl {
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: -0.01em;
+    color: var(--ink2);
+  }
+  .sn {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink3);
+  }
+  .month {
+    padding: 16px 8px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .mh {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 6px;
+  }
+  .mh p {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .sw {
+    display: flex;
+    gap: 8px;
+  }
+  .mb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--ink-8);
+    color: var(--ink);
+  }
+  .wk {
+    display: flex;
+  }
+  .wk span {
+    flex: 1 0 0;
+    padding-bottom: 4px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink3);
+  }
+  .wline {
+    display: block;
+    height: 1px;
+    background: var(--ink-6);
+  }
+  .week {
+    display: flex;
+  }
+  .day {
+    flex: none;
+    width: 48px;
+    height: 62px;
+    padding: 4px 0;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .day.today {
+    padding-top: 0;
+  }
+  .dn {
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .dn.past {
+    color: var(--past);
+  }
+  .tc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--ink-inverse);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+  }
+  .day :global(.tile) {
+    box-shadow:
+      0 0.66px 0.88px #0000001a,
+      0 3.08px 4.84px #0d0d1a3d;
+  }
+  .amt {
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 12px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--ink3);
+  }
+  .amt.zombie-past {
+    color: var(--zombie-75);
+  }
+  .amt.zombie {
+    color: var(--zombie);
+  }
+  .amt.ink {
+    color: var(--ink);
+  }
+</style>

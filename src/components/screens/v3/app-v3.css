@@ -1,0 +1,283 @@
+/**
+ * CentryAI app screens v3 (Figma "App / … · Light", Dark = same nodes in the
+ * Dark variable mode, see "Compare / Dark preview" 2443:24527).
+ * Every screen is drawn at the 393 × 852 design size and scaled into the
+ * IPhone screen (281.05 / 393). Colours are the Figma "color/*" variables:
+ * Light on .av3, Dark under [data-theme='dark'].
+ */
+.av3 {
+  --bg: #f6f6f7;
+  --surface: #ffffff;
+  --surface-96: #fffffff5;
+  --ink: #0a0a0c;
+  --ink2: #5c5f69;
+  --ink3: #6e717b;
+  --ink-inverse: #ffffff;
+  --ink-6: #0a0a0c0f;
+  --ink-7: #0a0a0c12;
+  --ink-8: #0a0a0c14;
+  --ink-10: #0a0a0c1a;
+  --ink-12: #0a0a0c1f;
+  --ink-22: #0a0a0c38;
+  --ink-28: #0a0a0c47;
+  --ink-40: #0a0a0c66;
+  --ink-50: #0a0a0c80;
+  --ink-85: #0a0a0cd9;
+  --ink-88: #0a0a0ce0;
+  --past: #a3a6ae;
+  --tab-inactive: #8b8e97;
+  --zombie: #e5484d;
+  --zombie-10: #e5484d1a;
+  --zombie-45: #e5484d73;
+  --zombie-70: #e5484db3;
+  --zombie-75: #e5484dbf;
+  --success: #059669;
+  --action: #2f7bff;
+  --on-cta: #ffffff;
+  --cta-fill: #ffffff00;
+  --cta-shadow: #2f7bff14;
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 393px;
+  height: 852px;
+  transform: scale(calc(281.053 / 393));
+  transform-origin: 0 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-theme='dark'] .av3 {
+  --bg: #0a0a0c;
+  --surface: #141416;
+  --surface-96: #141416f5;
+  --ink: #f2f2f2;
+  --ink2: #a1a3ab;
+  --ink3: #8e8e93;
+  --ink-inverse: #0a0a0c;
+  --ink-6: #f2f2f20f;
+  --ink-7: #f2f2f212;
+  --ink-8: #f2f2f214;
+  --ink-10: #f2f2f21a;
+  --ink-12: #f2f2f21f;
+  --ink-22: #f2f2f238;
+  --ink-28: #f2f2f247;
+  --ink-40: #f2f2f266;
+  --ink-50: #f2f2f280;
+  --ink-85: #f2f2f2d9;
+  --ink-88: #f2f2f2e0;
+  --past: #4e5057;
+  --tab-inactive: #6e6e73;
+  --zombie: #ff6b5a;
+  --zombie-10: #ff6b5a1a;
+  --zombie-45: #ff6b5a73;
+  --zombie-70: #ff6b5ab2;
+  --zombie-75: #ff6b5abf;
+  --success: #5ee0a8;
+  --action: #5aaeff;
+  --on-cta: #09090b;
+  --cta-fill: #ffffff;
+  --cta-shadow: #00000000;
+}
+.av3 p {
+  margin: 0;
+}
+.av3 svg {
+  display: block;
+  flex: none;
+}
+
+/* ---- status bar (54) ---- */
+.av3-sb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 393px;
+  height: 54px;
+}
+.av3-sb .t {
+  position: absolute;
+  left: 44px;
+  top: 17px;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+}
+.av3-sb svg {
+  position: absolute;
+  left: 287px;
+  top: 21px;
+}
+
+/* ---- round icon button 40 ---- */
+.av3-ibtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--ink-8);
+  color: var(--ink);
+}
+
+/* ---- type ---- */
+.av3-h1 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.av3-sec {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 20px;
+  white-space: nowrap;
+}
+.av3-sec h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.015em;
+}
+.av3-sec span {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.01em;
+  color: var(--ink3);
+}
+/* price with small cents: <span class="av3-price"><b>$12</b><i>.99</i></span> */
+.av3-price {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.av3-price b,
+.av3-price i {
+  font-weight: inherit;
+  font-style: normal;
+}
+
+/* ---- grouped card list ---- */
+.av3-wrap {
+  padding: 0 20px;
+}
+.av3-card {
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--ink-6);
+}
+.av3-list {
+  padding: 4px 0;
+}
+
+/* ---- primary CTA (Light: brand blue; Dark: white via cta-fill) ---- */
+.av3-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--cta-fill), var(--cta-fill)),
+    linear-gradient(180deg, #5aaeff 0%, #2f7bff 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff47,
+    0 2px 4px var(--cta-shadow);
+  color: var(--on-cta);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* ---- tab bar (88 at y764) ---- */
+.av3-tabbar {
+  position: absolute;
+  left: 0;
+  top: 764px;
+  width: 393px;
+  height: 88px;
+  background: var(--surface-96);
+  box-shadow: inset 0 1px 0 var(--ink-7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.av3-tabbar .items {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 393px;
+  height: 60px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.av3-tabbar .tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 64px;
+  height: 54px;
+  border-radius: 12px;
+  color: var(--tab-inactive);
+}
+.av3-tabbar .tab span {
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 12px;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+.av3-tabbar .tab.on {
+  background: var(--ink-6);
+  color: var(--ink);
+}
+.av3-tabbar .tab.on span {
+  font-weight: 600;
+  color: var(--ink);
+}
+.av3-tabbar .add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--cta-fill), var(--cta-fill)),
+    linear-gradient(180deg, #5aaeff 0%, #2f7bff 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff47,
+    0 2px 4px var(--cta-shadow);
+  color: var(--on-cta);
+}
+.av3-hi {
+  position: absolute;
+  left: 129.5px;
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+.av3-tabbar .av3-hi {
+  top: 74px;
+}

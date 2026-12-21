@@ -1,0 +1,328 @@
+---
+/**
+ * Figma "App / Analytics v2 · Light" (2421:10127; instance 2443:24526).
+ * Dark = Dark variable mode (2443:24532). Avg Jun–Nov = $71.45.
+ */
+import './app-v3.css';
+import V3StatusBar from './V3StatusBar.astro';
+import V3TabBar from './V3TabBar.astro';
+
+// Chart 353 × 176: x, zombie height (stacked on the 94.93 active bar), label x.
+const months = [
+  { m: 'Jun', x: 12.42, z: 0, lx: 18.92 },
+  { m: 'Jul', x: 71.25, z: 0, lx: 79.75 },
+  { m: 'Aug', x: 130.08, z: 14.667, lx: 135.58 },
+  { m: 'Sep', x: 188.92, z: 26.317, lx: 194.92 },
+  { m: 'Oct', x: 247.75, z: 47.967, lx: 254.25 },
+  { m: 'Nov', x: 306.58, z: 47.967, lx: 312.08, now: true },
+];
+const cats = [
+  { n: 'Streaming', s: '3 subscriptions', w: '$42', c: '.98', p: '49%', col: 'var(--ink-88)', bar: 154 },
+  { n: 'Wellness', s: 'Headspace', w: '$12', c: '.99', p: '15%', col: 'var(--zombie)', bar: 46, z: true },
+  { n: 'Music', s: 'Spotify', w: '$10', c: '.99', p: '13%', col: 'var(--ink-50)', bar: 39 },
+  { n: 'Creative AI', s: 'Midjourney', w: '$10', c: '.00', p: '12%', col: 'var(--zombie-70)', bar: 36, z: true },
+  { n: 'Learning', s: 'Duolingo', w: '$6', c: '.99', p: '8%', col: 'var(--zombie-45)', bar: 25, z: true },
+  { n: 'Cloud storage', s: 'iCloud+', w: '$2', c: '.99', p: '3%', col: 'var(--ink-22)', bar: 11 },
+];
+---
+
+<div class="av3 ana" aria-hidden="true">
+  <V3StatusBar />
+
+  <div class="content">
+    <div class="headline">
+      <p class="k">Spent in November</p>
+      <p class="av3-price big"><b>$86</b><i>.94</i></p>
+      <p class="sub">Avg $71.45 a month · Jun to Nov</p>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart">
+        {
+          months.map((mo) => (
+            <>
+              <span class:list={['bar', 'act', mo.now && 'now', mo.z > 0 && 'stacked']} style={`left:${mo.x}px`} />
+              {mo.z > 0 && <span class:list={['bar', 'zom', mo.now && 'now']} style={`left:${mo.x}px;top:${53.07 - mo.z}px;height:${mo.z}px`} />}
+              <span class:list={['ml', mo.now && 'now']} style={`left:${mo.lx}px`}>{mo.m}</span>
+            </>
+          ))
+        }
+        <svg class="avg" width="353" height="1" viewBox="0 0 353 1" fill="none"><path d="M.5.5h1.492M352.5.5h-1.491" stroke="currentColor" stroke-linecap="round" /><path d="M4.975.5H350" stroke="currentColor" stroke-linecap="round" stroke-dasharray="2.983 2.983" /></svg>
+        <span class="base"></span>
+        <span class="avg-l">Avg $71.45</span>
+      </div>
+    </div>
+
+    <div class="period-row">
+      <div class="period"><span>1M</span><span class="on">6M</span><span>1Y</span></div>
+      <div class="legend"><span><i class="a"></i>Active</span><span><i class="z"></i>Zombies</span></div>
+    </div>
+
+    <section class="bycat">
+      <div class="av3-sec"><h3>By category</h3><span>November</span></div>
+      <div class="av3-wrap">
+        <div class="av3-card cats">
+          <div class="stack">{cats.map((c) => <span style={`width:${c.bar}px;background:${c.col}`} />)}</div>
+          {
+            cats.map((c) => (
+              <div class="cat">
+                <span class="sq" style={`background:${c.col}`} />
+                <div class="ct">
+                  <p class="cn">{c.n}</p>
+                  <p class="cs">{c.s}</p>
+                </div>
+                <div class="cv">
+                  <p class="av3-price"><b>{c.w}</b><i>{c.c}</i></p>
+                  <p class:list={['pc', c.z && 'z']}>{c.p}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <V3TabBar active="analytics" />
+</div>
+
+<style>
+  .content {
+    position: absolute;
+    left: 0;
+    top: 54px;
+    width: 393px;
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .headline {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    white-space: nowrap;
+  }
+  .k {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: -0.01em;
+    color: var(--ink3);
+  }
+  .big {
+    line-height: 56px;
+    letter-spacing: -0.035em;
+  }
+  .big b {
+    font-size: 48px;
+  }
+  .big i {
+    font-size: 26px;
+  }
+  .sub {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--ink3);
+  }
+  .chart-wrap {
+    padding: 0 20px;
+  }
+  .chart {
+    position: relative;
+    width: 353px;
+    height: 176px;
+  }
+  .bar {
+    position: absolute;
+    width: 34px;
+  }
+  .act {
+    top: 55.07px;
+    height: 94.933px;
+    border-radius: 6px;
+    background: var(--ink-12);
+  }
+  .act.stacked {
+    border-radius: 2px 2px 6px 6px;
+  }
+  .act.now {
+    background: var(--ink-88);
+  }
+  .zom {
+    border-radius: 6px 6px 2px 2px;
+    background: var(--zombie-45);
+  }
+  .zom.now {
+    background: var(--zombie);
+  }
+  .ml {
+    position: absolute;
+    top: 160px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink3);
+    white-space: nowrap;
+  }
+  .ml.now {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .avg {
+    position: absolute;
+    left: 0;
+    top: 30.42px;
+    color: var(--ink-28);
+  }
+  .base {
+    position: absolute;
+    left: 0;
+    top: 149.5px;
+    width: 353px;
+    height: 1px;
+    background: var(--ink-8);
+  }
+  .avg-l {
+    position: absolute;
+    left: 4px;
+    top: 4.92px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--ink-10);
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--ink2);
+    white-space: nowrap;
+  }
+  .period-row {
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .period {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--ink-6);
+  }
+  .period span {
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: var(--ink3);
+  }
+  .period .on {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 1.5px #00000014;
+  }
+  .legend {
+    display: flex;
+    gap: 12px;
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 16px;
+    color: var(--ink3);
+  }
+  .legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+  .legend .a {
+    background: var(--ink-88);
+  }
+  .legend .z {
+    background: var(--zombie);
+  }
+  .bycat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cats {
+    padding: 16px 16px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stack {
+    display: flex;
+    gap: 2px;
+    padding-bottom: 10px;
+  }
+  .stack span {
+    flex: none;
+    height: 10px;
+    border-radius: 3px;
+  }
+  .cat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .sq {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+  .ct {
+    flex: 1 0 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    white-space: nowrap;
+  }
+  .cn {
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.01em;
+  }
+  .cs {
+    font-size: 13px;
+    line-height: 16px;
+    color: var(--ink3);
+  }
+  .cv {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    white-space: nowrap;
+  }
+  .cv .av3-price {
+    line-height: 20px;
+    letter-spacing: -0.02em;
+  }
+  .cv b {
+    font-size: 16px;
+  }
+  .cv i {
+    font-size: 12px;
+  }
+  .pc {
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink3);
+  }
+  .pc.z {
+    color: var(--zombie);
+  }
+</style>

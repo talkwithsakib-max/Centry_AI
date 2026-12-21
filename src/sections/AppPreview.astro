@@ -3,16 +3,16 @@
  * Figma "App preview" — Light 1381:9324, Dark 1113:7044. One rounded card: centred title,
  * a fan of five phones (centre 264 wide, then 198, then 173 with a depth shade) and a
  * caption with prev / next arrows, "label · screen · 01 / 05" and dots.
- * Phone screens reuse the screens already in code (Sakib, 2026-12-14: no new app screens):
- * Home = App/Home (dark); the others are the existing centry/* screens.
+ * Phone screens = Figma app screens v3 (Light row + "Compare / Dark preview" 2443:24527),
+ * following the site theme: components/screens/v3/*.
  * Previous version (scroll-driven tabs): _legacy/AppPreview.pre-figma-build.astro.
  */
 import IPhone from '../components/devices/IPhone.astro';
-import AppHome from '../components/screens/app/AppHome.astro';
-import InsightsScreen from '../components/screens/centry/InsightsScreen.astro';
-import SubscriptionsScreen from '../components/screens/centry/SubscriptionsScreen.astro';
-import CalendarScreen from '../components/screens/centry/CalendarScreen.astro';
-import ScanScreen from '../components/screens/centry/ScanScreen.astro';
+import AppHome from '../components/screens/v3/AppHomeV3.astro';
+import InsightsScreen from '../components/screens/v3/AppAnalyticsV3.astro';
+import SubscriptionsScreen from '../components/screens/v3/AppSubscriptionsV3.astro';
+import CalendarScreen from '../components/screens/v3/AppCalendarV3.astro';
+import ScanScreen from '../components/screens/v3/AppScanV3.astro';
 
 const items = [
   { label: 'At a glance', screen: 'Home', C: AppHome },

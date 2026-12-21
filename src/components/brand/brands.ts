@@ -5,6 +5,8 @@ import hbo from '../../assets/icons/brands/hbo.svg?url';
 import headspace from '../../assets/icons/brands/headspace.svg?url';
 import midjourney from '../../assets/icons/brands/midjourney.svg?url';
 import youtube from '../../assets/icons/brands/youtube.svg?url';
+import disneyPlus from '../../assets/icons/brands/disney-plus.svg?url';
+import icloud from '../../assets/icons/brands/icloud.svg?url';
 
 export type Brand =
   | 'netflix'
@@ -14,9 +16,11 @@ export type Brand =
   | 'duolingo'
   | 'headspace'
   | 'midjourney'
-  | 'youtube';
+  | 'youtube'
+  | 'disney-plus'
+  | 'icloud';
 
-export const brandLogos = { netflix, spotify, primeVideo, hbo, headspace, midjourney, youtube };
+export const brandLogos = { netflix, spotify, primeVideo, hbo, headspace, midjourney, youtube, disneyPlus, icloud };
 
 export const brandNames: Record<Brand, string> = {
   netflix: 'Netflix',
@@ -27,6 +31,8 @@ export const brandNames: Record<Brand, string> = {
   headspace: 'Headspace',
   midjourney: 'Midjourney',
   youtube: 'YouTube',
+  'disney-plus': 'Disney+',
+  icloud: 'iCloud+',
 };
 
 /** Figma "Sub tile" colours: [thickness from, to], [face from, to] */
@@ -40,6 +46,9 @@ export const tileColors: Record<Brand, { thick: [string, string]; face: [string,
   midjourney: { thick: ['#cfcfcf', '#c2c2c2'], face: ['#ffffff', '#ebebeb'] },
   /* Figma "arc L 740 / youtube (active)" 2272:8065 */
   youtube: { thick: ['#b20008', '#730005'], face: ['#ff3333', '#d9000d'] },
+  /* Figma Sub tile / Disney+ and / iCloud+ (app screens v3) */
+  'disney-plus': { thick: ['#0b1440', '#060b26'], face: ['#1f3a93', '#0e1b5c'] },
+  icloud: { thick: ['#d8d1ca', '#cbc4bc'], face: ['#ffffff', '#f0ece7'] },
 };
 
 /** Flat app-icon backgrounds used inside the phone mock-ups */
@@ -52,4 +61,6 @@ export const appIconBg: Record<Brand, string> = {
   headspace: '#fff',
   midjourney: '#fff',
   youtube: '#ff0000',
+  'disney-plus': '#0e1b5c',
+  icloud: '#fff',
 };

@@ -1,0 +1,32 @@
+---
+/** Figma "Tab bar" (393 × 88 at y764): Home, Analytics, centre "+", Calendar, Settings. */
+interface Props {
+  active: 'home' | 'analytics' | 'calendar';
+}
+const { active } = Astro.props;
+---
+
+<div class="av3-tabbar">
+  <div class="items">
+    <div class:list={['tab', active === 'home' && 'on']}>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2.75 9.625 11 2.75l8.25 6.875v8.708a.917.917 0 0 1-.917.917H13.75v-5.5h-5.5v5.5H3.667a.917.917 0 0 1-.917-.917V9.625Z" stroke="currentColor" stroke-width="1.604" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span>Home</span>
+    </div>
+    <div class:list={['tab', active === 'analytics' && 'on']}>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2.75 19.25h16.5M5.5 15.583V11M11 15.583V5.5m5.5 10.083V8.25" stroke="currentColor" stroke-width="1.604" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span>Analytics</span>
+    </div>
+    <div class="add">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </div>
+    <div class:list={['tab', active === 'calendar' && 'on']}>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5.042 4.584h11.916c1.266 0 2.292 1.026 2.292 2.292v10.083a2.292 2.292 0 0 1-2.292 2.292H5.042A2.292 2.292 0 0 1 2.75 16.959V6.876c0-1.266 1.026-2.292 2.292-2.292Z" stroke="currentColor" stroke-width="1.604" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.333 2.75v3.667M14.667 2.75v3.667M2.75 9.167h16.5" stroke="currentColor" stroke-width="1.604" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span>Calendar</span>
+    </div>
+    <div class="tab">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3.667 19.25v-6.417m0-3.666V2.75M11 19.25V11m0-3.667V2.75m7.333 16.5v-4.583m0-3.667V2.75M.917 12.833h5.5m1.833-5.5h5.5m1.833 7.334h5.5" stroke="currentColor" stroke-width="1.604" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span>Settings</span>
+    </div>
+  </div>
+  <span class="av3-hi"></span>
+</div>

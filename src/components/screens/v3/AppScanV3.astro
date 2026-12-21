@@ -1,0 +1,218 @@
+---
+/**
+ * Figma "App / Scan results v2 · Light" (2420:10001; instance 2443:24525).
+ * Dark = Dark variable mode (2443:24531).
+ */
+import './app-v3.css';
+import V3StatusBar from './V3StatusBar.astro';
+import V3SubRow from './V3SubRow.astro';
+---
+
+<div class="av3 scan" aria-hidden="true">
+  <V3StatusBar />
+
+  <nav class="nav">
+    <span class="av3-ibtn close"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.458" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+    <p class="nt">Scan results</p>
+  </nav>
+
+  <div class="content">
+    <div class="reveal">
+      <div class="title">
+        <p class="av3-h1">8 subscriptions found</p>
+        <p class="src">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 8A6 6 0 1 1 2 8a6 6 0 0 1 12 0Z" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" /><path d="m5.333 8.333 1.8 1.8 3.533-3.6" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span>312 receipts in Gmail · last 12 months</span>
+        </p>
+      </div>
+      <div class="av3-card summary">
+        <div class="sr"><span>Active · 5</span><b>$56.96</b></div>
+        <div class="sr z"><span>Look unused · 3</span><b>$29.98</b></div>
+        <span class="line"></span>
+        <div class="tot"><span>Total a month</span><p class="av3-price"><b>$86</b><i>.94</i></p></div>
+      </div>
+    </div>
+
+    <section class="grp">
+      <div class="av3-sec"><h3>Look unused</h3><span>3 of 3 selected</span></div>
+      <div class="av3-wrap">
+        <div class="av3-card av3-list">
+          <V3SubRow brand="headspace" name="Headspace" note="Last receipt Oct 30" price="$12.99" check />
+          <V3SubRow brand="midjourney" name="Midjourney" note="Last receipt Nov 21" price="$10.00" check />
+          <V3SubRow brand="duolingo" name="Duolingo" note="Last receipt Nov 18" price="$6.99" check divider={false} />
+        </div>
+      </div>
+    </section>
+
+    <section class="grp">
+      <div class="av3-sec"><h3>Active</h3><span>5 of 5 selected</span></div>
+      <div class="av3-wrap">
+        <div class="av3-card av3-list">
+          <V3SubRow brand="netflix" name="Netflix" note="Last receipt Oct 28" price="$15.49" check />
+          <V3SubRow brand="youtube" name="YouTube Premium" note="Last receipt Nov 3" price="$13.99" check />
+          <V3SubRow brand="disney-plus" name="Disney+" note="Last receipt Nov 9" price="$13.50" check />
+          <V3SubRow brand="spotify" name="Spotify" note="Last receipt Nov 1" price="$10.99" check />
+          <V3SubRow brand="icloud" name="iCloud+" note="Last receipt Nov 14" price="$2.99" check divider={false} />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="panel">
+    <div class="actions">
+      <p class="hint">Amounts can be off. Tap any item to fix it.</p>
+      <div class="av3-cta">Add 8 subscriptions</div>
+    </div>
+    <span class="av3-hi"></span>
+  </div>
+</div>
+
+<style>
+  .nav {
+    position: absolute;
+    left: 0;
+    top: 54px;
+    width: 393px;
+    height: 52px;
+  }
+  .close {
+    position: absolute;
+    left: 20px;
+    top: 6px;
+  }
+  .nt {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 15px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: -0.01em;
+  }
+  .content {
+    position: absolute;
+    left: 0;
+    top: 106px;
+    width: 393px;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .reveal {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .src {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--success);
+  }
+  .src span {
+    font-size: 14px;
+    line-height: 18px;
+    color: var(--ink3);
+    white-space: nowrap;
+  }
+  .summary {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.01em;
+  }
+  .sr span {
+    color: var(--ink2);
+  }
+  .sr b {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sr.z b {
+    color: var(--zombie);
+  }
+  .line {
+    display: block;
+    height: 1px;
+    background: var(--ink-7);
+  }
+  .tot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    white-space: nowrap;
+  }
+  .tot span {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.01em;
+  }
+  .tot .av3-price {
+    line-height: 28px;
+    letter-spacing: -0.025em;
+  }
+  .tot b {
+    font-size: 24px;
+  }
+  .tot i {
+    font-size: 16px;
+  }
+  .grp {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .panel {
+    position: absolute;
+    left: 0;
+    top: 702px;
+    width: 393px;
+    height: 150px;
+    background: var(--surface-96);
+    box-shadow: inset 0 1px 0 var(--ink-7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .actions {
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 393px;
+    padding: 16px 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .actions .av3-cta {
+    align-self: stretch;
+  }
+  .hint {
+    font-size: 13px;
+    line-height: 16px;
+    color: var(--ink3);
+    white-space: nowrap;
+  }
+  .panel .av3-hi {
+    top: 136px;
+  }
+</style>
