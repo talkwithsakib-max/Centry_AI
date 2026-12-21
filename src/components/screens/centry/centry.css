@@ -1,0 +1,299 @@
+/*
+ * Centry app screens (Figma file 9ZWyz6ZxFwfeE9qDYeOoG6, 2026-11-17) — shared tokens.
+ * Used by every screen in this folder: App / Home, Insights, Subscriptions (+ canceled).
+ *
+ * Screens are authored at Figma size (393 × 852) and scaled into the IPhone slot
+ * (281.053 × 609.305) by AppScreen.astro, so every px below is a Figma px.
+ * Light by default; dark follows the site toggle (<html data-theme="dark">).
+ * Everything is scoped under .ca so nothing leaks into the page.
+ */
+@import '@fontsource-variable/inter';
+
+.ca {
+  /* surfaces + text */
+  --ca-bg: #f2f2ef;
+  --ca-surface: #ffffff;
+  --ca-text: #141414;
+  --ca-text-2: #6b6b6b;
+  --ca-track: #ececea; /* empty bars / chart bars */
+  --ca-track-lip: #d9d9d5;
+  --ca-avatar: #e6e6e2;
+  --ca-avatar-line: rgba(0, 0, 0, 0.06);
+
+  /* indigo (brand) + shades */
+  --ca-indigo: #2f7bff;
+  --ca-indigo-2: #2f7bff;
+  --ca-indigo-3: #5aaeff;
+  --ca-indigo-4: #7dd8ff;
+  --ca-indigo-5: #cbe2ff; /* dark: #d3e6ff */
+  --ca-indigo-lip: rgba(31, 99, 224, 0.6);
+  --ca-chart: #2f7bff; /* chart line on surface (dark: #5aaeff) */
+
+  /* semantic */
+  --ca-mint: #34d399;
+  --ca-mint-text: #0f8a5f;
+  --ca-mint-tint: rgba(52, 211, 153, 0.16);
+  --ca-coral: #ff6b5a;
+  --ca-coral-text: #e2503f;
+
+  /* button (light: black, dark: white) — 3–4px lip as inset shadow */
+  --ca-btn-bg: #141414;
+  --ca-btn-text: #ffffff;
+  --ca-btn-lip: #000000;
+  --ca-btn-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+  /* card chrome: light = soft drop + 2px bottom lip, dark = 1px top highlight */
+  --ca-card-lip: inset 0 -2px 0 #e2e2de;
+  --ca-card-drop: 0 4px 14px rgba(0, 0, 0, 0.06);
+  --ca-chip-drop: 0 4px 14px rgba(0, 0, 0, 0.06);
+  --ca-tabs-drop: 0 10px 24px rgba(0, 0, 0, 0.1), 0 4px 14px rgba(0, 0, 0, 0.06);
+  --ca-panel-drop: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --ca-hero-drop: 0 10px 28px rgba(47, 123, 255, 0.35), 0 20px 36px rgba(0, 0, 0, 0.18);
+
+  --ca-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  /* Instrument Serif removed (Nov 2026): the highlight word uses the heading font, upright */
+  --ca-serif: 'Plus Jakarta Sans', 'Inter Variable', 'Inter', system-ui, sans-serif;
+}
+
+:root[data-theme='dark'] .ca {
+  --ca-bg: #141414;
+  --ca-surface: #1e1e1e;
+  --ca-text: #ffffff;
+  --ca-text-2: #8c8c8c;
+  --ca-track: #2a2a2a;
+  --ca-track-lip: #0d0d0d;
+  --ca-avatar: #2a2a2a;
+  --ca-avatar-line: rgba(255, 255, 255, 0.12);
+  --ca-chart: #5aaeff;
+  --ca-indigo-5: #d3e6ff;
+
+  --ca-mint-text: #34d399;
+  --ca-mint-tint: rgba(52, 211, 153, 0.14);
+  --ca-coral-text: #ff6b5a;
+
+  --ca-btn-bg: #ffffff;
+  --ca-btn-text: #141414;
+  --ca-btn-lip: #cfcfcf;
+
+  --ca-card-lip: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --ca-card-drop: 0 0 0 transparent;
+  --ca-chip-drop: 0 0 0 transparent;
+  --ca-tabs-drop: 0 10px 24px rgba(0, 0, 0, 0.5);
+  --ca-panel-drop: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --ca-hero-drop: 0 10px 28px rgba(47, 123, 255, 0.35), 0 20px 36px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- frame ---------- */
+.ca {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 393px;
+  height: 852px;
+  overflow: hidden;
+  transform: scale(calc(281.053 / 393));
+  transform-origin: 0 0;
+  background: var(--ca-bg);
+  color: var(--ca-text);
+  font-family: var(--ca-sans);
+  font-weight: 500;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.ca *) {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* ---------- shared atoms ---------- */
+/* highlight word ("this *month*") — no serif italic since Nov 2026 */
+.ca .serif {
+  font-family: var(--ca-serif);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ca .t2 {
+  color: var(--ca-text-2);
+}
+/* surface card (lip in light, top highlight in dark) */
+.ca .card {
+  background: var(--ca-surface);
+  box-shadow: var(--ca-card-lip), var(--ca-card-drop);
+}
+/* primary button: black (light) / white (dark), 3px lip */
+.ca .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 12px 12px 14px;
+  border-radius: 12px;
+  background: var(--ca-btn-bg);
+  color: var(--ca-btn-text);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.14px;
+  white-space: nowrap;
+  box-shadow: inset 0 -3px 0 var(--ca-btn-lip), var(--ca-btn-shadow);
+}
+.ca .btn svg {
+  width: 12px;
+  height: 12px;
+}
+/* live dot (Gmail synced, saved) */
+.ca .dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ca-mint);
+  box-shadow: 0 0 6px rgba(52, 211, 153, 0.7);
+}
+
+/* fixed bottom CTA / input (e.g. "Review 3 zombies", Ask input): sits above the
+   tab-bar scrim (scrim z1, tab bar z2) */
+.ca .ca-float {
+  position: absolute;
+  z-index: 3;
+}
+
+/* ---------- status bar + home indicator ---------- */
+.ca .ca-time {
+  position: absolute;
+  left: 44px;
+  top: 17px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.ca .ca-status {
+  position: absolute;
+  left: 293px;
+  top: 19px;
+  width: 72px;
+  height: 13px;
+}
+.ca .ca-home {
+  position: absolute;
+  z-index: 2;
+  left: 129.5px;
+  top: 839px;
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ca-text);
+}
+
+/* ---------- shared pieces used on several screens ---------- */
+.ca .avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 19px;
+  background: var(--ca-avatar);
+  border: 1px solid var(--ca-avatar-line);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.26px;
+  box-shadow: var(--ca-chip-drop);
+}
+:root[data-theme='dark'] .ca .avatar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+/* lipped pill for a selected segment / tab (button tokens) */
+.ca .on-pill {
+  background: var(--ca-btn-bg);
+  color: var(--ca-btn-text);
+  box-shadow: inset 0 -3px 0 var(--ca-btn-lip);
+}
+/* big figure decimals ("$521.64") */
+.ca .dec {
+  color: color-mix(in srgb, var(--ca-text) 40%, transparent);
+}
+/* page title: "Your *insights*" */
+.ca .title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.84px;
+}
+.ca .title .serif {
+  font-size: 34px;
+}
+
+/* ---------- story: the Get-the-app phone (SubscriptionsScreen story) ----------
+   Both states render: .s0 = before (9 subs, zombies), .s1 = after (canceled).
+   Same keyframe names + 3.6s clock as the old Screen2Subscriptions story, so
+   scripts/attract.ts (ONCE list) holds them on frame 0 and plays them together
+   when the section's tiles come on screen. No .fx (reduced motion) → static after. */
+.ca[data-story] .sw {
+  display: inline-grid;
+}
+.ca[data-story] .sw > * {
+  grid-area: 1 / 1;
+}
+.ca[data-story] .s0 {
+  opacity: 0;
+}
+.ca[data-story] .strike {
+  position: relative;
+}
+.ca[data-story] .strike::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: 52%;
+  height: 1.5px;
+  background: currentColor;
+}
+.fx .ca[data-story] .s0 {
+  opacity: 1;
+}
+.fx .ca[data-story] .s1 {
+  opacity: 0;
+}
+.fx .ca[data-story] .strike::after {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.fx .cta.is-in .ca[data-story] .s0 {
+  animation: story-out 3.6s both;
+}
+.fx .cta.is-in .ca[data-story] .s1 {
+  animation: story-in 3.6s both;
+}
+.fx .cta.is-in .ca[data-story] .strike::after {
+  animation: story-strike 3.6s both;
+}
+/* radar: tiles pop on one by one as they land in the phone (≈24–36%); zombies light
+   up, then grey out as the cancelled tiles drop (≈46–60%) */
+.fx .cta.is-in .ca[data-story] .blip {
+  animation: story-blip 3.6s calc(var(--i) * 0.07s) both;
+}
+.fx .cta.is-in .ca[data-story] .s0.blipz {
+  animation: story-blip-z 3.6s calc(var(--i) * 0.07s) both;
+}
+@keyframes story-blip {
+  0%, 24% { opacity: 0; scale: 0.3; }
+  31% { opacity: 1; scale: 1.25; }
+  36%, 100% { opacity: 1; scale: 1; }
+}
+@keyframes story-blip-z {
+  0%, 24% { opacity: 0; scale: 0.3; filter: none; }
+  31% { opacity: 1; scale: 1.25; filter: none; }
+  36%, 46% { opacity: 1; scale: 1; filter: none; }
+  60%, 100% { opacity: 0.3; scale: 0.85; filter: grayscale(1); box-shadow: none; }
+}
+@keyframes story-out {
+  0%, 50% { opacity: 1; translate: 0 0; }
+  58%, 100% { opacity: 0; translate: 0 -3px; }
+}
+@keyframes story-in {
+  0%, 54% { opacity: 0; translate: 0 3px; }
+  64%, 100% { opacity: 1; translate: 0 0; }
+}
+@keyframes story-strike {
+  0%, 50% { transform: scaleX(0); }
+  62%, 100% { transform: scaleX(1); }
+}

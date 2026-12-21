@@ -1,0 +1,364 @@
+---
+/**
+ * Figma "App / Insights" (Dark 1022:1213 · Light 1022:1376) — App preview tab 01.
+ * 6M range: monthly bars vs the 6-mo average, Nov highlighted; spend by category.
+ */
+import AppScreen from './AppScreen.astro';
+import TabBar from './TabBar.astro';
+import SubTile from '../../brand/SubTile.astro';
+import type { Brand } from '../../brand/brands';
+
+const ranges = ['1M', '3M', '6M', '1Y'];
+/* bar heights (Figma px), bottoms all at y146 in the card */
+const bars = [
+  { m: 'Jun', h: 81.9 },
+  { m: 'Jul', h: 84 },
+  { m: 'Aug', h: 75.6 },
+  { m: 'Sep', h: 69.3 },
+  { m: 'Oct', h: 63 },
+  { m: 'Nov', h: 90.3, now: true },
+];
+const cats: { b: Brand; n: string; s: string; v: string; p: string; more?: number; dot: string }[] = [
+  { b: 'netflix', n: 'Streaming', s: '3 subscriptions', v: '$242.82', p: '47%', more: 2, dot: 'var(--ca-indigo)' },
+  { b: 'headspace', n: 'Wellness', s: 'Headspace', v: '$77.94', p: '15%', dot: 'var(--ca-indigo-3)' },
+  { b: 'spotify', n: 'Music', s: 'Spotify', v: '$59.94', p: '11%', dot: 'var(--ca-indigo-4)' },
+  { b: 'duolingo', n: 'Learning', s: 'Duolingo', v: '$41.94', p: '8%', dot: 'var(--ca-indigo-5)' },
+];
+const split = [146, 46, 34, 26];
+---
+
+<AppScreen class="insights">
+  <header class="head">
+    <p class="title">Your <span class="serif">insights</span></p>
+    <span class="avatar">SI</span>
+  </header>
+
+  <div class="range card">
+    {ranges.map((r) => <span class:list={['seg', r === '6M' && 'on-pill']}>{r}</span>)}
+  </div>
+
+  <div class="sum">
+    <span class="sum-l">
+      <span class="t2">Spent · Jun – Nov 2026</span>
+      <b>$521<span class="dec">.64</span></b>
+    </span>
+    <span class="sum-r">
+      <span class="delta">
+        <svg viewBox="0 0 10 10" fill="none"><path d="M5 1.667v6.666M7.917 5.417 5 8.333 2.083 5.417" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        8%
+      </span>
+      <span class="t2">vs prev. 6 mo</span>
+    </span>
+  </div>
+
+  <div class="chart card">
+    <p class="c-k">Per <span class="serif">month</span></p>
+    <p class="c-avg t2">- - 6-mo average</p>
+    <svg class="avg" viewBox="0 0 313 1" fill="none"><line y1=".5" x2="313" y2=".5" style="stroke:var(--ca-text-2)" stroke-opacity=".6" stroke-dasharray="3 4" /></svg>
+    {
+      bars.map((b, i) => {
+        const x = 16 + i * 55.8;
+        return (
+          <>
+            <span class:list={['bar', b.now && 'now']} style={`left:${x}px;top:${146 - b.h}px;height:${b.h}px`} />
+            <span class:list={['m', b.now ? 'now' : 't2']} style={`left:${x}px`}>{b.m}</span>
+          </>
+        );
+      })
+    }
+    <span class="tip">$86.94</span>
+  </div>
+
+  <p class="cat-head">
+    <span class="cat-k">By <span class="serif">category</span></span>
+    <span class="see">See all</span>
+  </p>
+  <div class="cats card" data-rows>
+    <p class="split">
+      {split.map((w, i) => <i style={`width:${w}px;background:${cats[i].dot}`} />)}
+      <i class="rest" />
+    </p>
+    {
+      cats.map((c) => (
+        <div class="row">
+          <span class="ic">
+            <SubTile brand={c.b} size={40} />
+            {c.more && <span class="more">+{c.more}</span>}
+          </span>
+          <span class="r-t">
+            <span class="r-n">
+              <i style={`background:${c.dot}`} />
+              {c.n}
+            </span>
+            <span class="r-s t2">{c.s}</span>
+          </span>
+          <span class="r-v">
+            <b>{c.v}</b>
+            <span class="t2">{c.p}</span>
+          </span>
+        </div>
+      ))
+    }
+  </div>
+
+  <TabBar active="insights" />
+</AppScreen>
+
+<style>
+  .head {
+    position: absolute;
+    left: 24px;
+    top: 62px;
+    width: 345px;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* 1M · 3M · 6M · 1Y */
+  .range {
+    position: absolute;
+    left: 24px;
+    top: 114px;
+    width: 345px;
+    height: 44px;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 16px;
+  }
+  .seg {
+    flex: 1 0 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .seg:not(.on-pill) {
+    color: var(--ca-text-2);
+  }
+  .seg.on-pill {
+    padding-bottom: 3px;
+  }
+
+  /* summary */
+  .sum {
+    position: absolute;
+    left: 24px;
+    top: 176px;
+    width: 345px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .sum-l {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+  }
+  .sum-l b {
+    font-size: 46px;
+    line-height: 52px;
+    font-weight: 700;
+    letter-spacing: -1.84px;
+  }
+  .sum-r {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-end;
+    padding-bottom: 8px;
+    font-size: 11px;
+  }
+  .delta {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--ca-mint-tint);
+    color: var(--ca-mint-text);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .delta svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* per-month chart */
+  .chart {
+    position: absolute;
+    left: 24px;
+    top: 262px;
+    width: 345px;
+    height: 176px;
+    border-radius: 24px;
+  }
+  .chart > * {
+    position: absolute;
+  }
+  .c-k {
+    left: 16px;
+    top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.14px;
+  }
+  .c-k .serif {
+    font-size: 18px;
+  }
+  .c-avg {
+    left: 239px;
+    top: 18px;
+    font-size: 11px;
+  }
+  .avg {
+    left: 16px;
+    top: 70.5px;
+    width: 313px;
+    height: 1px;
+  }
+  .bar {
+    width: 34px;
+    border-radius: 10px;
+    background: var(--ca-track);
+    box-shadow: inset 0 -2px 0 var(--ca-track-lip);
+  }
+  .bar.now {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 60%),
+      var(--ca-indigo);
+    box-shadow:
+      inset 0 -3px 0 rgba(31, 99, 224, 0.7),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
+      0 6px 16px rgba(47, 123, 255, 0.5);
+  }
+  .m {
+    top: 154px;
+    width: 34px;
+    text-align: center;
+    font-size: 11px;
+  }
+  .m.now {
+    font-weight: 700;
+  }
+  .tip {
+    left: 283px;
+    top: 31.7px;
+    padding: 3px 7px;
+    border-radius: 8px;
+    background: var(--ca-btn-bg);
+    color: var(--ca-btn-text);
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  /* by category */
+  .cat-head {
+    position: absolute;
+    left: 24px;
+    top: 454px;
+    width: 345px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .cat-k {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.36px;
+  }
+  .cat-k .serif {
+    font-size: 22px;
+  }
+  .see {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .cats {
+    position: absolute;
+    left: 24px;
+    top: 493px;
+    width: 345px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 24px;
+  }
+  .split {
+    display: flex;
+    gap: 4px;
+  }
+  .split i {
+    height: 8px;
+    border-radius: 4px;
+  }
+  .split .rest {
+    flex: 1;
+    background: var(--ca-track);
+  }
+  .row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .ic {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    flex: none;
+  }
+  .more {
+    position: absolute;
+    left: 22px;
+    top: 28px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    border: 2px solid var(--ca-surface);
+    background: var(--ca-btn-bg);
+    color: var(--ca-btn-text);
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .r-t {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .r-n {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.15px;
+  }
+  .r-n i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  .r-s {
+    font-size: 12px;
+  }
+  .r-v {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    align-items: flex-end;
+    font-size: 12px;
+  }
+  .r-v b {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+</style>

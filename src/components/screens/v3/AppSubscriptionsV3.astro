@@ -1,0 +1,140 @@
+---
+/**
+ * Figma "App / Subscriptions v2 · Light" (2419:9826; instance 2443:24522).
+ * Dark = Dark variable mode (2443:24529).
+ */
+import './app-v3.css';
+import V3StatusBar from './V3StatusBar.astro';
+import V3TabBar from './V3TabBar.astro';
+import V3SubRow from './V3SubRow.astro';
+---
+
+<div class="av3 subs" aria-hidden="true">
+  <V3StatusBar />
+
+  <nav class="nav">
+    <span class="av3-ibtn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="m12.5 15-5-5 5-5" stroke="currentColor" stroke-width="1.458" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+    <span class="av3-ibtn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M15 9.167a5.833 5.833 0 1 1-11.667 0 5.833 5.833 0 0 1 11.667 0ZM16.667 16.667 13.75 13.75" stroke="currentColor" stroke-width="1.458" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+  </nav>
+
+  <div class="content">
+    <div class="top">
+      <div class="title">
+        <p class="av3-h1">Subscriptions</p>
+        <p class="meta">8 subscriptions · $86.94 a month</p>
+      </div>
+      <div class="filters">
+        <span class="f on">All <i>8</i></span>
+        <span class="f">Zombie <i>3</i></span>
+        <span class="f">Active <i>5</i></span>
+      </div>
+    </div>
+
+    <section class="grp">
+      <div class="av3-sec"><h3>Zombies</h3><span class="zt">$359.76 a year</span></div>
+      <div class="av3-wrap">
+        <div class="av3-card av3-list">
+          <V3SubRow brand="headspace" name="Headspace" note="Not used for 91 days" zombie price="$12.99" />
+          <V3SubRow brand="duolingo" name="Duolingo" note="Not used for 62 days" zombie price="$6.99" />
+          <V3SubRow brand="midjourney" name="Midjourney" note="Not used for 47 days" zombie price="$10.00" divider={false} />
+        </div>
+      </div>
+    </section>
+
+    <section class="grp">
+      <div class="av3-sec"><h3>Active</h3><span>$683.52 a year</span></div>
+      <div class="av3-wrap">
+        <div class="av3-card av3-list">
+          <V3SubRow brand="netflix" name="Netflix" note="Renews Sat, Nov 28" price="$15.49" />
+          <V3SubRow brand="spotify" name="Spotify" note="Renews Tue, Dec 1" price="$10.99" />
+          <V3SubRow brand="youtube" name="YouTube Premium" note="Renews Thu, Dec 3" price="$13.99" />
+          <V3SubRow brand="disney-plus" name="Disney+" note="Renews Wed, Dec 9" price="$13.50" />
+          <V3SubRow brand="icloud" name="iCloud+" note="Renews Mon, Dec 14" price="$2.99" divider={false} />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <V3TabBar active="home" />
+</div>
+
+<style>
+  .nav {
+    position: absolute;
+    left: 0;
+    top: 54px;
+    width: 393px;
+    height: 52px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .content {
+    position: absolute;
+    left: 0;
+    top: 106px;
+    width: 393px;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .top {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    white-space: nowrap;
+  }
+  .title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .meta {
+    font-size: 15px;
+    line-height: 20px;
+    color: var(--ink3);
+  }
+  .filters {
+    display: flex;
+    gap: 8px;
+    padding: 4px 0;
+  }
+  .f {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--ink-12);
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: -0.01em;
+  }
+  .f i {
+    font-style: normal;
+    color: var(--ink3);
+  }
+  .f.on {
+    background: var(--ink);
+    box-shadow: none;
+    color: var(--ink-inverse);
+  }
+  .f.on i {
+    color: inherit;
+    opacity: 0.6;
+  }
+  .grp {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .zt {
+    color: var(--zombie) !important;
+  }
+</style>

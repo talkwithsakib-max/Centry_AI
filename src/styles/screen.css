@@ -62,7 +62,7 @@
 }
 .scr .hair {
   height: 0.393px;
-  background: rgba(11, 16, 32, 0.14);
+  background: rgba(10, 10, 12, 0.14);
 }
 .scr .round-btn {
   width: 28.32px;
@@ -77,7 +77,7 @@
 .scr .seg {
   height: 26.746px;
   border-radius: 7.867px;
-  background: rgba(107, 115, 145, 0.12);
+  background: rgba(110, 113, 123, 0.12);
 }
 .scr .seg > * {
   position: absolute;

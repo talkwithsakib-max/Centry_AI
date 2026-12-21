@@ -16,16 +16,16 @@ import SubTile from '../components/brand/SubTile.astro';
 import PriceTag from '../components/brand/PriceTag.astro';
 import CancelBadge from '../components/brand/CancelBadge.astro';
 import IPhone from '../components/devices/IPhone.astro';
-import Screen2Subscriptions from '../components/screens/Screen2Subscriptions.astro';
+import SubscriptionsScreen from '../components/screens/centry/SubscriptionsScreen.astro';
 import field from '../assets/textures/cta-field.webp';
 import type { Brand } from '../components/brand/brands';
 
 // Figma x/y = top-left of the rotated node; rotation about that corner (CSS = −Figma).
 type Trail = { x: number; y: number; w: number; h: number; r: number; blur: number; rgb: string };
 type Side = { b: Brand; x: number; y: number; s: number; r: number; trail: Trail; tag?: { p: string; x: number; y: number; r: number }; hide?: 't' | 'm' };
-const MINT = '139,131,255'; // trails behind the cancelled tiles: brand light, so they blend with the indigo rays (2026-11-14)
+const MINT = '90,174,255'; // trails behind the cancelled tiles: brand light, so they blend with the indigo rays (2026-11-14)
 const WHITE = '255,255,255';
-const BLUE = '139,131,255'; // brand light (sky blue removed)
+const BLUE = '90,174,255'; // brand light (sky blue removed)
 const sides: Side[] = [
   { b: 'netflix', x: 144.6, y: 125.1, s: 112, r: 10, trail: { x: 186.5, y: 212.1, w: 235.2, h: 44.8, r: -170.9, blur: 13, rgb: MINT }, hide: 't' },
   { b: 'duolingo', x: 374.8, y: 216, s: 80, r: -8, trail: { x: 418.7, y: 265.9, w: 168, h: 32, r: -175.3, blur: 10, rgb: WHITE }, tag: { p: '-$6.99', x: 392, y: 283, r: 6 } },
@@ -116,7 +116,7 @@ const drop = (x: number, y: number) => `--fx:${(PHONE.x - (PILE.x + x + 29)).toF
 
         <div class="phone">
           <IPhone finish="silver" width={290}>
-            <Screen2Subscriptions story />
+            <SubscriptionsScreen story />
           </IPhone>
         </div>
 
@@ -207,7 +207,7 @@ const drop = (x: number, y: number) => `--fx:${(PHONE.x - (PILE.x + x + 29)).toF
     mix-blend-mode: screen;
     /* bluer than --tex-indigo (196°), which reads mauve on dark */
     /* 60/30/10: calmer, less saturated rays (were saturate 5, opacity .85) */
-    filter: grayscale(1) sepia(1) saturate(2.2) hue-rotate(184deg) brightness(0.85) blur(0.4px);
+    filter: grayscale(1) sepia(1) saturate(2.2) hue-rotate(176deg) brightness(0.85) blur(0.4px);
     opacity: 0.6;
   }
   :global([data-theme='dark']) .field {

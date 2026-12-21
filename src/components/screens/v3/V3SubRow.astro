@@ -1,0 +1,109 @@
+---
+/**
+ * Figma "App / Sub row v3" (2419:9811) and "App / Scan row v2" (2420:9983, `check`):
+ * 40px Sub tile, name + note, price with 12px cents, optional selection check,
+ * divider inset 70px.
+ */
+import SubTile from '../../brand/SubTile.astro';
+import type { Brand } from '../../brand/brands';
+
+interface Props {
+  brand: Brand;
+  name: string;
+  note: string;
+  zombie?: boolean;
+  price: string;
+  check?: boolean;
+  divider?: boolean;
+  /** Figma: most rows carry the tile's unscaled 0 3 4 / 0 14 22 shadow; Netflix keeps the scaled one. */
+  scaledShadow?: boolean;
+}
+const { brand, name, note, zombie = false, price, check = false, divider = true, scaledShadow = brand === 'netflix' } = Astro.props;
+const [whole, cents] = price.split('.');
+---
+
+<div class="row">
+  <div class:list={['body', !scaledShadow && 'soft']}>
+    <SubTile brand={brand} size={40} />
+    <div class="txt">
+      <p class="n">{name}</p>
+      <p class:list={['s', zombie && 'z']}>{note}</p>
+    </div>
+    <span class="av3-price pr"><b>{whole}</b><i>.{cents}</i></span>
+    {
+      check && (
+        <span class="chk">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m4 8.333 2.667 2.667L12 5.666" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </span>
+      )
+    }
+  </div>
+  {divider && <span class="div" />}
+</div>
+
+<style>
+  .body {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+  }
+  .body :global(.tile) {
+    box-shadow:
+      0 1.2px 1.6px #0000001a,
+      0 5.6px 8.8px #0d0d1a3d;
+  }
+  .body.soft :global(.tile) {
+    box-shadow:
+      0 3px 4px #0000001a,
+      0 14px 22px #0d0d1a3d;
+  }
+  .txt {
+    flex: 1 0 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    white-space: nowrap;
+  }
+  .n {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .s {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink3);
+  }
+  .s.z {
+    color: var(--zombie);
+  }
+  .pr {
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .pr i {
+    font-size: 12px;
+  }
+  .chk {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--action);
+  }
+  .div {
+    display: block;
+    height: 1px;
+    margin-left: 70px;
+    background: var(--ink-7);
+  }
+</style>

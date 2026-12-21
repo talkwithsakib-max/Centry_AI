@@ -34,7 +34,7 @@ const cats = [
   { k: 'k3', v: 23.49 },
 ];
 const next: { b: Brand; bg?: string; n: string; d: string; p: string; soon?: boolean }[] = [
-  { b: 'hbo-max', bg: '#5a17d6', n: 'HBO Max', d: 'Fri, Nov 27', p: '$15.99', soon: true },
+  { b: 'hbo-max', bg: '#1f63e0', n: 'HBO Max', d: 'Fri, Nov 27', p: '$15.99', soon: true },
   { b: 'netflix', n: 'Netflix', d: 'Sat, Dec 5', p: '$15.49' },
   { b: 'prime-video', n: 'Prime Video', d: 'Tue, Dec 8', p: '$8.99' },
 ];
@@ -67,8 +67,8 @@ const next: { b: Brand; bg?: string; n: string; d: string; p: string; soon?: boo
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="h7-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#675df9" stop-opacity="0.32" />
-              <stop offset="1" stop-color="#675df9" stop-opacity="0" />
+              <stop offset="0" stop-color="#2f7bff" stop-opacity="0.32" />
+              <stop offset="1" stop-color="#2f7bff" stop-opacity="0" />
             </linearGradient>
           </defs>
           <line x1="0" y1="0.5" x2={W} y2="0.5" class="budget" />
@@ -279,14 +279,14 @@ const next: { b: Brand; bg?: string; n: string; d: string; p: string; soon?: boo
   }
 
   .home7 {
-    --k1: #3d32c4;
-    --k2: #6a60f5;
-    --k3: #9d97fb;
+    --k1: #1f63e0;
+    --k2: #2f7bff;
+    --k3: #5aaeff;
   }
   :global([data-theme='dark']) .home7 {
-    --k1: #5a4fee;
-    --k2: #8279ff;
-    --k3: #aea8ff;
+    --k1: #2f7bff;
+    --k2: #2f7bff;
+    --k3: #7dd8ff;
   }
   .brand {
     display: flex;

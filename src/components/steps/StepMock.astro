@@ -1,8 +1,8 @@
 ---
 /** The white mock card inside each How-it-works visual (Figma "Mock"). */
 import SubTile from '../brand/SubTile.astro';
-import gmail from '../../assets/icons/gmail.svg?url';
-import icloud from '../../assets/icons/icloud.svg?url';
+import gmail from '../../assets/icons/gmail-color.svg?url';
+import icloud from '../../assets/icons/cloud-mail-color.svg?url';
 import lock from '../../assets/icons/lock.svg?url';
 import arrow from '../../assets/icons/arrow-up-right-sm.svg?url';
 
@@ -17,17 +17,20 @@ const { step } = Astro.props;
     step === 1 && (
       <>
         <p class="m-title">Connect your inbox</p>
-        <div class="provider" style="top:48px">
-          <span class="p-icon"><img src={gmail} alt="" /></span>
+        <div class="provider gmail" style="top:48px">
+          <span class="p-icon"><img src={gmail} alt="" width="19" height="14" /></span>
           <span class="p-name">Gmail</span>
-          <span class="p-meta">you@gmail.com</span>
-          <span class="pill ok">✓ Connected</span>
+          <span class="p-meta m-off" aria-hidden="true">Not connected</span>
+          <span class="p-meta m-on">you@gmail.com</span>
+          <span class="pill primary p-connect" aria-hidden="true">Connect</span>
+          <span class="p-spin" aria-hidden="true"></span>
+          <span class="pill ok p-ok">✓ Connected</span>
         </div>
         <div class="provider" style="top:108px">
-          <span class="p-icon"><img src={icloud} alt="" /></span>
+          <span class="p-icon"><img src={icloud} alt="" width="20" height="16" /></span>
           <span class="p-name">iCloud Mail</span>
           <span class="p-meta">Not connected</span>
-          <span class="pill dark">Connect</span>
+          <span class="pill primary">Connect</span>
         </div>
         <p class="note">
           <img src={lock} alt="" width="12" height="14" />
@@ -39,11 +42,11 @@ const { step } = Astro.props;
   {
     step === 2 && (
       <>
-        <p class="m-title">9 subscriptions found</p>
+        <p class="m-title" data-count="8" data-format="{n} subscriptions found" data-at="0.45" data-for="1.1">8 subscriptions found</p>
         <span class="pill ok total"><span data-count="86.94" data-format="${int}.{dec}/mo" data-at="0.55" data-for="1.1">$86.94/mo</span></span>
         {[
-          { b: 'netflix', name: 'Netflix', meta: 'Renews Nov 5', price: '$15.49', top: 53 },
-          { b: 'spotify', name: 'Spotify', meta: 'Renews Nov 8', price: '$9.99', top: 101 },
+          { b: 'netflix', name: 'Netflix', meta: 'Renews Nov 28', price: '$15.49', top: 53 },
+          { b: 'spotify', name: 'Spotify', meta: 'Renews Dec 1', price: '$10.99', top: 101 },
           { b: 'headspace', name: 'Headspace', meta: 'Last used 91 days ago', price: '$12.99', top: 149, zombie: true },
         ].map((r, i) => (
           <>
@@ -69,7 +72,7 @@ const { step } = Astro.props;
         <span class="c-btn">
           Open cancel page <img src={arrow} alt="" width="13" height="13" />
         </span>
-        <p class="c-save">✓&nbsp;&nbsp;You’ll save <span data-count="155.88" data-format="${int}.{dec}" data-at="0.95" data-for="1.1">$155.88</span> a year</p>
+        <p class="c-save">✓&nbsp;&nbsp;You’ll save <span data-count="155.88" data-format="${int}.{dec}" data-at="1.6" data-for="1">$155.88</span> a year</p>
         <p class="c-keep">Keep subscription</p>
       </>
     )
@@ -83,9 +86,11 @@ const { step } = Astro.props;
     top: 117px;
     width: 380px;
     height: 200px;
-    border-radius: 20px;
-    background: var(--color-surface);
-    box-shadow: var(--elevation-medium);
+    border-radius: 16px;
+    background: var(--mock-bg, #ffffff);
+    box-shadow:
+      inset 0 0 0 1px var(--mock-line, rgb(0 0 0 / 0.09)),
+      var(--mock-shadow, 0 6px 8px rgb(15 18 26 / 0.07), 0 1px 1px rgb(15 18 26 / 0.07));
     white-space: nowrap;
     color: var(--color-ink);
   }
@@ -101,7 +106,8 @@ const { step } = Astro.props;
     top: 16px;
     font-size: 15px;
     font-weight: var(--fw-semibold);
-    letter-spacing: -0.2px;
+    line-height: 18px;
+    letter-spacing: -0.01em;
   }
   .pill {
     display: inline-flex;
@@ -111,21 +117,29 @@ const { step } = Astro.props;
     font-weight: var(--fw-semibold);
   }
   .pill.ok {
-    padding: 4px 10px;
-    background: var(--color-success-soft);
-    color: var(--color-success-text);
+    padding: 4px 9px 5px;
+    line-height: 14px;
+    border-radius: 12px;
+    background: var(--mock-ok-bg, rgb(16 185 129 / 0.12));
+    box-shadow: var(--mock-ok-inset, inset 0 4px 16px 8px rgb(12 153 109 / 0.08));
+    color: var(--mock-ok-ink, #059669);
   }
-  .pill.dark {
-    padding: 5px 12px;
-    background: var(--color-ink);
-    color: var(--color-page);
+  /* "Connect": Light = brand blue gradient, Dark = #F5F5F5 */
+  .pill.primary {
+    justify-content: center;
+    width: 73px;
+    padding: 5px 0 6px;
+    line-height: 14px;
+    border-radius: 13px;
+    background: var(--mock-cta-bg, linear-gradient(180deg, #5aaeff 0%, #2f7bff 100%));
+    color: var(--mock-cta-ink, #ffffff);
   }
   .provider {
     left: 16px;
     width: 348px;
     height: 52px;
     border-radius: 14px;
-    background: var(--color-fill-ios);
+    background: var(--mock-row, #f4f4f5);
   }
   .provider > * {
     position: absolute;
@@ -135,25 +149,29 @@ const { step } = Astro.props;
     top: 9px;
     width: 34px;
     height: 34px;
+    display: grid;
+    place-items: center;
     border-radius: 9px;
-    background: var(--color-surface-raised);
+    background: var(--mock-icon-bg, #ffffff);
+    box-shadow: inset 0 0 0 1px var(--mock-icon-line, rgb(0 0 0 / 0.06));
   }
   .p-icon img {
-    width: 34px;
-    height: 34px;
+    display: block;
   }
   .p-name {
     left: 52px;
     top: 9px;
     font-size: 14px;
     font-weight: var(--fw-semibold);
-    letter-spacing: -0.2px;
+    line-height: 17px;
+    letter-spacing: -0.01em;
   }
   .p-meta {
     left: 52px;
     top: 28px;
     font-size: 12px;
-    letter-spacing: -0.2px;
+    line-height: 14px;
+    letter-spacing: -0.01em;
     color: var(--color-ink-3);
   }
   .provider .pill {
@@ -257,7 +275,21 @@ const { step } = Astro.props;
     font-weight: var(--fw-medium);
     color: var(--color-ink-3);
   }
-  /* Dark (Figma): secondary mock text lifts to #9aa3be */
+  /* Dark (Figma 1113:6511): #080808 card, #141414 rows, top hairline, deep shadow */
+  :global([data-theme='dark']) .mock {
+    --mock-bg: #080808;
+    --mock-line: transparent;
+    --mock-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 14px 17px rgb(0 0 0 / 0.5), 0 1px 1.5px rgb(0 0 0 / 0.35);
+    --mock-row: #141414;
+    --mock-icon-bg: #080808;
+    --mock-icon-line: transparent;
+    --mock-ok-bg: rgb(52 211 153 / 0.14);
+    --mock-ok-inset: none;
+    --mock-ok-ink: #34d399;
+    --mock-cta-bg: #f5f5f5;
+    --mock-cta-ink: #080808;
+  }
+  /* Dark (Figma): secondary mock text lifts to #acafb9 */
   :global([data-theme='dark']) .p-meta,
   :global([data-theme='dark']) .note,
   :global([data-theme='dark']) .r-meta:not(.danger),
@@ -316,6 +348,140 @@ const { step } = Astro.props;
     }
     to {
       box-shadow: 0 0 0 0 rgb(var(--zombie-rgb) / 0);
+    }
+  }
+
+</style>
+
+<!-- story motion: own style block -->
+<style>
+  /* ---- Story motion (2026-12-15), on top of the top-to-bottom entrance above.
+     Step 1: "Connect" is pressed → spinner → "✓ Connected", the account appears,
+             then the read-only reassurance.
+     Step 2: the count runs to 8 while rows arrive → Headspace's "last used" turns
+             red → the Zombie 99 badge lands with a red glow.
+     Step 3: the cancel button is pressed → the saving appears and counts → "Keep".
+     The resting state (no motion / reduced motion) is the Figma design. ---- */
+  .m-off,
+  .p-connect,
+  .p-spin {
+    opacity: 0;
+  }
+  .p-spin {
+    right: 40px;
+    top: 19px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgb(47 123 255 / 0.22);
+    border-top-color: #2f7bff;
+  }
+  :global(.fx [data-reveal].is-in .step[data-open]) .provider > .pill.p-connect {
+    animation: st-connect 1.45s linear 0.55s both;
+  }
+  :global(.fx [data-reveal].is-in .step[data-open]) .provider > .p-spin {
+    animation:
+      st-blip 0.6s ease 1.95s both,
+      st-turn 0.7s linear 1.95s 1;
+  }
+  :global(.fx [data-reveal].is-in .step[data-open]) .provider > .pill.p-ok {
+    animation: mock-pop 0.55s cubic-bezier(0.34, 1.45, 0.64, 1) 2.5s backwards;
+  }
+  :global(.fx [data-reveal].is-in .step[data-open]) .provider > .m-off {
+    animation: st-hold-out 2.55s linear both;
+  }
+  :global(.fx [data-reveal].is-in .step[data-open]) .provider > .m-on {
+    animation: mock-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 2.55s backwards;
+  }
+  :global(.fx [data-reveal].is-in .step[data-open]) .mock.s1 > .note {
+    animation: mock-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 2.8s backwards;
+  }
+  :global(.fx [data-reveal].is-in .step[data-open]) .mock.s2 > .r-meta.danger {
+    animation:
+      mock-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(420ms + var(--row, 0) * 85ms) backwards,
+      st-redden 1.9s ease-out both;
+  }
+  :global(.fx [data-reveal].is-in .step[data-open]) .mock.s2 > .zombie {
+    animation:
+      mock-pop 0.55s cubic-bezier(0.34, 1.45, 0.64, 1) 1.85s backwards,
+      zombie-glow 2.2s ease-out 2.1s backwards;
+  }
+  :global(.fx [data-reveal].is-in .step[data-open]) .mock.s3 > .c-btn {
+    animation:
+      mock-pop 0.55s cubic-bezier(0.34, 1.45, 0.64, 1) calc(560ms + var(--row, 0) * 85ms) backwards,
+      st-press 0.38s ease-in-out 1.3s;
+  }
+  :global(.fx [data-reveal].is-in .step[data-open]) .mock.s3 > .c-save {
+    animation: mock-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.55s backwards;
+  }
+  :global(.fx [data-reveal].is-in .step[data-open]) .mock.s3 > .c-keep {
+    animation: mock-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.85s backwards;
+  }
+  /* Connect: pops in, waits, gets pressed, hands over to the spinner */
+  @keyframes st-connect {
+    0% {
+      opacity: 0;
+      scale: 0.6;
+    }
+    20% {
+      opacity: 1;
+      scale: 1;
+    }
+    58% {
+      scale: 1;
+    }
+    66% {
+      scale: 0.9;
+    }
+    74% {
+      opacity: 1;
+      scale: 1;
+    }
+    90%,
+    100% {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes st-blip {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    20%,
+    80% {
+      opacity: 1;
+    }
+  }
+  @keyframes st-turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes st-hold-out {
+    0%,
+    94% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes st-redden {
+    0%,
+    70% {
+      color: var(--color-ink-3);
+    }
+  }
+  @keyframes st-press {
+    45% {
+      scale: 0.96;
+      filter: brightness(1.08);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .p-spin {
+      animation: none !important;
     }
   }
 </style>

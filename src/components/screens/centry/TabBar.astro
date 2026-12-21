@@ -1,0 +1,184 @@
+---
+/**
+ * Tab bar (Centry app screens): Home · Subs · Calendar · Insights in a floating
+ * bar + the indigo "+" button. 34px above the screen bottom, 24px side insets,
+ * no borders anywhere. A scrim in the screen background fades the content out
+ * behind it; fixed bottom CTAs / inputs go above the scrim with .ca-float.
+ * Spec: user, 2026-11-17 (Part A).
+ */
+interface Props {
+  active: 'home' | 'subs' | 'calendar' | 'insights';
+}
+const { active } = Astro.props;
+const tabs = [
+  { id: 'home', label: 'Home' },
+  { id: 'subs', label: 'Subs' },
+  { id: 'calendar', label: 'Calendar' },
+  { id: 'insights', label: 'Insights' },
+] as const;
+---
+
+<span class="ca-scrim" aria-hidden="true"></span>
+<nav class="ca-tabbar">
+  <span class="tabs">
+    {
+      tabs.map((t) => (
+        <span class:list={['tab', t.id === active && 'on']}>
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            {t.id === 'home' && <path d="M3 8.5 9 3.5l6 5V15a1 1 0 0 1-1 1h-3v-4H7v4H4a1 1 0 0 1-1-1V8.5Z" />}
+            {t.id === 'subs' && (
+              <>
+                <rect x="3" y="5" width="12" height="10" rx="2.5" />
+                <path d="M5 2.8h8" />
+              </>
+            )}
+            {t.id === 'calendar' && (
+              <>
+                <rect x="2.8" y="3.8" width="12.4" height="11.4" rx="2.5" />
+                <path d="M2.8 7.5h12.4M6 2.3v3M12 2.3v3" />
+              </>
+            )}
+            {t.id === 'insights' && <path d="M4 15V9M9 15V4M14 15v-4" stroke-width="1.8" />}
+          </svg>
+          <span>{t.label}</span>
+        </span>
+      ))
+    }
+  </span>
+  <span class="add">
+    <svg viewBox="0 0 22 22" fill="none"><path d="M11 3.5v15M3.5 11h15" stroke="#fff" stroke-width="2.6" stroke-linecap="round" /></svg>
+  </span>
+</nav>
+
+<style>
+  /* light (default) — dark overrides below */
+  .ca-scrim,
+  .ca-tabbar {
+    --bar-bg: #ffffff;
+    --bar-shadow:
+      0 14px 32px -2px rgba(0, 0, 0, 0.18),
+      0 2px 4px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 #ffffff,
+      inset 0 -3px 0 #d9d9d3;
+    --bar-blur: none;
+    --pill-bg: #141414;
+    --pill-ink: #ffffff;
+    --pill-shadow: inset 0 -3px 0 #000000, 0 3px 8px rgba(0, 0, 0, 0.22);
+    --ink-off: #6b6b6b;
+    --add-glow: rgba(47, 123, 255, 0.4);
+    --add-drop: rgba(0, 0, 0, 0.12);
+    --scrim-lift: 76px;
+    --scrim: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ca-bg) 0%, transparent) 0%,
+      color-mix(in srgb, var(--ca-bg) 60%, transparent) 22%,
+      var(--ca-bg) 40%,
+      var(--ca-bg) 100%
+    );
+  }
+  :global(:root[data-theme='dark']) .ca-scrim,
+  :global(:root[data-theme='dark']) .ca-tabbar {
+    --bar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%), rgba(35, 35, 35, 0.94);
+    --bar-shadow:
+      0 18px 40px -4px rgba(0, 0, 0, 0.55),
+      0 3px 8px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -3px 0 rgba(0, 0, 0, 0.6);
+    --bar-blur: blur(20px);
+    --pill-bg: #ffffff;
+    --pill-ink: #141414;
+    --pill-shadow: inset 0 -3px 0 #cfcfcf, 0 3px 8px rgba(0, 0, 0, 0.35);
+    --ink-off: #8c8c8c;
+    --add-glow: rgba(47, 123, 255, 0.5);
+    --add-drop: rgba(0, 0, 0, 0.5);
+    --scrim-lift: 56px;
+    --scrim: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ca-bg) 0%, transparent) 0%,
+      color-mix(in srgb, var(--ca-bg) 55%, transparent) 35%,
+      color-mix(in srgb, var(--ca-bg) 92%, transparent) 62%,
+      var(--ca-bg) 100%
+    );
+  }
+
+  /* scrim: full width, from 56px (light 76px) above the bar to the screen bottom */
+  .ca-scrim {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    top: calc(852px - 34px - 62px - var(--scrim-lift));
+    bottom: 0;
+    background: var(--scrim);
+    pointer-events: none;
+  }
+
+  .ca-tabbar {
+    position: absolute;
+    z-index: 2;
+    left: 24px;
+    right: 24px;
+    bottom: 34px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .tabs {
+    flex: 1;
+    display: flex;
+    gap: 4px;
+    height: 62px;
+    padding: 6px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--bar-bg);
+    box-shadow: var(--bar-shadow);
+    -webkit-backdrop-filter: var(--bar-blur);
+    backdrop-filter: var(--bar-blur);
+  }
+  .tab {
+    flex: 1 0 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    color: var(--ink-off);
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .tab.on {
+    background: var(--pill-bg);
+    color: var(--pill-ink);
+    box-shadow: var(--pill-shadow);
+  }
+  .tab svg {
+    width: 18px;
+    height: 18px;
+  }
+  .add {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 50%),
+      #2f7bff;
+    box-shadow:
+      0 12px 26px -4px var(--add-glow),
+      0 16px 32px -6px var(--add-drop),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -4px 0 #1f63e0;
+  }
+  .add svg {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    width: 22px;
+    height: 22px;
+  }
+</style>

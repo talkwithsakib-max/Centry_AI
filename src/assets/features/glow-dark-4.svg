@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="520" viewBox="0 0 740 520" fill="none">
+<g id="glow-cool"><rect width="740" height="520" fill="url(#glowdark4_f0)"/><path d="M0 0H130L164 34H202M740 0H614L580 34H542M0 26H136L153 43H202M740 26H608L591 43H542M0 52H142H202M740 52H602H542M0 78H136L153 61H202M740 78H608L591 61H542M0 104H130L164 70H202M740 104H614L580 70H542" stroke="url(#glowdark4_s0)" stroke-linecap="round" stroke-linejoin="round"/><rect width="740" height="520" fill="url(#glowdark4_f1)"/><path d="M0 0H130L164 34H202M740 0H614L580 34H542M0 26H136L153 43H202M740 26H608L591 43H542M0 52H142H202M740 52H602H542M0 78H136L153 61H202M740 78H608L591 61H542M0 104H130L164 70H202M740 104H614L580 70H542" stroke="url(#glowdark4_s1)" stroke-linecap="round" stroke-linejoin="round"/></g>
+<defs>
+
+
+
+</defs>
+
+<rect  width="740" height="520" fill="url(#dw4_0)"/>
+<defs>
+<radialGradient id="dw4_0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(702 81.3913) scale(230 192.174)">
+<stop stop-color="#FFBA70" stop-opacity="0.2400"/>
+<stop offset="0.35" stop-color="#FFBA70" stop-opacity="0.1080"/>
+<stop offset="0.7" stop-color="#FFBA70" stop-opacity="0.0288"/>
+<stop offset="1" stop-color="#FFBA70" stop-opacity="0.0000"/>
+</radialGradient>
+</defs>
+<defs><radialGradient id="glowdark4_f0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(392 205.739) scale(360 260)">
+<stop stop-color="#DEE8FF" stop-opacity="0.1200"/>
+<stop offset="0.35" stop-color="#DEE8FF" stop-opacity="0.0540"/>
+<stop offset="0.7" stop-color="#DEE8FF" stop-opacity="0.0144"/>
+<stop offset="1" stop-color="#DEE8FF" stop-opacity="0.0000"/>
+</radialGradient><radialGradient id="glowdark4_s0" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(392 205.739) scale(360 260)">
+<stop stop-color="white" stop-opacity="0.6750"/>
+<stop offset="0.35" stop-color="white" stop-opacity="0.3038"/>
+<stop offset="0.7" stop-color="white" stop-opacity="0.0810"/>
+<stop offset="1" stop-color="white" stop-opacity="0.0000"/>
+</radialGradient><radialGradient id="glowdark4_f1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(212 280.348) scale(170 124.348)">
+<stop stop-color="#DEE8FF" stop-opacity="0.1600"/>
+<stop offset="0.35" stop-color="#DEE8FF" stop-opacity="0.0720"/>
+<stop offset="0.7" stop-color="#DEE8FF" stop-opacity="0.0192"/>
+<stop offset="1" stop-color="#DEE8FF" stop-opacity="0.0000"/>
+</radialGradient><radialGradient id="glowdark4_s1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(212 280.348) scale(170 124.348)">
+<stop stop-color="white" stop-opacity="0.9000"/>
+<stop offset="0.35" stop-color="white" stop-opacity="0.4050"/>
+<stop offset="0.7" stop-color="white" stop-opacity="0.1080"/>
+<stop offset="1" stop-color="white" stop-opacity="0.0000"/>
+</radialGradient></defs></svg>

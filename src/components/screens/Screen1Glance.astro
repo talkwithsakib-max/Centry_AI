@@ -32,7 +32,7 @@ const avgY = +((avg / MAX) * H).toFixed(1);
 /* categories over the 6 months: 242.82 + 77.94 + 59.94 + 41.94 + 99.00 = 521.64 */
 type Cat = { name: string; meta: string; price: string; pct: number; k: string; icons: { b: Brand; bg?: string }[] };
 const cats: Cat[] = [
-  { name: 'Streaming', meta: '3 subscriptions', price: '$242.82', pct: 47, k: 'k1', icons: [{ b: 'netflix' }, { b: 'prime-video' }, { b: 'hbo-max', bg: '#5a17d6' }] },
+  { name: 'Streaming', meta: '3 subscriptions', price: '$242.82', pct: 47, k: 'k1', icons: [{ b: 'netflix' }, { b: 'prime-video' }, { b: 'hbo-max', bg: '#1f63e0' }] },
   { name: 'Wellness', meta: 'Headspace', price: '$77.94', pct: 15, k: 'k2', icons: [{ b: 'headspace', bg: '#fff' }] },
   { name: 'Music', meta: 'Spotify', price: '$59.94', pct: 11, k: 'k3', icons: [{ b: 'spotify' }] },
   { name: 'Learning', meta: 'Duolingo', price: '$41.94', pct: 8, k: 'k4', icons: [{ b: 'duolingo' }] },
@@ -115,25 +115,25 @@ const other = 19; // %, shown only in the stacked bar
 <style>
   /* category tones: one indigo ramp (brand family) + a neutral for "other" */
   .glance {
-    --k1: #3d32c4;
-    --k2: #6a60f5;
-    --k3: #9d97fb;
-    --k4: #cbc7fd;
-    --k5: rgba(11, 16, 32, 0.12);
-    --track: rgba(11, 16, 32, 0.08);
-    --bar: rgba(11, 16, 32, 0.05);
-    --bar-top: rgba(11, 16, 32, 0.1);
+    --k1: #1f63e0;
+    --k2: #2f7bff;
+    --k3: #5aaeff;
+    --k4: #c7defd;
+    --k5: rgba(10, 10, 12, 0.12);
+    --track: rgba(10, 10, 12, 0.08);
+    --bar: rgba(10, 10, 12, 0.05);
+    --bar-top: rgba(10, 10, 12, 0.1);
     --bar-hl: rgba(255, 255, 255, 0.9);
     --lens: #ffffff;
-    --lens-shadow: 0 1px 2px rgba(28, 36, 70, 0.12), 0 2px 6px -2px rgba(28, 36, 70, 0.12);
-    --tip-bg: #0b1020;
+    --lens-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 2px 6px -2px rgba(0, 0, 0, 0.12);
+    --tip-bg: #0a0a0c;
     --tip-ink: #ffffff;
   }
   :global([data-theme='dark']) .glance {
-    --k1: #5a4fee;
-    --k2: #8279ff;
-    --k3: #aea8ff;
-    --k4: #d9d6ff;
+    --k1: #2f7bff;
+    --k2: #2f7bff;
+    --k3: #7dd8ff;
+    --k4: #d6e8ff;
     --k5: rgba(255, 255, 255, 0.14);
     --track: rgba(255, 255, 255, 0.08);
     --bar: rgba(255, 255, 255, 0.05);
@@ -141,8 +141,8 @@ const other = 19; // %, shown only in the stacked bar
     --bar-hl: rgba(255, 255, 255, 0.14);
     --lens: rgba(255, 255, 255, 0.12);
     --lens-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.2), 0 1px 3px rgba(0, 0, 0, 0.4);
-    --tip-bg: #eceef4;
-    --tip-ink: #0b1020;
+    --tip-bg: #f2f2f2;
+    --tip-ink: #0a0a0c;
   }
 
   .body {

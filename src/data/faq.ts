@@ -3,7 +3,7 @@
 export const faq = [
   {
     q: 'How does CentryAI detect my subscriptions?',
-    a: 'CentryAI scans your Gmail or iCloud receipts with read-only access, reading only billing and receipt emails to find recurring charges. You can also add or edit any subscription manually.',
+    a: 'CentryAI scans only billing and receipt emails in Gmail or iCloud for recurring charges. Access is read-only. You can add or edit subscriptions manually.',
   },
   {
     q: 'What are “zombie” subscriptions?',

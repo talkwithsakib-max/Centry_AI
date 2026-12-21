@@ -1,0 +1,307 @@
+---
+/**
+ * Figma "Radar" (App / Subscriptions, 260 × 260): disc, rings, indigo sweep,
+ * the Centry core in the middle and the subscriptions as Sub tiles around it.
+ * Zombies get a coral mark. `cancelled` brands render as grey Sub tiles.
+ * `story`: tiles pop in (.blip), zombies render active (.s0.blipz) + grey (.s1)
+ * stacked, the mark is .s0 in a .blip wrapper; rings flow inward
+ * (Get-the-app story, keyframes in centry.css).
+ * Motion (as the old Screen2Subscriptions orb): the sweep + scan line turn clockwise
+ * once every 6s and three rings ripple out from the disc every 5.4s. Off without .fx.
+ */
+import SubTile from '../../brand/SubTile.astro';
+import CentryLogo from './CentryLogo.astro';
+import type { Brand } from '../../brand/brands';
+
+interface Props {
+  cancelled?: Brand[];
+  story?: boolean;
+  class?: string;
+}
+const { cancelled = [], story = false, class: className } = Astro.props;
+
+/* tile positions (Figma px, radar box) — zombie marks sit on the tile's top-right */
+const tiles: { b: Brand; x: number; y: number; zombie?: boolean }[] = [
+  { b: 'netflix', x: 77.5, y: 36.87 },
+  { b: 'headspace', x: 185.75, y: 71, zombie: true },
+  { b: 'hbo-max', x: 5.88, y: 74.01 },
+  { b: 'duolingo', x: 34.07, y: 141.73, zombie: true },
+  { b: 'spotify', x: 220.12, y: 151.99, zombie: true },
+  { b: 'prime-video', x: 103.06, y: 214.57 }, // 12px above Figma: keeps clear of the totals (user, 2026-11-17)
+];
+/* sweep wedges: [x, y, path, opacity] — fades in toward the scan line */
+const sweep: [number, number, string, number][] = [
+  [31.27, 61.08, 'M0 11.92C2.39 7.79 5.03 3.8 7.92 0l90.8 68.92L0 11.92Z', 0.03],
+  [38.96, 50.52, 'M0 10.87C2.87 7.05 5.99 3.42 9.32 0l81.73 79.48L0 10.87Z', 0.058],
+  [48, 41.16, 'M0 9.65C3.32 6.22 6.85 2.99 10.57 0L82 88.84 0 9.65Z', 0.086],
+  [58.26, 33.11, 'M0 8.29C3.71 5.29 7.61 2.52 11.67 0l60.07 96.89L0 8.29Z', 0.114],
+  [69.59, 26.51, 'M0 6.81C4.05 4.28 8.26 2 12.59 0l47.82 103.49L0 6.81Z', 0.142],
+  [81.82, 21.46, 'M0 5.22C4.33 3.2 8.78 1.46 13.33 0l34.85 108.54L0 5.22Z', 0.17],
+  [94.77, 18.02, 'M0 3.56C4.54 2.08 9.17.9 13.87 0l21.36 111.98L0 3.56Z', 0.198],
+  [108.25, 16.25, 'M0 1.84C4.69.93 9.43.32 14.2 0l7.55 113.75L0 1.84Z', 0.226],
+];
+---
+
+<div class:list={['radar', className]}>
+  <span class="ripple"></span>
+  <span class="ripple r2"></span>
+  <span class="ripple r3"></span>
+  <span class="disc"></span>
+  <svg class="art" viewBox="0 0 260 260" fill="none">
+    <circle cx="130" cy="130" r="51.5" stroke="currentColor" stroke-opacity=".1" stroke-dasharray="2 6" />
+    <circle cx="130" cy="130" r="83.5" stroke="currentColor" stroke-opacity=".08" />
+    <circle cx="130" cy="130" r="113.5" stroke="currentColor" stroke-opacity=".06" />
+    <g class="sweep">
+      {sweep.map(([x, y, d, o]) => <path transform={`translate(${x} ${y})`} d={d} fill="#2F7BFF" fill-opacity={o} />)}
+      <line class="scan" x1="129.25" y1="130.05" x2="121.3" y2="16.33" stroke="#5AAEFF" stroke-opacity=".8" stroke-width="1.5" />
+    </g>
+  </svg>
+
+  <span class="core">
+    <span class="halo"></span>
+    <svg class="pulse" viewBox="0 0 110 110" fill="none">
+      <circle cx="55" cy="55" r="40.975" stroke="#fff" stroke-opacity=".06" stroke-width=".55" />
+      <circle cx="55" cy="55" r="34.925" stroke="#fff" stroke-opacity=".12" stroke-width=".55" />
+    </svg>
+    <span class="rim"></span>
+    <span class="gap"></span>
+    <span class="icon">
+      <span class="dish"></span>
+      <span class="mark"><CentryLogo /></span>
+      <span class="gloss"></span>
+    </span>
+    <svg class="spark" viewBox="0 0 7.7 7.7"><path d="M3.85 0c.33 1.98 1.32 2.97 3.85 3.85C5.17 4.73 4.18 5.72 3.85 7.7 3.52 5.72 2.53 4.73 0 3.85 2.53 2.97 3.52 1.98 3.85 0Z" fill="#fff" /></svg>
+  </span>
+
+  {
+    tiles.map((t, i) => {
+      const pos = `left:${t.x}px;top:${t.y}px`;
+      const mark = `left:${t.x + 28}px;top:${t.y - 4}px`;
+      if (story)
+        /* story (as the live site): tiles pop onto the radar one by one as they land
+           in the phone (story-blip); zombies then grey out (story-blip-z) while the
+           grey cancelled tile settles in (story-in) and the coral mark fades. */
+        return t.zombie ? (
+          <>
+            <SubTile brand={t.b} size={34} class="rt s0 blipz" style={`${pos};--i:${i}`} />
+            <SubTile brand={t.b} size={34} state="cancelled" class="rt s1" style={pos} />
+            <span class="zmw blip" style={`${mark};--i:${i}`}><span class="zm s0" /></span>
+          </>
+        ) : (
+          <SubTile brand={t.b} size={34} class="rt blip" style={`${pos};--i:${i}`} />
+        );
+      const off = cancelled.includes(t.b);
+      return (
+        <>
+          <SubTile brand={t.b} size={34} state={off ? 'cancelled' : 'active'} class="rt" style={pos} />
+          {t.zombie && !off && <span class="zm" style={mark} />}
+        </>
+      );
+    })
+  }
+</div>
+
+<style>
+  .radar {
+    position: absolute;
+    left: 66.5px;
+    top: 108px;
+    width: 260px;
+    height: 260px;
+    color: var(--ca-text);
+    --disc: linear-gradient(180deg, #ffffff 0%, #f7f7f4 100%);
+    --disc-shadow: 0 14px 30px rgba(0, 0, 0, 0.08), inset 0 1.5px 0 #ffffff, inset 0 -4px 0 #dcdcd6;
+    --pulse-line: rgba(47, 123, 255, 0.35);
+  }
+  :global(:root[data-theme='dark']) .radar {
+    --disc: linear-gradient(180deg, #1f1f1f 0%, #161616 100%);
+    --disc-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), inset 0 1.5px 0 rgba(255, 255, 255, 0.07), inset 0 -4px 0 rgba(0, 0, 0, 0.4);
+    --pulse-line: rgba(90, 174, 255, 0.5);
+  }
+  .radar > * {
+    position: absolute;
+  }
+  .disc {
+    left: 12px;
+    top: 12px;
+    width: 236px;
+    height: 236px;
+    border-radius: 50%;
+    background: var(--disc);
+    box-shadow: var(--disc-shadow);
+  }
+  .art {
+    inset: 0;
+    width: 260px;
+    height: 260px;
+    overflow: visible;
+  }
+  .scan {
+    filter: drop-shadow(0 0 3px rgba(90, 174, 255, 0.9));
+  }
+
+  /* motion: clockwise sweep (6s) + rings rippling out of the disc (5.4s, staggered).
+     At rest (no .fx / reduced motion) it holds the Figma pose. */
+  .sweep {
+    transform-box: view-box;
+    transform-origin: 130px 130px;
+  }
+  .ripple {
+    left: 12px;
+    top: 12px;
+    width: 236px;
+    height: 236px;
+    border-radius: 50%;
+    border: 1px solid var(--pulse-line);
+    opacity: 0;
+    pointer-events: none;
+  }
+  :global(.fx) .sweep {
+    animation: ca-sweep 6s linear infinite;
+  }
+  :global(.fx) .ripple {
+    animation: ca-pulse 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  /* story: the rings flow inward — the magnet pulling (as the live site) */
+  :global(.ca[data-story]) .ripple {
+    animation-direction: reverse;
+  }
+  :global(.fx) .r2 {
+    animation-delay: 1.8s;
+  }
+  :global(.fx) .r3 {
+    animation-delay: 3.6s;
+  }
+  @keyframes ca-sweep {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes ca-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.32);
+      opacity: 0;
+    }
+  }
+
+  /* Centry core (110 × 110 at 75,75) */
+  .core {
+    left: 75px;
+    top: 75px;
+    width: 110px;
+    height: 110px;
+  }
+  .core > * {
+    position: absolute;
+  }
+  .halo {
+    left: 8.25px;
+    top: 8.25px;
+    width: 93.5px;
+    height: 93.5px;
+    border-radius: 50%;
+    background: rgba(90, 174, 255, 0.3);
+    filter: blur(13.75px);
+  }
+  .pulse {
+    inset: 0;
+    width: 110px;
+    height: 110px;
+  }
+  .rim {
+    left: 24.2px;
+    top: 24.2px;
+    width: 61.6px;
+    height: 61.6px;
+    border-radius: 18.7px;
+    opacity: 0.9;
+    background: conic-gradient(from 90deg, #2f7bff 0deg, #7dd8ff 90deg, #34d399 180deg, #ff6b5a 270deg, #2f7bff 360deg);
+    box-shadow: 0 0 13.2px rgba(47, 123, 255, 0.55);
+    filter: blur(0.41px);
+  }
+  .gap {
+    left: 25.85px;
+    top: 25.85px;
+    width: 58.3px;
+    height: 58.3px;
+    border-radius: 17.05px;
+    background: #141414;
+  }
+  .icon {
+    left: 28.05px;
+    top: 28.05px;
+    width: 53.9px;
+    height: 53.9px;
+    overflow: hidden;
+    border-radius: 15.95px;
+    background: linear-gradient(180deg, #ffffff 0%, #e3e4e8 100%);
+    box-shadow:
+      inset 0 1.1px 0 #ffffff,
+      inset 0 -2.75px 0 rgba(167, 168, 172, 0.9),
+      0 4.4px 14.3px rgba(47, 123, 255, 0.35),
+      0 9.9px 18.7px rgba(0, 0, 0, 0.6);
+  }
+  .icon > * {
+    position: absolute;
+  }
+  .dish {
+    left: 5.5px;
+    top: 4.4px;
+    width: 42.9px;
+    height: 42.9px;
+    border-radius: 12.65px;
+    background: linear-gradient(180deg, #ebecf0 0%, #fbfbfe 100%);
+    box-shadow: inset 0 1.1px 2.2px rgba(187, 188, 192, 0.7), inset 0 -0.55px 0 #ffffff;
+  }
+  .mark {
+    left: 12.1px;
+    top: 9.46px;
+    width: 30.8px;
+    height: 33.88px;
+    filter: drop-shadow(0 2.46px 3.08px rgba(47, 123, 255, 0.35));
+  }
+  .mark :global(svg) {
+    width: 30.8px;
+    height: 33.88px;
+  }
+  .gloss {
+    left: 0;
+    top: 0;
+    width: 53.9px;
+    height: 25.3px;
+    opacity: 0.55;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 100%);
+  }
+  .spark {
+    left: 77px;
+    top: 20.9px;
+    width: 7.7px;
+    height: 7.7px;
+    filter: drop-shadow(0 0 2.2px rgba(255, 255, 255, 0.9));
+  }
+
+  .radar :global(.rt) {
+    position: absolute;
+  }
+  /* zombie mark: coral dot, ring in the screen background, coral glow */
+  .zmw {
+    width: 11px;
+    height: 11px;
+  }
+  .zmw .zm {
+    display: block;
+  }
+  .zm {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--ca-coral);
+    box-shadow:
+      0 0 0 2.5px var(--ca-bg),
+      0 0 6px 2.5px rgba(255, 107, 90, 0.8);
+  }
+</style>

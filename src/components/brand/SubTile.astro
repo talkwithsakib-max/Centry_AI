@@ -21,7 +21,7 @@ const greyDeep = brand === 'prime-video' || brand === 'hbo-max';
 const colors = cancelled
   ? greyDeep
     ? { thick: ['#77777c', '#68686d'], face: ['#a9a9ad', '#8d8d92'] }
-    : { thick: ['#b4b4b8', '#9aa3be'], face: ['#eaeaec', '#cdcdd1'] }
+    : { thick: ['#b4b4b8', '#acafb9'], face: ['#eaeaec', '#cdcdd1'] }
   : tileColors[brand];
 
 const vars = [
@@ -53,10 +53,10 @@ const vars = [
     border-radius: calc(24 * var(--u));
     box-shadow:
       0 calc(3 * var(--u)) calc(4 * var(--u)) 0 rgba(0, 0, 0, 0.1),
-      0 calc(14 * var(--u)) calc(22 * var(--u)) calc(-6 * var(--u)) var(--tile-shadow, rgba(13, 13, 26, 0.24));
+      0 calc(14 * var(--u)) calc(22 * var(--u)) calc(-6 * var(--u)) var(--tile-shadow, rgba(0, 0, 0, 0.24));
   }
   .is-cancelled {
-    --tile-shadow: rgba(13, 13, 26, 0.2);
+    --tile-shadow: rgba(0, 0, 0, 0.2);
   }
   .thickness,
   .face,

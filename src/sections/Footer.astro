@@ -1,469 +1,1009 @@
 ---
-/** Figma "Footer" (449:7834): white top-rounded card, link columns, giant gradient wordmark over mint smoke. */
+/**
+ * Figma "Footer" — Final Light 2058:18670, Final Dark 2058:18979.
+ * "Guess your monthly bill": tap the apps you remember → the printer prints a receipt
+ * with your guess + redacted "what usually hides in an inbox" lines → CTA to Pricing.
+ * Figma shows the final state (5 apps on); in code nothing is selected by default.
+ * < 1024px only the bottom bar is shown.
+ * Previous footer: _legacy/Footer.pre-guess-bill.astro.
+ */
+import SubTile from '../components/brand/SubTile.astro';
 import CentryMark from '../components/brand/CentryMark.astro';
-import StoreBadge from '../components/ui/StoreBadge.astro';
-import smoke from '../assets/textures/footer-smoke-blur.webp';
-import haze from '../assets/icons/footer/haze.svg?url';
-import hazeDark from '../assets/icons/footer/haze-dark.svg?url';
-import ThemeToggle from '../components/ui/ThemeToggle.astro';
-import globe from '../assets/icons/footer/globe.svg?url';
-import w1 from '../assets/icons/footer/wisp-1.svg?url';
-import w2 from '../assets/icons/footer/wisp-2.svg?url';
-import w3 from '../assets/icons/footer/wisp-3.svg?url';
-import w4 from '../assets/icons/footer/wisp-4.svg?url';
-import w1d from '../assets/icons/footer/wisp-1-dark.svg?url';
-import w2d from '../assets/icons/footer/wisp-2-dark.svg?url';
-import w3d from '../assets/icons/footer/wisp-3-dark.svg?url';
-import w4d from '../assets/icons/footer/wisp-4-dark.svg?url';
+import type { Brand } from '../components/brand/brands';
 import { anchors, links, linkAttrs } from '../config/links';
+import printerSlot from '../assets/icons/footer/printer-slot.svg?url';
+import checkIcon from '../assets/icons/check-22.svg?url';
+import glowDark from '../assets/textures/footer-glow-dark.webp?url';
 
-const product = [
-  { label: 'Features', href: anchors.features },
-  { label: 'App preview', href: anchors.appPreview },
-  { label: 'How it works', href: anchors.howItWorks },
-  { label: 'Pricing', href: anchors.pricing },
-  { label: 'FAQ', href: anchors.faq },
-  { label: 'Download', href: anchors.download },
+/* Grid order. Prices in cents. Selected fills = Figma (brand @ 8% on white in Light,
+   brand @ 10–12% in Dark); HBO Max, Midjourney and YouTube follow the same rule. */
+const apps: { b: Brand; name: string; cents: number; onL: string; onD: string }[] = [
+  { b: 'netflix', name: 'Netflix', cents: 1549, onL: '#fdebec', onD: 'rgb(229 9 20 / 0.12)' },
+  { b: 'spotify', name: 'Spotify', cents: 1099, onL: '#edfcf2', onD: 'rgb(30 215 96 / 0.1)' },
+  { b: 'headspace', name: 'Headspace', cents: 1299, onL: '#fef4ed', onD: 'rgb(244 121 32 / 0.12)' },
+  { b: 'duolingo', name: 'Duolingo', cents: 699, onL: '#f2fbeb', onD: 'rgb(88 204 2 / 0.1)' },
+  { b: 'prime-video', name: 'Prime Video', cents: 899, onL: '#ebf8fd', onD: 'rgb(0 168 225 / 0.12)' },
+  { b: 'hbo-max', name: 'HBO Max', cents: 1699, onL: '#f6f0fe', onD: 'rgb(143 63 245 / 0.14)' },
+  { b: 'midjourney', name: 'Midjourney', cents: 1000, onL: '#edeef3', onD: 'rgb(255 255 255 / 0.1)' },
+  { b: 'youtube', name: 'YouTube', cents: 1399, onL: '#ffebeb', onD: 'rgb(255 0 0 / 0.12)' },
 ];
-const resources = Object.values(links.resources);
-const company = [links.support, links.feedback, links.privacyPolicy, links.termsOfUse];
-// Figma front wisps: horizontal bleed (%) each side, bottom bleed (%)
-// Dark theme: the same wisps stroked #2e334d (navy, 2026-11-14 rebrand; was #334542).
-const wisps = [
-  { src: w1, dark: w1d, x: 11.69, b: 0 },
-  { src: w2, dark: w2d, x: 11.39, b: 0 },
-  { src: w3, dark: w3d, x: 12.18, b: 3.8 },
-  { src: w4, dark: w4d, x: 12.47, b: 10.13 },
-];
+const money = (c: number) => `$${Math.floor(c / 100)}.${String(c % 100).padStart(2, '0')}`;
+const dashes = '- - - - - - - - - - - - - - - - - - - - -';
+const year = 2026;
 ---
 
-<footer class="footer" aria-labelledby="footer-brand">
-  <div class="card">
-    <div class="smoke" aria-hidden="true" data-smoke-root>
-      <img class="haze only-light" src={haze} alt="" />
-      <img class="haze only-dark" src={hazeDark} alt="" />
-      <img class="texture only-light" src={smoke.src} alt="" />
-      <!-- Dark (Figma): the same smoke as "Dark smoke" (80%) -->
-      <span class="texture dark-smoke only-dark" style={`--mask:url(${smoke.src})`}></span>
-      <!-- rising smoke (WebGL, scripts/smoke.ts); replaces the two layers above once drawing -->
-      <canvas class="texture smoke-gl" data-smoke data-tint="light" data-src={smoke.src}></canvas>
-    </div>
+<footer class="footer" aria-labelledby="footer-title" data-bill data-picked="0" data-reveal>
+  <div class="card" data-r="clip">
+    <span class="glow" aria-hidden="true" style={`--glow:url("${glowDark}")`}></span>
 
-    <!-- Dark (2026-11-14): indigo aurora rising behind the wordmark + a soft top sheen -->
-    <span class="aurora only-dark" aria-hidden="true"></span>
-    <span class="sheen-top only-dark" aria-hidden="true"></span>
-    <div class="inner">
-      <div class="brand-col">
-        <a class="brand" href={anchors.top} id="footer-brand">
-          <CentryMark size={24} />
-          <span>CentryAI</span>
-        </a>
-        <p class="tagline">Track, detect and cancel recurring subscriptions.<br />Free to start on Google Play.</p>
-        <div class="badges">
-          <StoreBadge store="google" size="md" />
-          <StoreBadge store="apple" size="md" />
+    <div class="guess">
+      <header class="head">
+        <h2 class="title" id="footer-title" data-split style="--sd:260ms">Guess your monthly bill.</h2>
+        <p class="sub" data-r="soft" style="--rd:520ms">Tap the subscriptions you remember.<br /> CentryAI finds the ones you don’t.</p>
+      </header>
+
+      <div class="play" data-r="soft" style="--rd:480ms">
+        <div class="picker">
+          <p class="step" id="bill-step-1">1  ·  Tap what you remember paying for</p>
+          <div class="grid" role="group" aria-labelledby="bill-step-1">
+            {
+              apps.map((a) => (
+                <button
+                  class="app"
+                  type="button"
+                  aria-pressed="false"
+                  data-key={a.b}
+                  data-name={a.name}
+                  data-cents={a.cents}
+                  style={`--on-l:${a.onL};--on-d:${a.onD}`}
+                >
+                  <span class="slot">
+                    <SubTile brand={a.b} size={48} />
+                    <span class="chk" aria-hidden="true" style={`--chk:url("${checkIcon}")`} />
+                  </span>
+                  <span class="nm">{a.name}</span>
+                  <span class="pr">
+                    {money(a.cents)}
+                    <span class="visually-hidden"> a month</span>
+                  </span>
+                </button>
+              ))
+            }
+          </div>
+          <div class="cta">
+            <a class="btn" href={anchors.pricing} data-magnetic>
+              Unlock my real bill
+              <span class="chip" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 12.5l5-5M8.5 7.5h4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+            </a>
+            <p class="fine">Inbox scan is part of Pro · 7-day free trial</p>
+          </div>
+        </div>
+
+        <div class="printer-col" role="region" aria-labelledby="bill-step-2">
+          <p class="step" id="bill-step-2">2  ·  Your guess</p>
+          <div class="printer" aria-hidden="true" data-printer>
+            <span class="foot fl"></span>
+            <span class="foot fr"></span>
+            <span class="thick"></span>
+            <div class="body">
+              <img class="slot-n" src={printerSlot} alt="" width="376" height="25" />
+              <span class="brand-l"><CentryMark size={18} /></span>
+              <span class="plabel">CentryAI</span>
+              <span class="status">Printing…</span>
+              <i class="led"></i>
+            </div>
+          </div>
+          <p class="hint">Tap an app to start</p>
+
+          <div class="paper" data-paper hidden>
+            <div class="receipt">
+              <p class="r-head" data-stamp>CENTRYAI BILL</p>
+              <p class="dash" aria-hidden="true">{dashes}</p>
+              <ul class="lines" data-lines></ul>
+              <p class="dash" aria-hidden="true">{dashes}</p>
+              <p class="row your"><span>YOUR GUESS</span><span data-guess>$0.00/mo</span></p>
+              <p class="hid-l">WHAT USUALLY HIDES IN AN INBOX</p>
+              <p class="hid"><span class="lft"><i style="width:64px"></i>FREE TRIAL → RENEWED</span><b></b></p>
+              <p class="hid"><span class="lft"><i style="width:48px"></i>ANNUAL PLAN</span><b></b></p>
+              <p class="hid"><span class="lft"><i style="width:72px"></i>IN-APP SUBSCRIPTION</span><b></b></p>
+              <p class="dash" aria-hidden="true">{dashes}</p>
+              <p class="row total"><span>TOTAL</span><span><span data-total>$0.00</span>/mo + <em>?</em></span></p>
+              <p class="avg">AVG. USER FINDS $47/MO THEY FORGOT</p>
+            </div>
+          </div>
+          <span class="tear" aria-hidden="true">
+            <svg width="332" height="9" viewBox="0 0 332 9" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="tear-g" x1="0" y1="0" x2="0" y2="9" gradientUnits="userSpaceOnUse"><stop stop-color="#8a8a94" /><stop offset="1" stop-color="#3e3e46" /></linearGradient>
+                <pattern id="tear-p" width="10" height="9" patternUnits="userSpaceOnUse"><path d="M0 0H10L5 9Z" fill="url(#tear-g)" /></pattern>
+              </defs>
+              <rect width="332" height="9" fill="url(#tear-p)" />
+            </svg>
+          </span>
+          <p class="visually-hidden" aria-live="polite" data-live></p>
         </div>
       </div>
-
-      <nav class="col" aria-label="Product">
-        <p class="col-title">Product</p>
-        <ul>{product.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-      </nav>
-      <nav class="col" aria-label="Resources">
-        <p class="col-title">Resources</p>
-        <ul>{resources.map((l) => <li><a {...linkAttrs(l)}>{l.label}</a></li>)}</ul>
-      </nav>
-      <nav class="col" aria-label="Company">
-        <p class="col-title">Company</p>
-        <ul>{company.map((l) => <li><a {...linkAttrs(l)}>{l.label}</a></li>)}</ul>
-      </nav>
-
-      <div class="bottom">
-        <p class="copy">© 2026 CentryAI. All rights reserved.</p>
-        <ul class="legal">
-          <li><a {...linkAttrs(links.privacy)}>Privacy</a></li>
-          <li><a {...linkAttrs(links.terms)}>Terms</a></li>
-          <li><a {...linkAttrs(links.cookies)}>Cookies</a></li>
-        </ul>
-        <div class="end">
-          <ThemeToggle variant="pill" />
-          <p class="lang"><img src={globe} alt="" width="14" height="14" />English</p>
-        </div>
-      </div>
     </div>
 
-    <p class="wordmark" aria-hidden="true" data-reveal>CentryAI</p>
-
-    <div class="front" aria-hidden="true">
-      {wisps.map((w) => <img class="only-light" src={w.src} alt="" style={`left:${-w.x}%;width:${100 + 2 * w.x}%;height:${100 + w.b}%`} />)}
-      {wisps.map((w) => <img class="only-dark" src={w.dark} alt="" style={`left:${-w.x}%;width:${100 + 2 * w.x}%;height:${100 + w.b}%`} />)}
+    <div class="bottom">
+      <a class="brand" href={anchors.top}>
+        <span class="logo-tile"><CentryMark size={14} /></span>
+        CentryAI
+      </a>
+      <div class="right">
+        <nav class="links" aria-label="Footer">
+          <a href={anchors.features}>Features</a>
+          <a href={anchors.howItWorks}>How it works</a>
+          <a href={anchors.pricing}>Pricing</a>
+          <a href={anchors.faq}>FAQ</a>
+          <a {...linkAttrs(links.contactSupport)}>Support</a>
+          <a {...linkAttrs(links.privacyPolicy)}>Privacy</a>
+          <a {...linkAttrs(links.terms)}>Terms</a>
+        </nav>
+        <div class="meta">
+          <p class="copy">© {year} CentryAI</p>
+          <button class="theme" type="button" data-theme-toggle aria-label="Switch theme">
+            <span class="seg s-light"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="2.6" stroke="currentColor" stroke-width="1.3" /><path d="M7 1v1.4M7 11.6V13M1 7h1.4M11.6 7H13M2.8 2.8l1 1M10.2 10.2l1 1M2.8 11.2l1-1M10.2 3.8l1-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" /></svg></span>
+            <span class="seg s-dark"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11.8 8.6A5 5 0 0 1 5.4 2.2a5 5 0 1 0 6.4 6.4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /></svg></span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </footer>
 
+<script>
+  import { initThemeToggle } from '../scripts/theme';
+  initThemeToggle();
+
+  const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const money = (c: number) => `$${Math.floor(c / 100)}.${pad(c % 100)}`;
+  const stamp = () => {
+    const d = new Date();
+    return `CENTRYAI BILL · ${MONTHS[d.getMonth()]} ${pad(d.getDate())} ${d.getFullYear()} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  };
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-bill]').forEach((root) => {
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('.app[aria-pressed]')];
+    const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const paper = q('[data-paper]');
+    const list = q('[data-lines]');
+    const head = q('[data-stamp]');
+    const guess = q('[data-guess]');
+    const total = q('[data-total]');
+    const live = q('[data-live]');
+    const printer = q('[data-printer]');
+    let count = 0;
+    let printTimer = 0;
+    let outTimer = 0;
+
+    const printing = () => {
+      if (reduced()) return;
+      printer.classList.add('is-printing');
+      window.clearTimeout(printTimer);
+      printTimer = window.setTimeout(() => printer.classList.remove('is-printing'), 500);
+    };
+
+    const render = (added?: string) => {
+      const on = btns.filter((b) => b.getAttribute('aria-pressed') === 'true');
+      const sum = on.reduce((s, b) => s + Number(b.dataset.cents), 0);
+      const prev = count;
+      count = on.length;
+      root.dataset.picked = String(count);
+
+      list.replaceChildren(
+        ...on.map((b) => {
+          const li = document.createElement('li');
+          li.className = 'row';
+          if (b.dataset.key === added && !reduced()) li.classList.add('is-new');
+          const n = document.createElement('span');
+          n.textContent = (b.dataset.name || '').toUpperCase();
+          const p = document.createElement('span');
+          p.textContent = money(Number(b.dataset.cents));
+          li.append(n, p);
+          return li;
+        }),
+      );
+      guess.textContent = `${money(sum)}/mo`;
+      total.textContent = money(sum);
+      head.textContent = stamp();
+      live.textContent = count
+        ? `Your guess: ${money(sum)} a month for ${count} ${count === 1 ? 'app' : 'apps'}.`
+        : 'No apps selected. Your guess is cleared.';
+
+      window.clearTimeout(outTimer);
+      paper.classList.remove('is-out');
+      if (count && !prev) {
+        paper.hidden = false;
+        paper.classList.remove('is-in');
+        if (!reduced()) {
+          void paper.offsetWidth;
+          paper.classList.add('is-in');
+        }
+      } else if (!count && prev) {
+        if (reduced()) {
+          paper.hidden = true;
+        } else {
+          paper.classList.remove('is-in');
+          paper.classList.add('is-out');
+          outTimer = window.setTimeout(() => {
+            paper.hidden = true;
+            paper.classList.remove('is-out');
+          }, 350);
+        }
+      }
+      if (count) printing();
+    };
+
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        const next = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(next));
+        render(next ? b.dataset.key : undefined);
+      }),
+    );
+  });
+</script>
+
 <style>
   .footer {
-    padding: 0 var(--section-inset);
+    --f-card: linear-gradient(180deg, #ffffff 0%, #ffffff 14%, #fbfbfc 100%);
+    --f-border: rgb(0 0 0 / 0.05);
+    --f-title: #0a0a0c;
+    --f-sub: #52555e;
+    --f-step: #5c5c61;
+    --f-off: #f6f6f7;
+    --f-name: #0a0a0c;
+    --f-price: #66666c;
+    --f-link: #6e717b;
+    --f-copy: #6e717b;
+    --f-rule: rgb(0 0 0 / 0.08);
+    --f-focus: #2f7bff;
+    --paper: #f6f6f7;
+    --torn: #e1e1e2;
+    --seg-bg: rgb(0 0 0 / 0.04);
+    --seg-line: rgb(0 0 0 / 0.08);
+    padding: 0 21px;
   }
-  /* Full-bleed card; the 1224px content stays centred */
-  .card {
-    position: relative;
-    min-height: 770px;
-    border-radius: 32px 32px 0 0;
-    overflow: hidden;
-    background: var(--color-surface);
-    box-shadow: var(--elevation-large);
-  }
-  .smoke,
-  .front {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .haze {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .smoke :global(.texture) {
-    position: absolute;
-    left: -40px;
-    top: -10px;
-    width: calc(100% + 80px);
-    height: 850px;
-    max-width: none;
-    object-fit: cover;
-    animation: smoke-drift 40s ease-in-out infinite alternate;
-  }
-  @keyframes smoke-drift {
-    from {
-      transform: translateX(-1.5%) scale(1.03);
-    }
-    to {
-      transform: translateX(1.5%) scale(1.06);
-    }
-  }
-  /* Dark (user, 2026-11-12): clean black like the hero — no grey haze or wisps;
-     only soft smoke drifting like clouds (30%, Figma 80%) */
-  :global([data-theme='dark']) .smoke .dark-smoke,
-  :global([data-theme='dark']) .smoke .smoke-gl {
-    opacity: 0.3;
-  }
-  :global([data-theme='dark']) .haze,
-  :global([data-theme='dark']) .front {
-    display: none;
-  }
-  .smoke-gl {
-    display: none;
-  }
-  .smoke.smoke-gl-on .smoke-gl {
-    display: block;
-    animation: none;
-  }
-  .smoke.smoke-gl-on :global(.texture:not(.smoke-gl)) {
-    display: none !important;
-  }
-  /* Dark (2026-11-14): the footer is its own slightly lifted navy surface, so it
-     separates from the page by tone alone — no edge stroke, softer divider. */
-  :global([data-theme='dark']) .card {
-    --footer-divider: rgba(255, 255, 255, 0.06);
-    background: linear-gradient(180deg, #0f1428 0%, #0b0f1f 55%, #080b16 100%);
-    box-shadow: none;
-  }
-  :global([data-theme='dark']) .lang img {
-    filter: brightness(0) invert(0.85);
-  }
-  .front {
-    opacity: 0.38;
-    height: 737px;
-  }
-  .front img {
-    position: absolute;
-    top: 0;
-    max-width: none;
+  :global([data-theme='dark']) .footer {
+    --f-card: linear-gradient(180deg, #121317 0%, #121317 14%, #0b0c0e 100%);
+    --f-border: rgb(255 255 255 / 0.16);
+    --f-title: #ffffff;
+    --f-sub: #acafb9;
+    --f-step: #adadb8;
+    --f-off: rgb(255 255 255 / 0.04);
+    --f-name: #ffffff;
+    --f-price: #9e9ea8;
+    --f-link: #e4e4e3;
+    --f-copy: #e4e4e3;
+    --f-rule: rgb(255 255 255 / 0.08);
+    --f-focus: #5aaeff;
+    --paper: linear-gradient(180deg, #fbfbfa 0%, #ffffff 30%, #f6f6f4 100%);
+    --torn: #f6f6f4;
+    --seg-bg: rgb(0 0 0 / 0.04);
+    --seg-line: rgb(255 255 255 / 0.1);
   }
 
-  .inner {
+  .card {
     position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 486px 150px 270px 150px;
-    column-gap: 56px;
-    padding: 88px 100px 0;
-    max-width: 1424px;
-    margin-inline: auto;
+    max-width: 1398px;
+    margin: 0 auto;
+    padding: 112px 98px 24px;
+    border: 1px solid var(--f-border);
+    border-radius: 16px 16px 0 0;
+    background: var(--f-card);
+    overflow: hidden;
+    isolation: isolate;
   }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 6.3px;
-    font-size: 18px;
-    font-weight: var(--fw-semibold);
-    letter-spacing: -0.18px;
-    border-radius: 8px;
+  /* Dark only: Figma "glow / slash lights" (warm bottom-left corner, cool light bottom) */
+  .glow {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--glow) left bottom / 100% auto no-repeat;
   }
-  .tagline {
-    margin-top: 16px;
-    font-size: 15px;
-    line-height: 24px;
-    letter-spacing: -0.1px;
-    color: var(--color-ink-2);
+  :global([data-theme='dark']) .glow {
+    display: block;
   }
-  .badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 28px;
-  }
-  .col {
-    padding-top: 4px;
-  }
-  .col-title {
-    font-size: 14px;
-    font-weight: var(--fw-semibold);
-    line-height: 20px;
-    letter-spacing: -0.1px;
-  }
-  .col ul {
+
+  /* ---------- heading ---------- */
+  .head {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin-top: 16px;
-  }
-  .col a,
-  .legal a {
-    color: var(--color-ink-2);
-    border-radius: 4px;
-    transition: color var(--dur-base) var(--ease-out);
-  }
-  .col a {
-    font-size: 15px;
-    line-height: 20px;
-    letter-spacing: -0.15px;
-    white-space: nowrap;
-  }
-  .col a {
-    display: inline-block;
-    transition:
-      color var(--dur-base) var(--ease-out),
-      translate var(--dur-base) var(--ease-out);
-  }
-  .col a:hover,
-  .legal a:hover {
-    color: var(--color-ink);
-  }
-  @media (hover: hover) {
-    .col a:hover {
-      translate: 3px 0;
-    }
-  }
-  /* brand reveal (user brief 2026-11-10): the wordmark rises out of the card's
-     bottom edge and its gradient brightens into place */
-  :global(.fx) .wordmark:not(:global(.is-in)) {
-    opacity: 0;
-  }
-  :global(.fx) .wordmark:global(.is-in) {
-    animation: wordmark-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
-  }
-  @keyframes wordmark-in {
-    from {
-      opacity: 0;
-      translate: 0 28%;
-      letter-spacing: -0.01em;
-    }
-  }
-  .bottom {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    margin-top: 52px;
-    padding-top: 22px;
-    border-top: 1px solid var(--footer-divider, rgba(11, 16, 32, 0.1));
+    gap: 20px;
+    text-align: center;
   }
-  .copy {
-    font-size: 13px;
-    line-height: 18px;
-    letter-spacing: -0.1px;
-    color: var(--color-ink-3);
+  .title {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    font-weight: var(--fw-semibold);
+    line-height: 52px;
+    letter-spacing: -0.03em;
+    color: var(--f-title);
   }
-  .legal {
-    display: flex;
-    gap: 24px;
+  .sub {
+    width: 646px;
+    max-width: 100%;
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.01em;
+    color: var(--f-sub);
+  }
+
+  /* ---------- two columns: 432 | 128 | 400 ---------- */
+  .play {
+    display: grid;
+    grid-template-columns: 432px 400px;
+    justify-content: space-between;
+    align-items: start;
+    max-width: 960px;
+    margin: 64px auto 0;
+  }
+  .step {
     font-size: 13px;
     font-weight: var(--fw-medium);
-    line-height: 18px;
-    letter-spacing: -0.1px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    white-space: pre;
+    color: var(--f-step);
   }
-  /* Static language display (approved: no dropdown, no chevron) */
-  .end {
-    justify-self: end;
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 96px);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 122px;
+    padding: 12px 8px 13px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--f-off);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background 250ms var(--ease-out),
+      translate 200ms var(--ease-out);
+  }
+  .app[aria-pressed='true'] {
+    background: var(--on-l);
+  }
+  :global([data-theme='dark']) .app[aria-pressed='true'] {
+    background: var(--on-d);
+  }
+  @media (hover: hover) {
+    .app:hover {
+      translate: 0 -2px;
+    }
+  }
+  .app:focus-visible {
+    outline: 2px solid var(--f-focus);
+    outline-offset: 2px;
+  }
+  .slot {
+    position: relative;
+    width: 48px;
+    height: 48px;
+  }
+  /* 22px check badge at the tile's top-right (Figma x34 y−8 on the 48px slot) */
+  .chk {
+    position: absolute;
+    left: 34px;
+    top: -8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    background:
+      var(--chk) center / 22px 22px no-repeat,
+      linear-gradient(180deg, #5aaeff, #2f7bff);
+    box-shadow: 0 2.444px 4.889px rgb(47 123 255 / 0.3);
+    opacity: 0;
+    scale: 0.5;
+    transition:
+      opacity 200ms var(--ease-out),
+      scale 250ms cubic-bezier(0.34, 1.45, 0.64, 1);
+  }
+  .app[aria-pressed='true'] .chk {
+    opacity: 1;
+    scale: 1;
+  }
+  .nm {
+    font-size: 12px;
+    font-weight: var(--fw-semibold);
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: var(--f-name);
+    white-space: nowrap;
+  }
+  .pr {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: var(--f-price);
+  }
+
+  /* ---------- CTA (fixed under the grid) ---------- */
+  .cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 8px 6px 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #5aaeff, #2f7bff);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 6px 8px rgb(47 123 255 / 0.28);
+    font-size: 16px;
+    font-weight: var(--fw-semibold);
+    line-height: 24px;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--f-focus);
+    outline-offset: 3px;
+  }
+  :global([data-theme='dark']) .btn {
+    background: #ffffff;
+    color: #09090b;
+    box-shadow: none;
+  }
+  .chip {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #2f7bff;
+    box-shadow:
+      0 1px 1px rgb(20 14 90 / 0.25),
+      inset 0 -1px 0 rgb(20 14 90 / 0.08);
+    transition: rotate var(--dur-base, 250ms) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .btn:hover .chip {
+      rotate: 45deg;
+    }
+  }
+  :global([data-theme='dark']) .chip {
+    background: #e5e5e4;
+    color: #09090b;
+  }
+  .fine {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: var(--f-price);
+  }
+
+  /* ---------- printer (Figma 400 × 500: body y40, thickness y50, feet y130,
+     tear bar y106, receipt y112) ---------- */
+  .printer-col {
+    position: relative;
+    box-sizing: border-box;
+    width: 400px;
+    min-height: 500px;
+    padding: 112px 0 21px; /* receipt y112; ≥21px under the torn edge (Figma 479 → 500) */
+  }
+  .printer-col > .step {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .printer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 400px;
+    height: 140px;
+    z-index: 2;
+  }
+  .foot {
+    position: absolute;
+    top: 130px;
+    width: 34px;
+    height: 8px;
+    border-radius: 4px;
+    background: #2a2a2c;
+    box-shadow: 0 2px 3px rgb(0 0 0 / 0.25);
+  }
+  .fl {
+    left: 8px;
+  }
+  .fr {
+    left: 358px;
+  }
+  .thick {
+    position: absolute;
+    left: 0;
+    top: 50px;
+    box-sizing: border-box;
+    width: 400px;
+    height: 84px;
+    border: 1px solid rgb(0 0 0 / 0.8);
+    border-radius: 22px;
+    background: linear-gradient(90deg, #050506 0%, #1b1c1f 12%, #232428 50%, #1b1c1f 88%, #050506 100%);
+    box-shadow:
+      inset 0 -1px 0 rgb(255 255 255 / 0.08),
+      0 3px 4px rgb(0 0 0 / 0.22),
+      0 16px 30px rgb(0 0 0 / 0.28);
+  }
+  .body {
+    position: absolute;
+    left: 0;
+    top: 40px;
+    box-sizing: border-box;
+    width: 400px;
+    height: 84px;
+    border: 1px solid rgb(0 0 0 / 0.7);
+    border-radius: 22px;
+    overflow: hidden;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 1px, rgb(255 255 255 / 0.025) 1px 2px),
+      linear-gradient(90deg, rgb(0 0 0 / 0.35) 0%, rgb(0 0 0 / 0) 7%, rgb(0 0 0 / 0) 93%, rgb(0 0 0 / 0.35) 100%),
+      linear-gradient(90deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.08) 28%, rgb(255 255 255 / 0) 50%, rgb(255 255 255 / 0.05) 74%, rgb(255 255 255 / 0) 100%),
+      linear-gradient(180deg, rgb(255 255 255 / 0) 8%, rgb(255 255 255 / 0.16) 20%, rgb(255 255 255 / 0) 34%),
+      linear-gradient(180deg, #3b3c40 0%, #28292c 30%, #1a1b1d 70%, #0f0f11 100%);
+    box-shadow:
+      inset 0 -3px 6px rgb(0 0 0 / 0.45),
+      inset 0 6px 8px rgb(255 255 255 / 0.07),
+      inset 0 2px 0 rgb(255 255 255 / 0.28),
+      0 2px 3px rgb(0 0 0 / 0.12);
+  }
+  .body > * {
+    position: absolute;
+  }
+  .slot-n {
+    left: 11px;
+    top: 55px;
+    width: 376px;
+    height: 25px;
+  }
+  .brand-l {
+    left: 25px;
+    top: 21px;
+    width: 18px;
+    height: 18px;
+  }
+  .plabel {
+    left: 51px;
+    top: 24px;
+    font-size: 13px;
+    font-weight: var(--fw-semibold);
+    line-height: 16px;
+    color: rgb(255 255 255 / 0.55);
+    text-shadow: 0 -1px 0 rgb(0 0 0 / 0.6);
+  }
+  /* "Printing…" + LED only while the print animation runs */
+  .status {
+    left: 303px;
+    top: 26px;
+    font-size: 10px;
+    font-weight: var(--fw-medium);
+    line-height: 12px;
+    color: rgb(255 255 255 / 0.4);
+    text-shadow: 0 -1px 0 rgb(0 0 0 / 0.6);
+  }
+  .led {
+    left: 359px;
+    top: 26px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow:
+      0 0 0 1.5px rgb(52 211 153 / 0.25),
+      0 0 6px rgb(52 211 153 / 0.8);
+  }
+  .status,
+  .led {
+    opacity: 0;
+    transition: opacity 120ms linear;
+  }
+  .is-printing .status,
+  .is-printing .led {
+    opacity: 1;
+  }
+  .is-printing .led {
+    animation: led 250ms ease-in-out infinite alternate;
+  }
+  @keyframes led {
+    to {
+      opacity: 0.45;
+    }
+  }
+  .tear {
+    position: absolute;
+    left: 34px;
+    top: 106px;
+    z-index: 3;
+    width: 332px;
+    height: 9px;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+  }
+  .tear svg {
+    display: block;
+  }
+  .hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 160px;
+    font-size: 13px;
+    line-height: 16px;
+    text-align: center;
+    color: var(--f-step);
+    transition: opacity 200ms var(--ease-out);
+  }
+  .footer:not([data-picked='0']) .hint {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* ---------- receipt (320 wide, comes out of the slot) ---------- */
+  .paper {
+    position: relative;
+    z-index: 1;
+    margin-left: 40px;
+    width: 320px;
+    padding-bottom: 8px; /* torn edge */
+    clip-path: inset(0 -48px -64px -48px); /* hides the paper above the slot */
+  }
+  .paper[hidden] {
+    display: none;
+  }
+  .receipt {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 44px 24px 20px;
+    background: var(--paper);
+    box-shadow:
+      0 16px 32px -12px rgb(15 18 26 / 0.05),
+      0 4px 12px rgb(15 18 26 / 0.04),
+      0 1px 2px rgb(15 18 26 / 0.05);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 13px;
+    color: #2a2c31;
+  }
+  .receipt::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 8px;
+    background: var(--torn);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0H16L8 8Z'/%3E%3C/svg%3E") 0 0 / 16px 8px repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0H16L8 8Z'/%3E%3C/svg%3E") 0 0 / 16px 8px repeat-x;
+  }
+  .paper.is-in .receipt {
+    animation: feed 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .paper.is-out .receipt {
+    animation: feed 350ms cubic-bezier(0.55, 0, 0.75, 0.3) reverse forwards;
+  }
+  @keyframes feed {
+    from {
+      translate: 0 calc(-100% - 8px);
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  .r-head {
+    font-weight: 700;
+    text-align: center;
+    color: #0a0a0c;
+  }
+  .dash {
+    font-size: 10px;
+    line-height: 12px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    color: #c4c6cc;
+  }
+  .lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row,
+  .lines :global(.row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+  }
+  .lines :global(.is-new) {
+    animation: type 420ms steps(12, end);
+  }
+  @keyframes type {
+    from {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0.4;
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+  }
+  .your {
+    font-weight: 700;
+    color: #0a0a0c;
+  }
+  .hid-l {
+    font-size: 9px;
+    line-height: 11px;
+    color: #8b8e97;
+  }
+  .hid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0.85;
+    font-size: 10px;
+    line-height: 12px;
+    white-space: nowrap;
+    color: #a3a6ad;
+  }
+  .lft {
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  .lang {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: var(--radius-pill);
-    background: var(--color-fill-1);
-    font-size: 13px;
-    font-weight: var(--fw-medium);
-    line-height: 18px;
-    letter-spacing: -0.1px;
+  .hid i,
+  .hid b {
+    height: 8px;
+    border-radius: 2px;
+    background: rgb(0 0 0 / 0.1);
+  }
+  .hid b {
+    width: 36px;
+  }
+  .total {
+    font-weight: 700;
+    color: #0a0a0d;
+  }
+  .total > span:first-child {
+    font-size: 12px;
+    line-height: 14px;
+    color: #0a0a0c;
+  }
+  .total > span:last-child {
+    font-size: 16px;
+    line-height: 19px;
+  }
+  .total em {
+    font-style: normal;
+    color: #2f7bff;
+  }
+  .avg {
+    font-size: 9px;
+    line-height: 11px;
+    text-align: center;
+    color: #0a0a0c;
   }
 
-  .wordmark {
-    position: absolute;
-    left: 50%;
-    top: 480px;
-    transform: translateX(-50%);
-    font-size: min(330px, 22.9vw);
-    font-weight: var(--fw-bold);
-    line-height: 1;
-    letter-spacing: -0.035em;
-    white-space: nowrap;
-    color: transparent;
-    background: linear-gradient(
-      180deg,
-      /* 60/30/10: neutral ink wordmark (was an indigo gradient) */
-      rgb(11 16 32 / 0.9) 10%,
-      rgb(11 16 32 / 0.7) 42%,
-      rgb(11 16 32 / 0.3) 72%,
-      rgba(11, 16, 32, 0) 97%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    user-select: none;
-    pointer-events: none;
+  /* ---------- bottom bar ---------- */
+  .bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 1200px;
+    min-height: 64px;
+    margin: 0 auto; /* Frame 175 ends at y805 = bottom bar y */
+    padding: 20px 0 13px; /* 1px rule + 20 + 30 + 13 = Figma h64 */
+    border-top: 1px solid var(--f-rule);
   }
-  /* dark only: fades out toward the bottom (user, 2026-11-12) */
-  :global([data-theme='dark']) .wordmark {
-    -webkit-mask-image: linear-gradient(180deg, #000 12%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.15) 68%, transparent 82%);
-    mask-image: linear-gradient(180deg, #000 12%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.15) 68%, transparent 82%);
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    font-weight: var(--fw-semibold);
+    line-height: 24px;
+    letter-spacing: -0.01em;
+    color: var(--f-title);
+    text-decoration: none;
+  }
+  .logo-tile {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 24px;
+    height: 25px;
+    border: 1px solid rgb(0 0 0 / 0.06);
+    border-radius: 6px;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 50%, #ececf0 100%);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 2px 4px rgb(0 0 0 / 0.06),
+      0 1px 2px rgb(0 0 0 / 0.06);
+  }
+  :global([data-theme='dark']) .logo-tile {
+    border-color: rgb(255 255 255 / 0.08);
+    background: linear-gradient(180deg, #26262a, #18181b);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 1px 3px rgb(0 0 0 / 0.4);
+  }
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+  }
+  .links a,
+  .copy {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: var(--f-link);
+    text-decoration: none;
+  }
+  .copy {
+    color: var(--f-copy);
+  }
+  .links a:hover {
+    color: var(--f-title);
+  }
+  .links a:focus-visible,
+  .brand:focus-visible,
+  .theme:focus-visible {
+    outline: 2px solid var(--f-focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 332px;
+  }
+  .theme {
+    display: flex;
+    gap: 2px;
+    padding: 2px; /* + 1px border = Figma's 3px inset; switch 56 × 30 */
+    border: 1px solid var(--seg-line);
+    border-radius: 999px;
+    background: var(--seg-bg);
+    cursor: pointer;
+  }
+  .seg {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    color: var(--f-price);
+  }
+  .s-light {
+    background: #ffffff;
+    color: #2f7bff;
+  }
+  :global([data-theme='dark']) .s-light {
+    background: none;
+    color: var(--f-price);
+  }
+  :global([data-theme='dark']) .s-dark {
+    background: rgb(255 255 255 / 0.1);
+    color: #5aaeff;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .smoke :global(.texture) {
+    .app,
+    .chk,
+    .chip,
+    .hint {
+      transition: none;
+    }
+    .app:hover {
+      translate: none;
+    }
+    .paper.is-in .receipt,
+    .paper.is-out .receipt,
+    .lines :global(.is-new),
+    .is-printing .led {
       animation: none;
     }
   }
 
-  @media (max-width: 1199px) {
-    .inner {
-      grid-template-columns: 1fr 1fr 1.6fr 1fr;
-      column-gap: 32px;
-      padding: 72px var(--gutter) 0;
+  /* ---------- 1024–1279: same layout, tighter side padding ---------- */
+  @media (max-width: 1279px) {
+    .card {
+      padding-inline: 32px;
     }
-    .brand-col {
-      grid-column: 1 / -1;
-      margin-bottom: 48px;
+    .meta {
+      width: auto;
     }
-    .col:nth-of-type(1) {
-      grid-column: 1 / 2;
+    .right {
+      gap: 32px;
     }
   }
+
+  /* ---------- < 1024: only the bottom bar, stacked and centred ---------- */
   @media (max-width: 1023px) {
+    .footer {
+      padding: 0 8px;
+    }
     .card {
-      min-height: 0;
-      padding-bottom: 34vw;
-      border-radius: 24px 24px 0 0;
+      padding: 40px 20px 24px;
     }
-    .inner {
-      grid-template-columns: 1fr 1fr;
-      row-gap: 40px;
-    }
-    .brand-col {
-      margin-bottom: 0;
-    }
-    .col:nth-of-type(2) {
-      grid-column: 1 / -1;
-      grid-row: 3;
-    }
-    .col a {
-      white-space: normal;
+    .guess {
+      display: none;
     }
     .bottom {
-      margin-top: 8px;
-      grid-template-columns: 1fr auto;
-      row-gap: 16px;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 0;
+      padding: 0;
+      border-top: 0;
+    }
+    .right {
+      flex-direction: column;
+      gap: 12px;
+    }
+    .links {
+      justify-content: center;
+      gap: 0 4px;
+    }
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 10px;
+      font-size: 15px;
+    }
+    .brand {
+      min-height: 44px;
+    }
+    .meta {
+      flex-direction: column;
+      gap: 16px;
     }
     .copy {
-      grid-column: 1 / -1;
+      font-size: 15px;
+      line-height: 20px;
     }
-    .lang {
-      justify-self: end;
+    .seg {
+      width: 38px;
+      height: 38px;
+      border-radius: 19px;
     }
-    .wordmark {
-      top: auto;
-      bottom: -6vw;
-    }
-  }
-
-  /* ---- Dark footer (2026-11-14 polish) ----
-     Same language as the dark hero: navy surface, the light smoke texture glowing
-     indigo (screen) behind the wordmark, an aurora from below, a lit wordmark. */
-  :global([data-theme='dark']) .smoke .smoke-gl {
-    /* bluer, deeper indigo than --tex-indigo (which reads grey-mauve on dark) */
-    filter: grayscale(1) sepia(1) saturate(6) hue-rotate(186deg) brightness(0.7);
-    mix-blend-mode: screen;
-    opacity: 0.45;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 38%, #000 70%, #000 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, transparent 38%, #000 70%, #000 100%);
-  }
-  :global([data-theme='dark']) .smoke .dark-smoke {
-    display: none;
-  }
-  .aurora,
-  .sheen-top {
-    position: absolute;
-    pointer-events: none;
-  }
-  .aurora {
-    left: 50%;
-    bottom: -220px;
-    width: 1500px;
-    height: 620px;
-    transform: translateX(-50%);
-    background:
-      radial-gradient(closest-side, rgb(var(--brand-rgb) / 0.12) 0%, rgb(var(--brand-rgb) / 0.04) 45%, transparent 100%); /* 60/30/10: was .28 */
-    filter: blur(24px);
-  }
-  .sheen-top {
-    /* light falling on the top edge — replaces the stroke */
-    left: 50%;
-    top: -160px;
-    width: 1100px;
-    height: 320px;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgb(var(--brand-light-rgb) / 0.14), transparent);
-  }
-  .inner {
-    position: relative;
-    z-index: 1;
-  }
-  .wordmark {
-    z-index: 1;
-  }
-  :global([data-theme='dark']) .wordmark {
-    /* brand indigo, lit only at the very top; no filter (a drop-shadow on clipped
-       text painted a box-shaped glow) */
-    background: linear-gradient(
-      180deg,
-      /* 60/30/10: soft white → navy wordmark (was indigo) */
-      #eceef4 0%,
-      #b9bfd2 26%,
-      #7a84a6 52%,
-      #3a4260 76%,
-      rgb(58 66 96 / 0) 96%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    text-shadow: none;
-    filter: none;
   }
 </style>
-

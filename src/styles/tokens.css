@@ -1,144 +1,249 @@
 /*
- * CentryAI design tokens — 2026-11-14 rebrand: indigo brand, navy dark theme, Geist.
- * Semantic rules: brand (indigo) = CTAs, links, brand fills only; success (mint) =
- * money saved / healthy subs only; zombie (coral) = zombie only; warning (amber).
- * Zombie score scale: 0–39 success, 40–69 warning, 70–100 zombie.
+ * CentryAI design tokens — Nov 2026 redesign (DESIGN_SPEC.md §2–§5).
+ * Previous system (indigo brand, navy dark, Geist, Instrument Serif) is in
+ * _backup/tokens.pre-nov-redesign.css.
  *
- * (previous header) CentryAI design tokens — Figma "Home 2" (light) and "Home 2 — Dark".
- * Light values live on :root and on .theme-light (phone app screens stay
- * light in both themes, as in Figma). Dark overrides are at the bottom.
+ * Colour has one job each:
+ *   act      = brand blue (light) / white (dark)
+ *   zombie   = coral (zombie / warn only)
+ *   success  = mint (money saved / paid only)
+ * Brand gradient Sky → Azure (#7DD8FF → #2F7BFF) is for logo / splash / empty-state
+ * art only; in the Light landing theme brand blue is also the CTA colour.
+ * No purple / indigo anywhere.
+ *
+ * Light values live on :root and .theme-light (phone app screens wrapped in
+ * .theme-light stay light). Dark overrides: :root[data-theme='dark'] / .theme-dark.
+ * Old variable names are kept and re-pointed so components keep working.
  */
 :root,
 .theme-light {
   color-scheme: light;
+
   /* ---------- Colour: surfaces ---------- */
-  --color-page: #f7f8fb;
+  --color-page: #f6f6f7;
   --color-surface: #ffffff;
-  --color-surface-muted: #f1f3f8;
-  --color-border: #e6e8f0;
-  /* raised tile on a card (icon tiles in mocks) */
+  --color-surface-muted: #efeff1;
+  --color-border: rgba(0, 0, 0, 0.07);
   --color-surface-raised: #ffffff;
   /* text-field surface (waitlist email input) */
-  --surface-input: linear-gradient(180deg, #ffffff 0%, #f1f2f4 100%);
-  --color-dark-1: #22232a;
-  --color-dark-2: #0d0e11;
-  --gradient-dark-card: linear-gradient(141.43deg, var(--color-dark-1) 0%, var(--color-dark-2) 71.43%);
-  /* Store badge (Google Play) */
-  --gradient-dark-button: linear-gradient(180deg, #26262a 0%, #0b0b0c 100%);
-  --gradient-dark-button-hover: linear-gradient(180deg, #34343a 0%, #17171a 100%);
-  /* Standard dark button (latest Figma): 48px, 12px radius */
-  /* Primary CTA = brand indigo (both themes) */
-  --gradient-btn: linear-gradient(180deg, #6a5ff0 0%, #5246e8 100%);
-  --gradient-btn-hover: linear-gradient(180deg, #7569f3 0%, #5a4eec 100%);
-  --gradient-btn-mint: var(--gradient-btn);
-  /* text on the primary (dark-in-light / light-in-dark) button and Google Play badge */
+  --surface-input: linear-gradient(180deg, #ffffff 0%, #f3f3f4 100%);
+  /* dark card used inside the light theme (privacy panel etc.) = dark-theme card */
+  --color-dark-1: #121317;
+  --color-dark-2: #0b0c0e;
+
+  /* ---------- Buttons (§2, §4) ---------- */
+  /* Primary CTA — Light: brand blue gradient */
+  --gradient-btn: linear-gradient(180deg, #5aaeff 0%, #2f7bff 100%);
+  --gradient-btn-hover: linear-gradient(180deg, #6bb7ff 0%, #4289ff 100%);
+  --shadow-btn:
+    0 6px 16px 0 rgba(47, 123, 255, 0.28),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
   --color-btn-ink: #ffffff;
-  /* ink on the platform store badge (dark in light theme, white badge in dark theme) */
+  /* Nav "Download app": h44 pill, same fill as the primary CTA */
+  --nav-button-h: 44px;
+  /* Google Play badge — Light: #0A0A0C, shadow + 14% inset highlight */
+  --gradient-dark-button: linear-gradient(180deg, #0a0a0c 0%, #0a0a0c 100%);
+  --gradient-dark-button-hover: linear-gradient(180deg, #1c1c1f 0%, #121214 100%);
+  --shadow-store-badge:
+    0 6px 16px 0 rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
   --color-store-ink: #ffffff;
-  /* White control (App Store badge, email input) */
-  --gradient-control: linear-gradient(180deg, #ffffff 0%, #f1f2f4 100%);
-  --elevation-control:
-    0 0 1.5px 0 rgba(15, 20, 41, 0.07),
-    0 1px 2px 0 rgba(15, 20, 41, 0.1),
-    0 6px 14px -4px rgba(15, 20, 41, 0.1),
-    0 16px 28px -10px rgba(15, 20, 41, 0.06),
-    inset 0 1px 0 0 #fff,
-    inset 0 -1px 0 0 rgba(0, 0, 0, 0.05);
-  /* Glossy mint badge */
-  --gradient-badge: linear-gradient(180deg, #675df9 0%, #5246e8 50%, #4a3fd6 100%);
-  --gradient-nav-button: var(--gradient-btn);
-  --gradient-nav-button-hover: var(--gradient-btn-hover);
-  --gradient-mint: linear-gradient(135deg, #8b83ff 0%, #5246e8 71.43%);
-  --gradient-brand: linear-gradient(135deg, #8b83ff 0%, #5246e8 100%);
+  --store-badge-h: 54px;
+  /* App Store badge (coming soon) — Light: #000 @3%, border #000 @14% */
+  --gradient-control: linear-gradient(180deg, rgba(0, 0, 0, 0.03) 0%, rgba(0, 0, 0, 0.03) 100%);
+  --color-control-border: rgba(0, 0, 0, 0.14);
+
+  /* ---------- Brand moment (logo / splash / empty state — never buttons) ---------- */
+  --color-brand-sky: #7dd8ff;
+  --color-brand-azure: #2f7bff;
+  --gradient-brand: linear-gradient(135deg, #7dd8ff 0%, #2f7bff 100%);
+  /* legacy names, re-pointed */
 
   /* ---------- Colour: ink ---------- */
-  /* text-primary / text-secondary / text-muted */
-  --color-ink: #0b1020;
-  --color-ink-1: #0b1020;
-  --color-ink-2: #4a5270;
-  /* text-muted: spec #6B7391 measured 4.2–4.4:1 on the light backgrounds; #656C88 passes AA (≥4.67:1) */
-  --color-ink-3: #656c88;
-  --color-ink-4: #9ba2ba;
+  --color-ink: #0a0a0c;
+  --color-ink-1: #0a0a0c;
+  /* body / lede */
+  --color-ink-2: #5c5f69;
+  /* muted / descriptions */
+  --color-ink-3: #6e717b;
+  --color-ink-4: #8b8e97;
+  --color-eyebrow: #8b8e97;
   /* grey second line of two-tone headings */
-  --color-heading-2: #6b7391;
-  --color-ink-soft: rgba(11, 16, 32, 0.6);
-  --color-link: rgba(11, 16, 32, 0.7);
-  --color-hairline: #e6e8f0;
-  --color-fill-1: rgba(11, 16, 32, 0.05);
-  --color-fill-2: rgba(11, 16, 32, 0.06);
-  --color-fill-3: rgba(11, 16, 32, 0.1);
-  --color-fill-ios: rgba(107, 115, 145, 0.08);
+  --color-heading-2: #6e717b;
+  /* hero H1 fill (top → bottom) */
+  --gradient-hero-ink: linear-gradient(180deg, #0a0a0c 0%, #44474f 100%);
+  --color-ink-soft: rgba(10, 10, 12, 0.6);
+  --color-link: rgba(10, 10, 12, 0.7);
+  --color-hairline: rgba(0, 0, 0, 0.07);
+  /* subtle fills: #0A0A0C at 3–8% */
+  --color-fill-1: rgba(10, 10, 12, 0.03);
+  --color-fill-2: rgba(10, 10, 12, 0.05);
+  --color-fill-3: rgba(10, 10, 12, 0.08);
+  --color-fill-ios: rgba(10, 10, 12, 0.04);
 
   /* ---------- Colour: brand + status ---------- */
-  --color-brand: #5246e8;
-  --color-brand-text: #5246e8;
-  --color-brand-light: #7b71f0;
-  --color-brand-deep: #4338ca;
-  --color-brand-soft: rgba(82, 70, 232, 0.12);
-  --color-brand-tint: #eeedfe;
+  --color-brand: #2f7bff;
+  /* text-safe blue on white (≈4.8:1) */
+  --color-brand-text: #1a66e8;
+  --color-brand-light: #5aaeff;
+  --color-brand-deep: #1f63e0;
+  --color-brand-soft: rgba(47, 123, 255, 0.12);
+  --color-brand-tint: #eaf2ff;
   --color-on-brand: #ffffff;
-  --brand-rgb: 82 70 232;
-  --brand-light-rgb: 123 113 240;
+  --brand-rgb: 47 123 255;
+  --brand-light-rgb: 90 174 255;
   --color-success: #059669;
   --color-success-soft: rgba(5, 150, 105, 0.12);
   --success-rgb: 5 150 105;
-  --color-zombie: #e04a3a;
-  --color-zombie-soft: rgba(224, 74, 58, 0.1);
-  --zombie-rgb: 224 74 58;
+  --color-zombie: #e5484d;
+  --color-zombie-soft: rgba(229, 72, 77, 0.1);
+  --zombie-rgb: 229 72 77;
   --color-warning: #b7791f;
   --color-warning-soft: rgba(183, 121, 31, 0.12);
   --warning-rgb: 183 121 31;
-  /* text-safe variants (WCAG AA ≥4.5:1 on #F1F3F8–#FFF and on their own 10–12% tints); fills keep the spec colours */
+  /* text variants: small zombie text (chips) uses the darker #CE2C32 for contrast;
+     #E5484D stays for zombie fills */
   --color-success-text: #047351;
-  --color-zombie-text: #bf3f31;
+  --color-zombie-text: #ce2c32;
   --color-warning-text: #966319;
   /* glass card */
   --glass-fill: rgba(255, 255, 255, 0.72);
-  --glass-border: #e6e8f0;
+  --glass-border: rgba(0, 0, 0, 0.07);
   --glass-blur: 20px;
   /* legacy names, re-pointed: "mint" was the old brand */
-  --color-mint: var(--color-brand);
-  --color-mint-2: var(--color-brand-deep);
-  --color-mint-ink: var(--color-brand-text);
-  --color-mint-ink-2: var(--color-brand-text);
-  --color-mint-soft: var(--color-brand-soft);
-  --color-danger: var(--color-zombie);
-  --color-danger-2: var(--color-zombie);
-  --color-danger-soft: var(--color-zombie-soft);
 
-  /* ---------- Typography ---------- */
-  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  /* Instrument Serif Italic: ONLY the accent word in the hero H1 */
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  /* Body text */
-  --text-body: 16px;
-  --text-body-lh: 26px;
-  /* Phone app screens (Figma: SF Pro). Apple devices get the real system SF Pro;
-     everything else falls back to Geist.
-     Figma renders SF Pro with its Display shapes at every size, so the screens set
-     'opsz' 32 (see .screen-frame) — measured within ~2% of Figma's text widths. */
-  --font-phone: system-ui, -apple-system, BlinkMacSystemFont, 'Geist', ui-sans-serif, sans-serif;
-  /* Geist weights */
+  /* ---------- Cards (§2) ---------- */
+  --card-fill: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.07);
+  /* dark theme uses a gradient border; light is flat */
+  --card-border-gradient: linear-gradient(180deg, rgba(0, 0, 0, 0.07) 0%, rgba(0, 0, 0, 0.07) 100%);
+  --card-shadow:
+    0 1px 2px 0 rgba(0, 0, 0, 0.04),
+    0 12px 32px 0 rgba(0, 0, 0, 0.05);
+
+  /* ---------- Chips (§4) ---------- */
+  --chip-h: 29px;
+  --chip-radius: 14.5px;
+  --chip-font-size: 13px;
+  --chip-fill: rgba(0, 0, 0, 0.05);
+  /* price tag (zombie): coral pill, white text */
+  --tag-zombie-ink: #ffffff;
+
+  /* ---------- Glows (§5) — inside cards only, clipped by the card ----------
+     Solid colour layer masked by a radial alpha ramp. Use either:
+       background: var(--glow-cool-color); mask-image: var(--glow-mask);
+     or the pre-multiplied var(--glow-cool) / var(--glow-warm) backgrounds. */
+  --glow-mask: radial-gradient(
+    closest-side,
+    #fff 0%,
+    rgba(255, 255, 255, 0.45) 35%,
+    rgba(255, 255, 255, 0.12) 70%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  --glow-cool-rgb: 47 123 255;
+  --glow-cool-alpha: 0.22;
+  --glow-warm-rgb: 255 186 112;
+  --glow-warm-alpha: 0.45;
+
+  /* ---------- App screens (Dark only, §2 "Colour roles") ---------- */
+  --app-bg: #0a0a0c;
+  --app-bg-screen: #080808;
+  --app-surface: #141416;
+  --app-elevated: #1c1c1e;
+  --app-text: #f2f2f2;
+  --app-text-2: #8e8e93;
+  --app-text-3: #6e6e73;
+  --app-divider: rgba(255, 255, 255, 0.06);
+  --app-primary: #ffffff;
+  --app-primary-ink: #0a0a0b;
+  --app-secondary: rgba(255, 255, 255, 0.08);
+  --app-secondary-ink: #f2f2f2;
+  --app-zombie: #ff6b5a;
+  --app-zombie-soft: rgba(255, 107, 90, 0.12);
+  --app-success: #5ee0a8;
+  --app-success-soft: rgba(94, 224, 168, 0.12);
+  --app-brand: linear-gradient(135deg, #7dd8ff 0%, #2f7bff 100%);
+  /* card base + vortex / card accents (§6): sky, teal, rose, coral, amber */
+  --app-card: #0e0e10;
+  --app-sky: #7dd8ff;
+  --app-teal: #14c2b3;
+  --app-rose: #ff3d8c;
+  --app-coral: #ff6b59;
+  --app-amber: #ffb861;
+  --app-top-shade: linear-gradient(
+    180deg,
+    #202125 0%,
+    rgba(22, 23, 25, 0.75) 35%,
+    rgba(13, 13, 14, 0.3) 70%,
+    rgba(13, 13, 14, 0) 100%
+  );
+
+  /* ---------- Typography (§3) ---------- */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading);
+  /* small figure labels only */
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* legacy: the serif accent is gone (no serif-italic accent words) */
+  --font-serif: var(--font-heading);
+  /* Phone app screens: Inter */
+  --font-phone: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, ui-sans-serif, sans-serif;
+
+  --fw-light: 300;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
 
+  /* Body: Inter Regular 16 / 150% */
+  --text-body: 16px;
+  --text-body-lh: 24px;
+  /* Lede: Inter Regular 21 / 27 */
+  --text-lede: 21px;
+  --text-lede-lh: 27px;
+  /* Eyebrow: Inter Medium 14, sentence case, no tracking */
+  --text-eyebrow: 14px;
+  --text-eyebrow-lh: 20px;
+  --tracking-eyebrow: 0;
+  /* Labels / buttons: Inter SemiBold 13–16, −1% */
+  --tracking-label: -0.01em;
+  /* Headings: Plus Jakarta Sans */
+  --text-h1: 64px;
+  --text-h1-lh: 68px;
+  --tracking-h1: -0.035em;
+  --text-h2: 48px;
+  --text-h2-lh: 50px;
+  --tracking-h2: -0.025em;
+  --text-h2-stats: 56px;
+  --text-h2-stats-lh: 1.04;
+  --text-h3: 28px;
+  --text-h3-lh: 32px;
+  --tracking-h3: -0.015em;
+  --text-stat: 84px;
+  --text-stat-lh: 1;
+  --tracking-stat: -0.035em;
+  --text-stat-hero: 176px;
+  --tracking-stat-hero: -0.045em;
+  --text-numeral: 440px;
+  --tracking-numeral: -0.035em;
+  /* Store badge label: Inter SemiBold 21, −0.2px */
+  --text-store-label: 21px;
+  --tracking-store-label: -0.2px;
+
   /* ---------- Radii ---------- */
   --radius-pill: 999px;
   --radius-section: 32px;
-  --radius-card: 28px;
+  --radius-card: 16px;
   --radius-tile: 24px;
   --radius-panel: 22px;
   --radius-inner: 20px;
   --radius-button: 12px;
 
   /* ---------- Product mock-ups (illustration cards) ---------- */
-  --mock-ink-rgb: 11, 16, 32;
-  --mock-hair: rgba(11, 16, 32, 0.1);
-  --mock-row: #f1f3f8;
-  --bar-past: rgba(11, 16, 32, 0.1);
+  --mock-ink-rgb: 10, 10, 12;
+  --mock-hair: rgba(10, 10, 12, 0.08);
+  --mock-row: #f3f3f4;
+  --bar-past: rgba(10, 10, 12, 0.08);
 
   /* ---------- Top-edge highlights (inner white line) ---------- */
   --hl-100: #ffffff;
@@ -147,33 +252,27 @@
   --hl-50: rgba(255, 255, 255, 0.5);
   --hl-35: rgba(255, 255, 255, 0.35);
 
-  /* ---------- Elevation (Figma effect styles) ---------- */
+  /* ---------- Elevation (neutral black, no navy tint) ---------- */
   --elevation-small:
-    0 1px 2px 0 rgba(28, 36, 70, 0.08),
-    0 4px 10px -3px rgba(28, 36, 70, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.06),
+    0 4px 10px -3px rgba(0, 0, 0, 0.08),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
   --elevation-medium:
-    0 1px 3px 0 rgba(28, 36, 70, 0.05),
-    0 14px 32px -10px rgba(28, 36, 70, 0.11),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    0 1px 2px 0 rgba(0, 0, 0, 0.04),
+    0 12px 32px 0 rgba(0, 0, 0, 0.05);
   --elevation-large:
-    0 1px 2px 0 rgba(28, 36, 70, 0.05),
-    0 12px 28px -8px rgba(28, 36, 70, 0.08),
-    0 40px 70px -24px rgba(28, 36, 70, 0.07),
-    inset 0 1px 0 0 #fff,
-    inset 0 -3px 6px 0 rgba(28, 36, 70, 0.04);
-  /* hover target for interactive cards: Large, one step deeper */
+    0 1px 2px 0 rgba(0, 0, 0, 0.04),
+    0 12px 32px 0 rgba(0, 0, 0, 0.05),
+    0 40px 70px -24px rgba(0, 0, 0, 0.05);
   --elevation-large-hover:
-    0 1px 2px 0 rgba(28, 36, 70, 0.06),
-    0 16px 34px -8px rgba(28, 36, 70, 0.11),
-    0 48px 80px -24px rgba(28, 36, 70, 0.1),
-    inset 0 1px 0 0 #fff,
-    inset 0 -3px 6px 0 rgba(28, 36, 70, 0.04);
+    0 1px 2px 0 rgba(0, 0, 0, 0.05),
+    0 16px 36px 0 rgba(0, 0, 0, 0.07),
+    0 48px 80px -24px rgba(0, 0, 0, 0.07);
 
   /* ---------- Layout ---------- */
   --container: 1224px;
   --gutter: clamp(16px, 4.5vw, 100px);
-  --section-inset: 8px; /* sections sit 8px inside the page on desktop */
+  --section-inset: 8px;
 
   /* ---------- Motion ---------- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -183,67 +282,65 @@
   --dur-slow: 450ms;
 
   /* ---------- Focus ---------- */
-  --focus-ring: 0 0 0 2px var(--color-page), 0 0 0 4px var(--color-mint);
 }
 
 /* ======================================================================
- * Dark theme — Figma "Home 2 — Dark" (508:16894).
- * Set by the inline script in BaseLayout (saved choice, else the OS
- * preference) before first paint, so there is no light flash.
+ * Dark theme — Figma "Centry AI Dark New" (1113:5767).
+ * Set by the inline script in BaseLayout before first paint.
  * ====================================================================== */
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+.theme-dark {
   color-scheme: dark;
-  /* Navy dark theme (user, 2026-11-14; replaces the neutral blacks of 2026-11-11) */
 
   /* surfaces */
-  --color-page: #07090f;
-  --color-surface: #0e1424;
-  --color-surface-muted: #131a2e;
-  --color-surface-raised: #1a2238;
-  --surface-input: #0e1424;
-  --color-border: rgba(255, 255, 255, 0.1);
+  --color-page: #060606;
+  --color-surface: #121317;
+  --color-surface-muted: #0e0f12;
+  --color-surface-raised: #1a1b1f;
+  --surface-input: #0e0f12;
+  --color-border: rgba(255, 255, 255, 0.08);
 
-  /* primary CTA = brand indigo */
-  /* never lighter than #675DF9 under white text (4.66:1) */
-  --gradient-btn: linear-gradient(180deg, #675df9 0%, #5a50ec 100%);
-  --gradient-btn-hover: linear-gradient(180deg, #6d63fa 0%, #6056f0 100%);
-  --gradient-nav-button: var(--gradient-btn);
-  --gradient-nav-button-hover: var(--gradient-btn-hover);
-  --gradient-dark-button: linear-gradient(180deg, #ffffff 0%, #e5e8eb 100%);
-  --gradient-dark-button-hover: linear-gradient(180deg, #ffffff 0%, #d6dade 100%);
-  --color-btn-ink: #ffffff;
-  --color-store-ink: #0b1020;
-  /* App Store badge: navy graphite */
-  --gradient-control: linear-gradient(180deg, #232c47 0%, #131a2e 100%);
-  --elevation-control:
-    0 1px 2px 0 rgba(0, 0, 0, 0.45),
-    0 6px 14px -4px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+  /* primary CTA = white, no gradient */
+  --gradient-btn: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  --gradient-btn-hover: linear-gradient(180deg, #ececee 0%, #ececee 100%);
+  --shadow-btn: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --color-btn-ink: #09090b;
+  /* Google Play badge: white, text #080808 */
+  --gradient-dark-button: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  --gradient-dark-button-hover: linear-gradient(180deg, #ececee 0%, #ececee 100%);
+  --shadow-store-badge: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --color-store-ink: #080808;
+  /* App Store badge: #FFF @4%, border #FFF @30% */
+  --gradient-control: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.04) 100%);
+  --color-control-border: rgba(255, 255, 255, 0.3);
 
   /* ink */
-  --color-ink: #eceef4;
-  --color-ink-1: #d5d9e5;
-  --color-ink-2: #9aa3be;
-  --color-ink-3: #7a84a6;
-  --color-ink-4: #7a84a6;
-  --color-heading-2: #7a84a6;
-  --color-ink-soft: rgba(213, 217, 229, 0.6);
-  --color-link: #9aa3be;
-  --color-hairline: rgba(255, 255, 255, 0.14);
-  --color-fill-1: rgba(255, 255, 255, 0.07);
-  --color-fill-2: rgba(255, 255, 255, 0.08);
+  --color-ink: #ffffff;
+  --color-ink-1: #ffffff;
+  --color-ink-2: #acafb9;
+  --color-ink-3: #6e717b;
+  --color-ink-4: #6e717b;
+  --color-eyebrow: #6e717b;
+  --color-heading-2: #6e717b;
+  --gradient-hero-ink: linear-gradient(180deg, #ffffff 0%, #c7c9d1 100%);
+  --color-ink-soft: rgba(255, 255, 255, 0.6);
+  --color-link: #acafb9;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  /* subtle fills: #FFFFFF at 2–14% */
+  --color-fill-1: rgba(255, 255, 255, 0.04);
+  --color-fill-2: rgba(255, 255, 255, 0.07);
   --color-fill-3: rgba(255, 255, 255, 0.14);
-  --color-fill-ios: rgba(255, 255, 255, 0.05);
+  --color-fill-ios: rgba(255, 255, 255, 0.02);
 
   /* brand + status */
-  --color-brand: #675df9;
-  --color-brand-text: #8b83ff;
-  --color-brand-light: #8b83ff;
-  --color-brand-deep: #4a3fd6;
-  --color-brand-soft: rgba(103, 93, 249, 0.16);
-  --color-brand-tint: #171a3d;
-  --brand-rgb: 103 93 249;
-  --brand-light-rgb: 139 131 255;
+  --color-brand: #2f7bff;
+  --color-brand-text: #5aaeff;
+  --color-brand-light: #7dd8ff;
+  --color-brand-deep: #1f63e0;
+  --color-brand-soft: rgba(47, 123, 255, 0.16);
+  --color-brand-tint: #0c1a33;
+  --brand-rgb: 47 123 255;
+  --brand-light-rgb: 125 216 255;
   --color-success: #34d399;
   --color-success-soft: rgba(52, 211, 153, 0.14);
   --success-rgb: 52 211 153;
@@ -257,17 +354,34 @@
   --color-zombie-text: #ff6b5a;
   --color-warning-text: #f5b54a;
   /* glass card */
-  --glass-fill: rgba(255, 255, 255, 0.06);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-fill: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
   --glass-blur: 20px;
 
+  /* cards: #121317 (0–14%) → #0B0C0E, border #FFF 16% → 4% → 0 (radius 16 in both themes) */
+  --card-fill: linear-gradient(180deg, #121317 0%, #121317 14%, #0b0c0e 100%);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-gradient: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  --card-shadow: none;
+
+  /* chips */
+  --chip-fill: rgba(245, 245, 245, 0.07);
+
+  /* glows: cool turns pale blue-white */
+  --glow-cool-rgb: 222 232 255;
+
   /* mock-ups */
-  --mock-ink-rgb: 213, 217, 229;
-  --mock-hair: rgba(255, 255, 255, 0.12);
-  --mock-row: #131a2e;
+  --mock-ink-rgb: 242, 242, 242;
+  --mock-hair: rgba(255, 255, 255, 0.08);
+  --mock-row: #121317;
   --bar-past: rgba(255, 255, 255, 0.14);
 
-  /* every inner white highlight drops to ~8–10% (Figma) */
+  /* inner white highlights drop to ~8–10% */
   --hl-100: rgba(255, 255, 255, 0.08);
   --hl-90: rgba(255, 255, 255, 0.1);
   --hl-55: rgba(255, 255, 255, 0.1);
@@ -278,19 +392,64 @@
   --elevation-small:
     0 1px 2px 0 rgba(0, 0, 0, 0.4),
     0 4px 10px -3px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
   --elevation-medium:
     0 1px 3px 0 rgba(0, 0, 0, 0.35),
-    0 14px 34px -10px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    0 14px 34px -10px rgba(0, 0, 0, 0.5);
   --elevation-large:
     0 1px 2px 0 rgba(0, 0, 0, 0.4),
     0 14px 30px -8px rgba(0, 0, 0, 0.45),
-    0 44px 80px -24px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    0 44px 80px -24px rgba(0, 0, 0, 0.5);
   --elevation-large-hover:
     0 1px 2px 0 rgba(0, 0, 0, 0.45),
     0 18px 36px -8px rgba(0, 0, 0, 0.55),
-    0 52px 90px -24px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    0 52px 90px -24px rgba(0, 0, 0, 0.6);
+}
+
+/* ======================================================================
+ * Derived tokens — declared on every theme root so a nested .theme-light /
+ * .theme-dark wrapper recomputes them from its own base values.
+ * ====================================================================== */
+:root,
+.theme-light,
+.theme-dark {
+  --gradient-dark-card: linear-gradient(180deg, var(--color-dark-1) 0%, var(--color-dark-1) 14%, var(--color-dark-2) 100%);
+  --gradient-btn-mint: var(--gradient-btn);
+  --gradient-nav-button: var(--gradient-btn);
+  --gradient-nav-button-hover: var(--gradient-btn-hover);
+  --color-nav-button-ink: var(--color-btn-ink);
+  --elevation-control: inset 0 0 0 1px var(--color-control-border);
+  --gradient-brand-moment: var(--gradient-brand);
+  --gradient-badge: var(--gradient-btn);
+  --gradient-mint: var(--gradient-brand);
+  --color-mint: var(--color-brand);
+  --color-mint-2: var(--color-brand-deep);
+  --color-mint-ink: var(--color-brand-text);
+  --color-mint-ink-2: var(--color-brand-text);
+  --color-mint-soft: var(--color-brand-soft);
+  --color-danger: var(--color-zombie);
+  --color-danger-2: var(--color-zombie);
+  --color-danger-soft: var(--color-zombie-soft);
+  --chip-ink: var(--color-ink);
+  --chip-zombie-ink: var(--color-zombie-text);
+  --chip-more-ink: var(--color-ink-3);
+  --tag-zombie-fill: var(--color-zombie);
+  --glow-cool-color: rgb(var(--glow-cool-rgb) / var(--glow-cool-alpha));
+  --glow-warm-color: rgb(var(--glow-warm-rgb) / var(--glow-warm-alpha));
+  --glow-cool: radial-gradient(
+    closest-side,
+    rgb(var(--glow-cool-rgb) / calc(var(--glow-cool-alpha) * 1)) 0%,
+    rgb(var(--glow-cool-rgb) / calc(var(--glow-cool-alpha) * 0.45)) 35%,
+    rgb(var(--glow-cool-rgb) / calc(var(--glow-cool-alpha) * 0.12)) 70%,
+    rgb(var(--glow-cool-rgb) / 0) 100%
+  );
+  --glow-warm: radial-gradient(
+    closest-side,
+    rgb(var(--glow-warm-rgb) / calc(var(--glow-warm-alpha) * 1)) 0%,
+    rgb(var(--glow-warm-rgb) / calc(var(--glow-warm-alpha) * 0.45)) 35%,
+    rgb(var(--glow-warm-rgb) / calc(var(--glow-warm-alpha) * 0.12)) 70%,
+    rgb(var(--glow-warm-rgb) / 0) 100%
+  );
+  --radius-chip: var(--chip-radius);
+  --focus-ring: 0 0 0 2px var(--color-page), 0 0 0 4px var(--color-brand);
 }

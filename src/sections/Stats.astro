@@ -1,257 +1,422 @@
 ---
-/** Figma "Stats" (431:3682) — "Small leaks. Big savings." + four stat cards. */
-import SectionHeading from '../components/ui/SectionHeading.astro';
+/**
+ * Figma "Stats" — Light 1623:26442 (container 1623:26443), Dark 1113:6404 (panel 1160:5299).
+ * Same layout in both themes: centred heading + one 4-column stats panel. Previous version: _legacy/Stats.pre-nov-redesign.astro.
+ *
+ * 1440: Figma geometry (heading at 120, panel 1244 × 320, columns 311, content inset 32).
+ * The top padding is larger than Figma's 120 because the hero phone overhangs into this
+ * section on the site (in Figma the hero frame clips it).
+ * ≥1024: four columns; padding / type scale with clamp(). <1024: columns stack.
+ */
 import SubTile from '../components/brand/SubTile.astro';
-import IconBadge from '../components/ui/IconBadge.astro';
-import shield from '../assets/icons/badges/shield.svg?url';
 import type { Brand } from '../components/brand/brands';
 
-const stack: { brand: Brand; left: number; rot: number }[] = [
-  { brand: 'netflix', left: 0, rot: 8 },
-  { brand: 'spotify', left: 36, rot: -4 },
-  { brand: 'prime-video', left: 72, rot: 4 },
-  { brand: 'duolingo', left: 108, rot: -7 },
+/* tile centres from Figma (wrappers are the rotated bounds of 40px tiles) */
+const stack: { brand: Brand; left: number; top: number; rot: number }[] = [
+  { brand: 'netflix', left: 0, top: -2.6, rot: 8 },
+  { brand: 'spotify', left: 36, top: -3, rot: -4 },
+  { brand: 'prime-video', left: 72, top: -2.6, rot: 4 },
+  { brand: 'duolingo', left: 108, top: -1.4, rot: -7 },
 ];
 ---
 
 <section class="stats" aria-labelledby="stats-title" data-reveal>
   <div class="container">
-    <SectionHeading eyebrow="By the numbers" line1="Small leaks." line2="Big savings." inline align="center" id="stats-title" />
+    <header class="heading">
+      <p class="eyebrow">By the numbers</p>
+      <h2 id="stats-title" class="title" data-split>Small leaks. Big savings.</h2>
+    </header>
 
-    <ul class="cards">
-      <li class="card" data-r style="--rd:0ms">
-        <div class="visual stack fx-loop" aria-hidden="true">
-          {stack.map((t, k) => <SubTile brand={t.brand} size={40} style={`position:absolute;left:${t.left}px;top:2px;transform:rotate(${t.rot}deg);--k:${k}`} />)}
-          <span class="chip" data-r="scale" style="position:absolute;left:158px;top:9px;--rd:620ms">+86</span>
-        </div>
-        <p class="num glow-mint"><span data-count="90" data-at="0.25" data-for="1.3">90</span><span class="mint">+</span></p>
-        <p class="label">Services supported</p>
-        <p class="desc">Netflix to Notion, auto-detected.</p>
-      </li>
+    <div class="panel" data-r>
+      <span class="glow g-cool" aria-hidden="true"></span>
+      <span class="glow g-warm" aria-hidden="true"></span>
 
-      <li class="card" data-r style="--rd:90ms">
-        <div class="chips">
-          <span class="chip danger" data-r="scale" style="--rd:380ms">Zombie spend</span>
-          <span class="chip soft" data-r="scale" style="--rd:440ms"><span>↑ <span data-count="12" data-format="{n}%" data-at="0.45" data-for="1">12%</span> this year</span></span>
-        </div>
-        <p class="num glow-red"><span class="dim">$</span><span data-count="47" data-at="0.35" data-for="1.3">47</span></p>
-        <p class="label">Avg. monthly waste found</p>
-        <p class="desc">Per user, in forgotten renewals.</p>
-      </li>
+      <ul class="cols" data-stagger="soft 260 90">
+        <li class="stat">
+          <p class="label">Services supported</p>
+          <p class="num"><span data-count="90" data-at="0.25" data-for="1.3">90</span><span class="dim">+</span></p>
+          <div class="foot">
+            <span class="visual fx-loop" aria-hidden="true">
+              {
+                stack.map((t, k) => (
+                  <SubTile brand={t.brand} size={40} class="st" style={`left:${t.left}px;top:${t.top}px;--rot:${t.rot}deg;--k:${k}`} />
+                ))
+              }
+            </span>
+            <span class="chip count" data-r="scale" style="--rd:620ms">+86</span>
+          </div>
+        </li>
 
-      <li class="card" data-r style="--rd:180ms">
-        <div class="chips">
-          {['EN', 'ES', 'FR', 'DE'].map((c, k) => <span class="chip" data-r="scale" style={`--rd:${470 + k * 55}ms`}>{c}</span>)}
-          <span class="chip mint-chip" data-r="scale" style="--rd:700ms">+14</span>
-        </div>
-        <p class="num"><span data-count="18" data-at="0.45" data-for="1.1">18</span></p>
-        <p class="label">Languages supported</p>
-        <p class="desc">Receipts read in any inbox language.</p>
-      </li>
+        <li class="stat">
+          <p class="label">Avg. monthly waste found</p>
+          <p class="num"><span class="dim">$</span><span data-count="47" data-at="0.35" data-for="1.3">47</span></p>
+          <div class="foot chips">
+            <span class="chip danger" data-r="scale" style="--rd:380ms">Zombie spend</span>
+            <span class="chip soft" data-r="scale" style="--rd:440ms"
+              ><span>↑ <span data-count="12" data-format="{n}%" data-at="0.45" data-for="1">12%</span> this year</span></span
+            >
+          </div>
+        </li>
 
-      <li class="card dark" data-r style="--rd:270ms">
-        <div class="chips shield-row">
-          <span class="shield fx-loop" data-r="scale" style="--rd:560ms"><IconBadge src={shield} /></span>
-          <span class="chip on-dark" data-r="scale" style="--rd:640ms">Email-only scan</span>
-        </div>
-        <p class="num">0</p>
-        <p class="label">Bank accounts required</p>
-        <p class="desc">We read receipts. Never your bank.</p>
-      </li>
-    </ul>
+        <li class="stat">
+          <p class="label">Languages supported</p>
+          <p class="num"><span data-count="18" data-at="0.45" data-for="1.1">18</span></p>
+          <div class="foot chips">
+            {['EN', 'ES', 'FR', 'DE'].map((c, k) => <span class="chip" data-r="scale" style={`--rd:${470 + k * 55}ms`}>{c}</span>)}
+            <span class="chip" data-r="scale" style="--rd:700ms">+14</span>
+          </div>
+        </li>
+
+        <li class="stat">
+          <p class="label">Bank accounts required</p>
+          <p class="num">0</p>
+          <div class="foot chips">
+            <span class="chip safe" data-r="scale" style="--rd:640ms">Email-only scan</span>
+          </div>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <style>
-  /* Figma: 715px tall; top area leaves room for the hero phone that overlaps it */
   .stats {
+    /* Figma values with no token */
+    --stat-dim: #b4b7bf;
+    --chip-ink-muted: #52555e;
+    --chip-bg: rgb(0 0 0 / 0.05);
+    --chip-line: transparent;
+    --chip-pad: 11px;
+    --divider: rgb(0 0 0 / 0.08);
+    --panel-fill: #ffffff;
+    --panel-line: rgb(0 0 0 / 0.08);
+    /* Figma style "Centry / Shadow / Card" */
+    --panel-shadow:
+      0 1px 2px 0 rgb(15 18 26 / 0.05),
+      0 4px 12px 0 rgb(15 18 26 / 0.04),
+      0 16px 32px -12px rgb(15 18 26 / 0.05);
+    --safe-ink: #059669;
+    --safe-bg: rgb(16 185 129 / 0.1);
+    --safe-line: rgb(16 185 129 / 0.22);
+    --safe-pad: 10px;
     position: relative;
+    /* Figma: 120 top / 120 bottom; top also clears the hero phone overhang */
     padding-top: 255px;
-    padding-bottom: 72px;
+    padding-bottom: 120px;
     background: var(--color-page);
+  }
+  /* ≥1024 the hero clips its phone at the hero bottom (as the Figma frame does),
+     so the section uses Figma's own 120px top padding */
+  @media (min-width: 1024px) {
+    .stats {
+      padding-top: 120px;
+    }
+  }
+  :global([data-theme='dark']) .stats {
+    --stat-dim: #6e717b;
+    --chip-ink-muted: #acafb9;
+    --chip-bg: rgb(255 255 255 / 0.06);
+    --chip-line: rgb(255 255 255 / 0.06);
+    --chip-pad: 12px;
+    --divider: rgb(255 255 255 / 0.09);
+    --panel-fill: #111113;
+    --panel-line: rgb(255 255 255 / 0.08);
+    --panel-shadow: none;
+    --safe-ink: #34d399;
+    --safe-bg: rgb(16 185 129 / 0.12);
+    --safe-line: rgb(16 185 129 / 0.24);
+    --safe-pad: 14px;
   }
   .container {
     max-width: calc(1244px + 2 * var(--gutter));
   }
-  .cards {
+
+  /* ---- heading (Figma "heading center") ---- */
+  .heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+  /* Final Light (1693:36141) has no eyebrow; Final Dark (1693:30226) keeps it */
+  .eyebrow {
+    display: none;
+  }
+  :global([data-theme='dark']) .eyebrow {
+    display: block;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: var(--fw-medium);
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: var(--color-eyebrow);
+  }
+  .title {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 2rem + 1.6vw, var(--text-h2));
+    font-weight: var(--fw-semibold);
+    line-height: 1.0834; /* 52 / 48 */
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+  }
+
+  /* ---- panel (Figma "stats panel": 1244 × 320, r16, 1px #000 7%, card shadow) ---- */
+  .panel {
+    position: relative;
+    margin-top: 69px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--panel-fill);
+    box-shadow:
+      inset 0 0 0 1px var(--panel-line),
+      var(--panel-shadow);
+    isolation: isolate;
+  }
+  /* panel glows — Figma "glow / cool" + "glow / warm", radial mask transforms solved
+     on the 1244 × 320 panel; scale with the panel width (percent centres / radii) */
+  .glow {
+    --m: 1;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      var(--rx) var(--ry) at var(--cx) var(--cy),
+      rgb(var(--c) / calc(var(--a) * var(--m))) 0%,
+      rgb(var(--c) / calc(var(--a) * var(--m) * 0.45)) 35%,
+      rgb(var(--c) / calc(var(--a) * var(--m) * 0.12)) 70%,
+      rgb(var(--c) / 0) 100%
+    );
+  }
+  .g-cool {
+    --c: var(--glow-cool-rgb);
+    --a: 0.22;
+    --m: 0.9;
+    --cx: 1.608%; /* 20 / 1244 */
+    --cy: 310px;
+    --rx: 32.15%; /* 400 / 1244 */
+    --ry: 240px;
+  }
+  .g-warm {
+    --c: var(--glow-warm-rgb);
+    --a: 0.22;
+    --cx: 98.41%; /* 1224.2 / 1244 */
+    --cy: 10px;
+    --rx: 30.55%; /* 380 / 1244 */
+    --ry: 240px;
+  }
+
+  /* ---- columns ---- */
+  .cols {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-    margin-top: 70px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
-  .card {
+  .stat {
+    --pad: clamp(20px, 2.25vw, 32px);
     position: relative;
-    height: 236px;
-    padding: 0 28px;
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: var(--elevation-large);
-  }
-  .card.dark {
-    background: var(--gradient-dark-card);
-  }
-  /* Dark theme: the shield card matches the others (Figma; user 2026-11-14:
-     keep it as before) */
-  :global([data-theme='dark']) .card.dark {
-    background: var(--color-surface);
-  }
-  .visual {
-    position: absolute;
-    left: 28px;
-    top: 28px;
-    width: 170px;
-    height: 48px;
-  }
-  .chips {
-    position: absolute;
-    left: 28px;
-    top: 34px;
     display: flex;
+    flex-direction: column;
+    min-height: 320px;
+    padding: 32px var(--pad) 28px;
+  }
+  /* vertical dividers: 1px, 24px in from top/bottom, fading at both ends */
+  .stat + .stat::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 24px;
+    bottom: 24px;
+    width: 1px;
+    background: linear-gradient(180deg, transparent 0%, var(--divider) 50%, transparent 100%);
+  }
+  .label {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: var(--fw-medium);
+    line-height: 24px;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .num {
+    margin-top: 70px; /* Figma: label 32–56, number at 126 */
+    margin-left: -4px; /* Figma: number at x28, text at x32 */
+    font-family: var(--font-heading);
+    font-size: clamp(60px, 2.6rem + 3vw, var(--text-stat));
+    font-weight: var(--fw-medium);
+    line-height: var(--text-stat-lh);
+    letter-spacing: -0.04em; /* Figma −3.36px at 84 */
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+  .num .dim {
+    color: var(--stat-dim);
+  }
+  .foot {
+    margin-top: auto;
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
     gap: 6px;
-    flex-wrap: nowrap;
+    min-height: 48px;
   }
-  .shield-row {
-    top: 30px;
-    align-items: center;
-    gap: 10px;
+  .foot.chips {
+    padding-bottom: 4px; /* chips sit at 259–288, the tile stack at 244–292 */
   }
+
+  /* ---- chips (§4: h29, r14.5, Inter SemiBold 13) ---- */
   .chip {
     display: inline-flex;
     align-items: center;
-    padding: 6px 11px;
-    border-radius: var(--radius-pill);
-    background: var(--color-fill-2);
-    font-size: 13px;
+    height: var(--chip-h);
+    padding: 0 var(--chip-pad);
+    border-radius: 15px;
+    background: var(--chip-bg);
+    box-shadow: inset 0 0 0 1px var(--chip-line);
+    font-family: var(--font-sans);
+    font-size: 12px;
     font-weight: var(--fw-semibold);
-    color: var(--color-ink-1);
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: var(--chip-ink-muted);
     white-space: nowrap;
   }
-  .chips .chip {
-    background: var(--color-fill-1);
-  }
   .chip.danger {
-    background: var(--color-danger-soft);
-    color: var(--color-zombie-text);
+    color: var(--chip-zombie-ink);
   }
   .chip.soft {
     font-weight: var(--fw-medium);
-    color: var(--color-ink-2);
   }
-  .chip.mint-chip {
-    /* 60/30/10: neutral like its sibling chips (was indigo) */
-    color: var(--color-ink-2);
-  }
-  .chip.on-dark {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
+  /* "Email-only scan": success chip — Figma #10B981 10% fill, 22% border, #059669 text */
+  .chip.safe {
+    padding: 0 var(--safe-pad);
     font-weight: var(--fw-medium);
-  }
-  .num {
-    position: absolute;
-    left: 26px;
-    top: 84px;
-    font-size: 60px;
-    font-weight: var(--fw-bold);
-    letter-spacing: -0.045em;
-    line-height: 72px;
-    color: var(--color-ink);
-  }
-  .mint {
-    color: var(--color-ink-3); /* 60/30/10: neutral "+" (was indigo) */
-  }
-  .dim {
-    color: var(--color-ink-3);
-  }
-  .label {
-    position: absolute;
-    left: 28px;
-    top: 164px;
-    font-size: 16px;
-    font-weight: var(--fw-semibold);
-    letter-spacing: -0.2px;
-    color: var(--color-ink-1);
-  }
-  .desc {
-    position: absolute;
-    left: 28px;
-    right: 28px;
-    top: 188px;
-    font-size: 14px;
-    letter-spacing: -0.1px;
-    color: var(--color-ink-2);
-  }
-  .dark .num,
-  .dark .label {
-    color: #fff;
-  }
-  .dark .desc {
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--safe-ink);
+    background: var(--safe-bg);
+    box-shadow: inset 0 0 0 1px var(--safe-line);
   }
 
-  /* ---- Motion (user brief 2026-11-10): counts in reveal.ts; here the glows and
-     the gentle idle movement. Paused off-screen via .fx-loop. ---- */
-  :global(.fx) .stack :global(.tile) {
-    animation: fx-bob 3.6s ease-in-out calc(1.2s + var(--k) * 0.35s) infinite;
+  /* ---- tile stack + "+86" ---- */
+  .visual {
+    position: relative;
+    width: 148px;
+    height: 48px;
+    flex: none;
   }
-  :global(.fx) .shield {
-    display: inline-flex;
-    animation: shield-breathe 3.2s ease-in-out 1.4s infinite;
+  .visual :global(.st) {
+    position: absolute;
+    transform: rotate(var(--rot));
   }
-  @keyframes shield-breathe {
+  /* "+86": x158 (stack 148 + gap 6 + 4), y 9–38 of the 48px stack */
+  .chip.count {
+    margin-left: 4px;
+    margin-bottom: 10px;
+  }
+  /* gentle idle bob (paused off-screen via .fx-loop) */
+  @media (prefers-reduced-motion: no-preference) {
+    .visual :global(.st) {
+      animation: st-bob 3.6s ease-in-out calc(1.2s + var(--k) * 0.35s) infinite;
+    }
+  }
+  @keyframes st-bob {
+    0%,
+    100% {
+      transform: rotate(var(--rot)) translateY(0);
+    }
     50% {
-      scale: 1.06;
-      filter: drop-shadow(0 0 8px rgb(var(--brand-rgb) / 0.45));
-    }
-  }
-  /* important numbers: a soft glow flares once the count lands, then stays faint */
-  /* 60/30/10: no indigo glow on "90+" any more */
-  :global(.fx) .stats:global(.is-in) .glow-red {
-    animation: glow-red 2.4s ease-out 1.6s both;
-  }
-  @keyframes glow-mint {
-    from {
-      text-shadow: 0 0 0 rgb(var(--brand-rgb) / 0);
-    }
-    25% {
-      text-shadow: 0 0 26px rgb(var(--brand-rgb) / 0.55);
-    }
-    to {
-      text-shadow: 0 0 18px rgb(var(--brand-rgb) / 0.2);
-    }
-  }
-  @keyframes glow-red {
-    from {
-      text-shadow: 0 0 0 rgb(var(--zombie-rgb) / 0);
-    }
-    25% {
-      text-shadow: 0 0 26px rgb(var(--zombie-rgb) / 0.45);
-    }
-    to {
-      text-shadow: 0 0 18px rgb(var(--zombie-rgb) / 0.16);
+      transform: rotate(var(--rot)) translateY(-3px);
     }
   }
 
-  @media (max-width: 1199px) {
-    .cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* ================= 1024–1279: four narrow columns ================= */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .stat {
+      --pad: 18px;
+    }
+    .label {
+      font-size: clamp(14px, 0.6rem + 0.6vw, 16px);
+      white-space: nowrap;
+    }
+    .foot {
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .chip {
+      --chip-pad: 8px;
+      font-size: 11px;
+    }
+    .chip.safe {
+      --safe-pad: 10px;
+    }
+    .visual {
+      width: 126px;
+      transform: scale(0.85);
+      transform-origin: left bottom;
     }
   }
-  /* compact hero: the phone overhangs ~242px (tablet) / ~274px (mobile) */
+
+  /* ================= tablet / mobile: stack the columns ================= */
   @media (max-width: 1023px) {
     .stats {
-      padding-top: 296px;
+      padding-top: 296px; /* clears the hero phone */
+      padding-bottom: 88px;
+    }
+    .panel {
+      margin-top: 48px;
+    }
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stat {
+      --pad: clamp(20px, 4vw, 32px);
+      min-height: 0;
+      padding: 28px var(--pad) 28px;
+    }
+    .stat + .stat::before {
+      left: 24px;
+      right: 24px;
+      top: 0;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--divider) 50%, transparent 100%);
+    }
+    .num {
+      margin-top: 24px;
+    }
+    .foot {
+      padding-top: 20px;
+    }
+    /* glows sized to the tall stacked panel */
+    .g-cool {
+      --cy: 72%;
+      --rx: 80%;
+      --ry: 34%;
+    }
+    .g-warm {
+      --rx: 70%;
+      --ry: 28%;
     }
   }
   @media (max-width: 767px) {
     .stats {
       padding-top: 318px;
-      padding-bottom: 56px;
+      padding-bottom: 64px;
     }
-    .cards {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+    .panel {
       margin-top: 40px;
+    }
+    .label {
+      font-size: 16px;
+    }
+    .num {
+      font-size: clamp(56px, 14vw, 72px);
     }
   }
 </style>
-

@@ -1,0 +1,385 @@
+---
+/**
+ * Figma "Stats" — Light 1374:9324, visible container (v1: centred heading + one 4-column
+ * stats panel). Dark (1113:6404) is the old layout: per DESIGN_SPEC §10 the Light layout
+ * is used with dark tokens. Previous version: _legacy/Stats.pre-nov-redesign.astro.
+ *
+ * 1440: Figma geometry (heading at 120, panel 1244 × 320, columns 311, content inset 32).
+ * The top padding is larger than Figma's 120 because the hero phone overhangs into this
+ * section on the site (in Figma the hero frame clips it).
+ * ≥1024: four columns; padding / type scale with clamp(). <1024: columns stack.
+ */
+import SubTile from '../components/brand/SubTile.astro';
+import type { Brand } from '../components/brand/brands';
+
+/* tile centres from Figma (wrappers are the rotated bounds of 40px tiles) */
+const stack: { brand: Brand; left: number; top: number; rot: number }[] = [
+  { brand: 'netflix', left: 0, top: -2.6, rot: 8 },
+  { brand: 'spotify', left: 36, top: -3, rot: -4 },
+  { brand: 'prime-video', left: 72, top: -2.6, rot: 4 },
+  { brand: 'duolingo', left: 108, top: -1.4, rot: -7 },
+];
+---
+
+<section class="stats" aria-labelledby="stats-title" data-reveal>
+  <div class="container">
+    <header class="heading">
+      <p class="eyebrow">By the numbers</p>
+      <h2 id="stats-title" class="title">Small leaks. Big savings.</h2>
+    </header>
+
+    <div class="panel" data-r>
+      <span class="glow g-cool" aria-hidden="true"></span>
+      <span class="glow g-warm" aria-hidden="true"></span>
+
+      <ul class="cols">
+        <li class="stat">
+          <p class="label">Services supported</p>
+          <p class="desc">Netflix to Notion, auto-detected.</p>
+          <p class="num"><span data-count="90" data-at="0.25" data-for="1.3">90</span><span class="dim">+</span></p>
+          <div class="foot">
+            <span class="visual fx-loop" aria-hidden="true">
+              {
+                stack.map((t, k) => (
+                  <SubTile brand={t.brand} size={40} class="st" style={`left:${t.left}px;top:${t.top}px;--rot:${t.rot}deg;--k:${k}`} />
+                ))
+              }
+            </span>
+            <span class="chip count" data-r="scale" style="--rd:620ms">+86</span>
+          </div>
+        </li>
+
+        <li class="stat">
+          <p class="label">Avg. monthly waste found</p>
+          <p class="desc">Per user, in forgotten renewals.</p>
+          <p class="num"><span class="dim">$</span><span data-count="47" data-at="0.35" data-for="1.3">47</span></p>
+          <div class="foot chips">
+            <span class="chip danger" data-r="scale" style="--rd:380ms">Zombie spend</span>
+            <span class="chip soft" data-r="scale" style="--rd:440ms"
+              ><span>↑ <span data-count="12" data-format="{n}%" data-at="0.45" data-for="1">12%</span> this year</span></span
+            >
+          </div>
+        </li>
+
+        <li class="stat">
+          <p class="label">Languages supported</p>
+          <p class="desc">Receipts read in any inbox language.</p>
+          <p class="num"><span data-count="18" data-at="0.45" data-for="1.1">18</span></p>
+          <div class="foot chips">
+            {['EN', 'ES', 'FR', 'DE'].map((c, k) => <span class="chip" data-r="scale" style={`--rd:${470 + k * 55}ms`}>{c}</span>)}
+            <span class="chip" data-r="scale" style="--rd:700ms">+14</span>
+          </div>
+        </li>
+
+        <li class="stat">
+          <p class="label">Bank accounts required</p>
+          <p class="desc">We read receipts. Never your bank.</p>
+          <p class="num">0</p>
+          <div class="foot chips">
+            <span class="chip safe" data-r="scale" style="--rd:640ms">Email-only scan</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stats {
+    /* Figma values with no token */
+    --stat-dim: #b4b7bf;
+    --chip-ink-muted: #52555e;
+    --divider: rgb(0 0 0 / 0.08);
+    position: relative;
+    /* Figma: 120 top / 120 bottom; top also clears the hero phone overhang */
+    padding-top: 255px;
+    padding-bottom: 120px;
+    background: var(--color-page);
+  }
+  :global([data-theme='dark']) .stats {
+    --stat-dim: var(--color-ink-3);
+    --chip-ink-muted: var(--color-ink-2);
+    --divider: var(--color-hairline);
+  }
+  .container {
+    max-width: calc(1244px + 2 * var(--gutter));
+  }
+
+  /* ---- heading (Figma "heading center") ---- */
+  .heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    font-weight: var(--fw-medium);
+    line-height: 16px;
+    letter-spacing: var(--tracking-eyebrow);
+    color: var(--color-eyebrow);
+  }
+  .title {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 2rem + 1.6vw, var(--text-h2));
+    font-weight: var(--fw-semibold);
+    line-height: 1.04;
+    letter-spacing: var(--tracking-h2);
+    color: var(--color-ink);
+  }
+
+  /* ---- panel (Figma "stats panel": 1244 × 320, r16, 1px #000 7%, card shadow) ---- */
+  .panel {
+    position: relative;
+    margin-top: 70px; /* 151.9 − 81.9 */
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--card-fill);
+    box-shadow:
+      inset 0 0 0 1px var(--card-border),
+      var(--card-shadow);
+    isolation: isolate;
+  }
+  :global([data-theme='dark']) .panel::after {
+    /* dark card: gradient hairline (#FFF 16% → 4% → 0) */
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--card-border-gradient);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  /* panel glows — Figma "glow / cool" + "glow / warm", radial mask transforms solved
+     on the 1244 × 320 panel; scale with the panel width (percent centres / radii) */
+  .glow {
+    --m: 1;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      var(--rx) var(--ry) at var(--cx) var(--cy),
+      rgb(var(--c) / calc(var(--a) * var(--m))) 0%,
+      rgb(var(--c) / calc(var(--a) * var(--m) * 0.45)) 35%,
+      rgb(var(--c) / calc(var(--a) * var(--m) * 0.12)) 70%,
+      rgb(var(--c) / 0) 100%
+    );
+  }
+  .g-cool {
+    --c: var(--glow-cool-rgb);
+    --a: 0.22;
+    --m: 0.9;
+    --cx: 1.608%; /* 20 / 1244 */
+    --cy: 310px;
+    --rx: 32.15%; /* 400 / 1244 */
+    --ry: 240px;
+  }
+  .g-warm {
+    --c: var(--glow-warm-rgb);
+    --a: 0.22;
+    --cx: 98.41%; /* 1224.2 / 1244 */
+    --cy: 10px;
+    --rx: 30.55%; /* 380 / 1244 */
+    --ry: 240px;
+  }
+
+  /* ---- columns ---- */
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .stat {
+    --pad: clamp(20px, 2.25vw, 32px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 320px;
+    padding: 32px var(--pad) 28px;
+  }
+  /* vertical dividers: 1px, 24px in from top/bottom, fading at both ends */
+  .stat + .stat::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 24px;
+    bottom: 24px;
+    width: 1px;
+    background: linear-gradient(180deg, transparent 0%, var(--divider) 50%, transparent 100%);
+  }
+  .label {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: var(--fw-medium);
+    line-height: normal;
+    letter-spacing: -0.075px;
+    color: var(--color-ink);
+  }
+  .desc {
+    margin-top: 6px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: normal;
+    letter-spacing: -0.07px;
+    color: var(--color-ink-3);
+  }
+  .num {
+    margin-top: 53px;
+    margin-left: -4px; /* Figma: number at x28, text at x32 */
+    font-family: var(--font-heading);
+    font-size: clamp(60px, 2.6rem + 3vw, var(--text-stat));
+    font-weight: var(--fw-medium);
+    line-height: var(--text-stat-lh);
+    letter-spacing: var(--tracking-stat);
+    color: var(--color-ink);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .num .dim {
+    color: var(--stat-dim);
+  }
+  .foot {
+    margin-top: auto;
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 6px;
+    min-height: 48px;
+  }
+  .foot.chips {
+    padding-bottom: 4px; /* chips sit at 259–288, the tile stack at 244–292 */
+  }
+
+  /* ---- chips (§4: h29, r14.5, Inter SemiBold 13) ---- */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: var(--chip-h);
+    padding: 0 11px;
+    border-radius: var(--chip-radius);
+    background: var(--chip-fill);
+    font-family: var(--font-sans);
+    font-size: var(--chip-font-size);
+    font-weight: var(--fw-semibold);
+    letter-spacing: -0.065px;
+    color: var(--chip-ink-muted);
+    white-space: nowrap;
+  }
+  .chip.danger {
+    color: var(--chip-zombie-ink);
+  }
+  .chip.soft {
+    font-weight: var(--fw-medium);
+  }
+  /* "Email-only scan": success chip — Figma #10B981 10% fill, 22% border, #059669 text */
+  .chip.safe {
+    padding: 0 10px;
+    font-weight: var(--fw-medium);
+    color: var(--color-success);
+    background: rgb(16 185 129 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(16 185 129 / 0.22);
+  }
+
+  /* ---- tile stack + "+86" ---- */
+  .visual {
+    position: relative;
+    width: 148px;
+    height: 48px;
+    flex: none;
+  }
+  .visual :global(.st) {
+    position: absolute;
+    transform: rotate(var(--rot));
+  }
+  /* "+86": x158 (stack 148 + gap 6 + 4), y 9–38 of the 48px stack */
+  .chip.count {
+    margin-left: 4px;
+    margin-bottom: 10px;
+  }
+  /* gentle idle bob (paused off-screen via .fx-loop) */
+  @media (prefers-reduced-motion: no-preference) {
+    .visual :global(.st) {
+      animation: st-bob 3.6s ease-in-out calc(1.2s + var(--k) * 0.35s) infinite;
+    }
+  }
+  @keyframes st-bob {
+    0%,
+    100% {
+      transform: rotate(var(--rot)) translateY(0);
+    }
+    50% {
+      transform: rotate(var(--rot)) translateY(-3px);
+    }
+  }
+
+  /* ================= tablet / mobile: stack the columns ================= */
+  @media (max-width: 1023px) {
+    .stats {
+      padding-top: 296px; /* clears the hero phone */
+      padding-bottom: 88px;
+    }
+    .panel {
+      margin-top: 48px;
+    }
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stat {
+      --pad: clamp(20px, 4vw, 32px);
+      min-height: 0;
+      padding: 28px var(--pad) 28px;
+    }
+    .stat + .stat::before {
+      left: 24px;
+      right: 24px;
+      top: 0;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--divider) 50%, transparent 100%);
+    }
+    .desc {
+      font-size: 15px;
+    }
+    .num {
+      margin-top: 24px;
+    }
+    .foot {
+      padding-top: 20px;
+    }
+    /* glows sized to the tall stacked panel */
+    .g-cool {
+      --cy: 72%;
+      --rx: 80%;
+      --ry: 34%;
+    }
+    .g-warm {
+      --rx: 70%;
+      --ry: 28%;
+    }
+  }
+  @media (max-width: 767px) {
+    .stats {
+      padding-top: 318px;
+      padding-bottom: 64px;
+    }
+    .panel {
+      margin-top: 40px;
+    }
+    .label {
+      font-size: 16px;
+    }
+    .num {
+      font-size: clamp(56px, 14vw, 72px);
+    }
+  }
+</style>

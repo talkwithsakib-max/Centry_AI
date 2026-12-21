@@ -1,0 +1,159 @@
+---
+/**
+ * Figma "Direction C / Wabi arc" (Light 2270:8000 / Dark 2307:18509).
+ * Lives inside the hero phone wrapper, so it is laid out in phone units (300 × 628)
+ * and scales with the phone at every width. Sits behind the phone (z-index −1).
+ *
+ * Curve: scripts/arc-geometry.ts (lifted + flattened from the Figma 225 / 220 so it is
+ * visible on the first screen). Figma reference: y = APEX + k·x², APEX = 804 − 579 = 225,
+ * k = 220 / 760², x measured from the phone centre line (CX 711 → 149.5 in the phone).
+ * Each tile follows the curve's slope at 70%: rotate(atan(2·k·x) · 0.7).
+ * Left = going in (all in colour); right = coming out: only the zombies grey with ✕.
+ */
+import SubTile from '../brand/SubTile.astro';
+import CancelBadge from '../brand/CancelBadge.astro';
+import type { Brand } from '../brand/brands';
+
+// every brand the conveyor can carry: an active + a cancelled copy, cloned by scripts/hero-arc.ts
+const tplBrands: Brand[] = ['netflix', 'spotify', 'prime-video', 'hbo-max', 'duolingo', 'headspace', 'midjourney', 'youtube'];
+
+import { CX, arcY, arcRot } from '../../scripts/arc-geometry';
+const SIZE = 76;
+
+type Slot = { dx: number; brand: Brand; state: 'active' | 'cancelled'; tier: 'core' | 'mid' | 'wide' };
+const left: Brand[] = ['netflix', 'hbo-max', 'duolingo', 'headspace', 'prime-video', 'youtube'];
+// right: what came out. Like the live stream, every 3rd one is a zombie (grey + ✕);
+// the rest came out untouched, in colour
+const right: Brand[] = ['spotify', 'hbo-max', 'youtube', 'netflix', 'duolingo', 'prime-video'];
+// beyond the Figma 12: only drawn when the card is wider than the 1424 design (≥1500px)
+const wideL: Brand[] = ['spotify', 'midjourney', 'netflix', 'duolingo', 'hbo-max'];
+const wideR: Brand[] = ['headspace', 'spotify', 'midjourney', 'netflix', 'hbo-max'];
+const xs = [190, 300, 410, 520, 630, 740];
+const wx = [850, 960, 1070, 1180, 1290];
+
+// zombies sit at x = 410, 740, 1070 (every 3rd from the phone)
+const outState = (x: number) => ([410, 740, 1070].includes(x) ? ('cancelled' as const) : ('active' as const));
+const slots: Slot[] = [
+  ...xs.map((x, i) => ({ dx: -x, brand: left[i], state: 'active' as const, tier: i < 3 ? ('core' as const) : ('mid' as const) })),
+  ...xs.map((x, i) => ({ dx: x, brand: right[i], state: outState(x), tier: i < 3 ? ('core' as const) : ('mid' as const) })),
+  ...wx.map((x, i) => ({ dx: -x, brand: wideL[i], state: 'active' as const, tier: 'wide' as const })),
+  ...wx.map((x, i) => ({ dx: x, brand: wideR[i], state: outState(x), tier: 'wide' as const })),
+];
+const place = (dx: number) => {
+  const y = arcY(dx);
+  const rot = arcRot(dx);
+  return `left:${(CX + dx - SIZE / 2).toFixed(2)}px;top:${(y - SIZE / 2).toFixed(2)}px;--rot:${rot.toFixed(2)}deg`;
+};
+---
+
+<div class="arc" aria-hidden="true" data-arc>
+  {
+    slots.map((s) => (
+      <span class:list={['slot', `t-${s.tier}`, s.state]} style={place(s.dx)} data-dx={s.dx} data-brand={s.brand}>
+        <SubTile brand={s.brand} state={s.state} size={SIZE} class="at" />
+        {s.state === 'cancelled' && <CancelBadge class="xb" />}
+      </span>
+    ))
+  }
+  <template data-arc-tpl>
+    {
+      tplBrands.map((b) => (
+        <span class="mv" data-b={b}>
+          <span class="v v-on"><SubTile brand={b} size={SIZE} class="at" /></span>
+          <span class="v v-off"><SubTile brand={b} state="cancelled" size={SIZE} class="at" /><CancelBadge class="xb" /></span>
+        </span>
+      ))
+    }
+  </template>
+</div>
+
+<script>
+  import { initHeroArc } from '../../scripts/hero-arc';
+  initHeroArc();
+</script>
+
+<style>
+  .arc {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 300px;
+    height: 628px;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .slot {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    transform: rotate(var(--rot));
+  }
+  .cancelled,
+  .v-off {
+    opacity: 0.95;
+  }
+  /* cancelled tiles carry the Figma "Cancel badge" (✕) on their top-right corner;
+     it rides inside the rotated tile, so it follows the curve with it */
+  .arc :global(.cancel-badge.xb) {
+    position: absolute;
+    left: 52px;
+    top: -8px;
+  }
+  /* ---- live conveyor (scripts/hero-arc.ts) ---- */
+  .arc.is-live .slot {
+    display: none;
+  }
+  .mv {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 76px;
+    height: 76px;
+    will-change: transform;
+  }
+  .v {
+    position: absolute;
+    inset: 0;
+  }
+  .mv .v-off,
+  .mv.off .v-on {
+    visibility: hidden;
+  }
+  .mv.off .v-off {
+    visibility: visible;
+  }
+  /* in-app bell: the coral dot pulses when a notification lands */
+  :global(.bell-pulse) {
+    animation: bell-pulse 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes bell-pulse {
+    40% {
+      transform: scale(1.6);
+    }
+  }
+  .t-wide {
+    display: none;
+  }
+  @media (min-width: 1500px) {
+    .t-wide {
+      display: block;
+    }
+  }
+  @media (max-width: 767px) {
+    .t-mid {
+      display: none;
+    }
+  }
+  /* Dark: cancelled tiles use the dark grey pile style (Figma 2307:18529) */
+  :global([data-theme='dark']) .arc :global(.tile.is-cancelled) {
+    --thick: linear-gradient(180deg, #49494a 0%, #3b3b3b 100%) !important;
+    --face: linear-gradient(180deg, #636364 0%, #575759 100%) !important;
+    --tile-shadow: rgb(13 13 26 / 0.2);
+  }
+  :global([data-theme='dark']) .arc :global(.is-cancelled .logo-wrap) {
+    opacity: 0.44 !important;
+  }
+  :global([data-theme='dark']) .arc :global(.is-cancelled .gloss) {
+    opacity: 0.45;
+  }
+</style>

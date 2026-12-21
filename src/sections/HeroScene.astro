@@ -1,6 +1,8 @@
 ---
 /**
  * Figma "Hero visual (Gaia pile)" — the 1424×1008 scene behind the hero copy.
+ * Nov 2026 redesign (DESIGN_SPEC §10 #1): no HBO Max / Prime Video in the pile —
+ * those slots are re-dealt to the §7 sample-data brands; colours from tokens only.
  * Layer order matches Figma exactly. Rendered at design size and scaled as a
  * whole (see Hero.astro) so the composition never changes.
  */
@@ -24,7 +26,8 @@ import wisp2d from '../assets/icons/hero/wisp-2-dark.svg?url';
 import wisp3d from '../assets/icons/hero/wisp-3-dark.svg?url';
 import wisp4d from '../assets/icons/hero/wisp-4-dark.svg?url';
 import wisp5d from '../assets/icons/hero/wisp-5-dark.svg?url';
-import { fallingTiles, pile as fullPile, TILE, BEAM_Y, type FloatingTile } from '../data/hero-tiles';
+import { fallingTiles as figmaFalling, pile as fullPile, TILE, BEAM_Y, type FloatingTile } from '../data/hero-tiles';
+import type { Brand } from '../components/brand/brands';
 
 /* Cleaner hero (user, 2026-11-11):
  * - the icons that used to rest around the headline are gone;
@@ -32,13 +35,22 @@ import { fallingTiles, pile as fullPile, TILE, BEAM_Y, type FloatingTile } from 
  *   (72 → 50 icons), so fewer icons fall on load and the heap sits lower.
  * The Figma data file stays untouched; the filter lives here. */
 const floatingTiles: FloatingTile[] = [];
+/* No HBO Max / Prime Video (DESIGN_SPEC §10): their slots are dealt round the
+   §7 sample brands in a fixed order, so neighbours rarely repeat. */
+const ALLOWED: Brand[] = ['headspace', 'midjourney', 'duolingo', 'netflix', 'spotify'];
+let dealt = 0;
+const recast = (b: Brand): Brand => (b === 'hbo-max' || b === 'prime-video' ? ALLOWED[dealt++ % ALLOWED.length] : b);
 let keptPrev = true;
 let thin = 0;
-const pile = fullPile.filter((p) => {
-  if (p.badge) return keptPrev; // a ✕ badge rides with the icon just before it
-  keptPrev = p.cy >= 930 || (p.cy >= 900 && thin++ % 2 === 0);
-  return keptPrev;
-});
+const pile = fullPile
+  .filter((p) => {
+    if (p.badge) return keptPrev; // a ✕ badge rides with the icon just before it
+    keptPrev = p.cy >= 930 || (p.cy >= 900 && thin++ % 2 === 0);
+    return keptPrev;
+  })
+  .map((p) => (p.badge ? p : { ...p, brand: recast(p.brand) }));
+
+const fallingTiles = figmaFalling.map((t) => ({ ...t, brand: recast(t.brand) }));
 
 const half = TILE / 2;
 const at = (cx: number, cy: number, rot = 0) => `left:${cx - half}px;top:${cy - half}px;--rot:${rot}deg`;
@@ -162,7 +174,7 @@ const midSparks = fallingTiles.map((t, i) => sparkAt(t.cx, t.cy, midBase(t, i), 
 const beamOff = (Math.max(pileEnd, ...midDrops.map((_, i) => midBase(mids[i], i) + glideMotion(mids[i].cy).t)) + 0.25).toFixed(2);
 // Per-tile bob timing — deterministic so SSR output is stable.
 const bob = (i: number) => `--bob-dur:${(5.2 + ((i * 7) % 6) * 0.5).toFixed(1)}s;--bob-delay:-${((i * 1.37) % 5).toFixed(2)}s;--bob-amp:${4 + (i % 3)}px`;
-// Dark theme: same wisps stroked #2e334d (navy, 2026-11-14 rebrand; was #334542).
+// Dark theme: same wisps, dark-stroked variants (hidden in dark — see .wisps below).
 const wisps = [
   { src: wisp1, dark: wisp1d, style: 'left:-13.95px;width:1437.95px' },
   { src: wisp2, dark: wisp2d, style: 'left:0;width:1424px' },
@@ -170,6 +182,9 @@ const wisps = [
   { src: wisp4, dark: wisp4d, style: 'left:0;width:1430.98px' },
   { src: wisp5, dark: wisp5d, style: 'left:-13.95px;width:1437.95px' },
 ];
+/** Final hero (Dec 2026) shows only smoke + glows; the scan beam, falling tiles and pile
+ *  are kept in code but not rendered unless `legacy` is set. */
+const { legacy = false } = Astro.props as { legacy?: boolean };
 ---
 
 <div class="scene" aria-hidden="true" data-smoke-root style={`--beam-off:${beamOff}s`}>
@@ -183,6 +198,16 @@ const wisps = [
   <!-- animated smoke (WebGL, scripts/smoke.ts); replaces the two layers above once drawing -->
   <canvas class="mist smoke-gl" data-smoke data-tint="light" data-box="1504,1088" data-src={mist.src}></canvas>
 
+  <!-- Glows — exact Figma layers (Light 1338:33315 / Dark 1113:5768): "glow / slash lights"
+       (top spotlight, warm corner, cool flare left) + "phone-glow (landing warm + cool)".
+       Each = solid colour × radial alpha mask 1 → .45 @35% → .12 @70% → 0 (scaled by --m). -->
+  <span class="glow g-top"></span>
+  <span class="glow g-corner"></span>
+  <span class="glow g-flare"></span>
+  <span class="glow g-phone-r"></span>
+  <span class="glow g-phone-l"></span>
+
+  {legacy && (<>
   <!-- Scan beam (back) -->
   <div class="beam">
     <span class="wake"></span>
@@ -194,9 +219,9 @@ const wisps = [
     <img class="flare" style="left:940px;top:148px;width:160px;height:24px" src={flareHit} alt="" />
     <img class="flare" style="left:355px;top:148px;width:130px;height:24px" src={flareLeft} alt="" />
     <!-- Dark: white-cored flares (radial, 5px blur) -->
-    <span class="flare-d only-dark" style="left:502px;--c:rgba(255,255,255,.55);--m:rgb(var(--brand-rgb) / .33);width:420px"></span>
-    <span class="flare-d only-dark" style="left:945px;--c:rgba(255,255,255,.75);--m:rgb(var(--brand-rgb) / .45);width:150px"></span>
-    <span class="flare-d only-dark" style="left:360px;--c:rgba(255,255,255,.4);--m:rgb(var(--brand-rgb) / .24);width:120px"></span>
+    <span class="flare-d only-dark" style="left:502px;--c:color-mix(in srgb, var(--color-on-brand) 55%, transparent);--m:rgb(var(--brand-rgb) / .33);width:420px"></span>
+    <span class="flare-d only-dark" style="left:945px;--c:color-mix(in srgb, var(--color-on-brand) 75%, transparent);--m:rgb(var(--brand-rgb) / .45);width:150px"></span>
+    <span class="flare-d only-dark" style="left:360px;--c:color-mix(in srgb, var(--color-on-brand) 40%, transparent);--m:rgb(var(--brand-rgb) / .24);width:120px"></span>
     <span class="core"></span>
     <!-- intro: the whole line flares bright as it opens, then settles -->
     <span class="flash-line"></span>
@@ -209,10 +234,12 @@ const wisps = [
   <!-- intro: the line's two ends are glowing orbs racing out to the edges -->
   <span class="orb orb-l"></span>
   <span class="orb orb-r"></span>
+  </>)}
 
   <!-- Figma "Phone glow" rendered exactly (ellipse, 22%, 90px blur) — tools/preblur.mjs -->
   <img class="phone-glow" src={phoneGlow.src} alt="" />
 
+  {legacy && (<>
   <!-- Active subscriptions (burst) — alpha-masked to fade into the hero top -->
   <div class="active">
     {
@@ -284,6 +311,9 @@ const wisps = [
   </div>
   ))}
 
+  <!-- Figma "pile fade": 180px band over the bottom of the pile -->
+  <span class="pile-fade"></span>
+
   <!-- Ghost wisps (front of pile) -->
   {[0, -1424, 1424].map((dx) => (
     <div class:list={['wisps', dx !== 0 && 'bleed-copy']} style={`transform:translateX(${dx}px)`}>
@@ -291,6 +321,7 @@ const wisps = [
       {wisps.map((w) => <img class="only-dark" src={w.dark} alt="" style={w.style} />)}
     </div>
   ))}
+  </>)}
 
 </div>
 
@@ -299,7 +330,7 @@ const wisps = [
     position: absolute;
     inset: 0;
     width: 1424px;
-    height: 1008px;
+    height: 1295px;
     pointer-events: none;
   }
   .scene > * {
@@ -500,7 +531,7 @@ const wisps = [
       rgb(var(--brand-rgb) / 0) 0%,
       rgb(var(--brand-rgb) / 0.7) 8%,
       var(--color-brand-light) 30%,
-      #ffffff 50%,
+      var(--color-on-brand) 50%,
       var(--color-brand-light) 70%,
       rgb(var(--brand-rgb) / 0.7) 92%,
       rgb(var(--brand-rgb) / 0) 100%
@@ -529,6 +560,10 @@ const wisps = [
     }
   }
 
+  /* dark: no blue glow — the warm glows in Hero.astro take over */
+  :global([data-theme='dark']) .phone-glow {
+    display: none;
+  }
   .phone-glow {
     left: 342px; /* 502 − 160 padding */
     top: 425px; /* 585 − 160 */
@@ -604,7 +639,7 @@ const wisps = [
     top: 146px;
     height: 28px;
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, #fff 50%, rgba(255, 255, 255, 0) 60%),
+      linear-gradient(180deg, transparent 40%, var(--color-on-brand) 50%, transparent 60%),
       linear-gradient(180deg, rgb(var(--brand-rgb) / 0) 0%, rgb(var(--brand-rgb) / 0.55) 50%, rgb(var(--brand-rgb) / 0) 100%);
   }
   /* The phone (300px at design scale) spans x 562–862; the line bursts out of its sides. */
@@ -615,7 +650,7 @@ const wisps = [
     border-radius: 50%;
     background: radial-gradient(
       closest-side,
-      #fff 0%,
+      var(--color-on-brand) 0%,
       rgb(var(--brand-rgb) / 0.95) 22%,
       rgb(var(--brand-rgb) / 0.6) 50%,
       rgb(var(--brand-rgb) / 0) 100%
@@ -649,7 +684,7 @@ const wisps = [
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: radial-gradient(circle, #fff 0%, #fff 30%, rgb(var(--brand-rgb) / 0.95) 55%, rgb(var(--brand-rgb) / 0.7) 100%);
+    background: radial-gradient(circle, var(--color-on-brand) 0%, var(--color-on-brand) 30%, rgb(var(--brand-rgb) / 0.95) 55%, rgb(var(--brand-rgb) / 0.7) 100%);
     box-shadow:
       0 0 16px 6px rgb(var(--brand-rgb) / 0.85),
       0 0 44px 16px rgb(var(--brand-rgb) / 0.45);
@@ -667,7 +702,7 @@ const wisps = [
     height: 48px;
     background: radial-gradient(
       closest-side,
-      #fff 0%,
+      var(--color-on-brand) 0%,
       rgb(var(--brand-rgb) / 0.85) 25%,
       rgb(var(--brand-rgb) / 0.4) 55%,
       rgb(var(--brand-rgb) / 0) 100%
@@ -949,12 +984,12 @@ const wisps = [
   }
 
 
-  /* ---- Dark theme hero (user, 2026-11-14) ----
-     Top: like the light hero — the light mist texture in indigo, kept to the top
-     (faded out by 62%) over the indigo sky set in Hero.astro.
+  /* ---- Dark theme hero (Nov 2026 redesign) ----
+     Top: the mist texture as neutral grey smoke (no blue glow in dark, DESIGN_SPEC §1/§6),
+     kept to the top (faded out by 62%).
      Bottom: no grey haze — the pile smoke and the front wisps are off in dark. */
   :global([data-theme='dark']) .scene .mist.smoke-gl {
-    filter: var(--tex-indigo) brightness(1.05) blur(1px);
+    filter: grayscale(1) brightness(1.05) blur(1px);
     mix-blend-mode: screen;
     opacity: 0.38; /* 60/30/10: was .5 */
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 62%);
@@ -969,11 +1004,129 @@ const wisps = [
   }
   :global([data-theme='dark']) .scene:not(.smoke-gl-on) img.mist.only-light {
     display: block !important;
-    filter: var(--tex-indigo) brightness(1.05);
+    filter: grayscale(1) brightness(1.05);
     mix-blend-mode: screen;
     opacity: 0.38; /* 60/30/10: was .5 */
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 62%);
     mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 62%);
+  }
+  /* ---- Nov 2026 redesign (Figma 1338:33315 / 1113:5768) ----
+     Light: Figma has the mist, pile smoke and blue phone glow switched off — the
+     card glows in Hero.astro carry the light. Dark: the cancelled pile and the
+     falling greys sit in shadow (dark grey tiles on the black page). */
+  :global(:root:not([data-theme='dark'])) .scene .mist,
+  :global(:root:not([data-theme='dark'])) .scene .pile-smoke,
+  :global(:root:not([data-theme='dark'])) .phone-glow {
+    display: none !important;
+  }
+  :global([data-theme='dark']) .pile :global(.tile),
+  :global([data-theme='dark']) .falling :global(.tile),
+  :global([data-theme='dark']) .pile :global(.badge) {
+    filter: brightness(0.42) contrast(1.05);
+  }
+  /* compact: the stage is a bottom-anchored band, so the top mist would start
+     mid-card with a hard edge — drop it there */
+  @media (max-width: 1023px) {
+    .scene .mist {
+      display: none !important;
+    }
+  }
+  /* ---- Glows (Figma "glow / slash lights" + "phone-glow (landing warm + cool)") ----
+     Centres / radii are Figma's radial mask gradientTransforms solved into the 1424×1008
+     card space; colours are the §5 tokens (--glow-cool-rgb is #2F7BFF light / #DEE8FF dark). */
+  /* defaults on .glow alone (same specificity as .g-*, which come later and win) */
+  .glow {
+    --c: var(--glow-cool-rgb);
+    --m: 1;
+    left: calc(-1 * var(--b));
+    top: 0;
+    width: calc(1424px + 2 * var(--b));
+    /* Final hero is 1295 tall (phone + 88): the boxes must reach the bottom, or the
+       phone glows (centre y865, radius 300) are cut off in a straight line at 1008 */
+    height: 1295px;
+    pointer-events: none;
+    background: radial-gradient(
+      var(--rx) var(--ry) at calc(var(--cx) + var(--b)) var(--cy),
+      rgb(var(--c) / calc(var(--a) * var(--m))) 0%,
+      rgb(var(--c) / calc(var(--a) * var(--m) * 0.45)) 35%,
+      rgb(var(--c) / calc(var(--a) * var(--m) * 0.12)) 70%,
+      rgb(var(--c) / 0) 100%
+    );
+  }
+  /* top spotlight — fill 14%, mask peak .9 */
+  .g-top {
+    --a: 0.14;
+    --m: 0.9;
+    --cx: 712px;
+    --cy: -59.8px;
+    --rx: 620.2px;
+    --ry: 360px;
+  }
+  /* warm corner — light: cool 16% · dark: warm 16% */
+  .g-corner {
+    --a: 0.16;
+    --cx: 1300.1px;
+    --cy: 39.8px;
+    --rx: 379.9px;
+    --ry: 280px;
+  }
+  :global([data-theme='dark']) .g-corner {
+    --c: var(--glow-warm-rgb);
+  }
+  /* cool flare left — fill 6%, mask peak .7 */
+  .g-flare {
+    --a: 0.06;
+    --m: 0.7;
+    --cx: 120px;
+    --cy: 140px;
+    --rx: 300px;
+    --ry: 200px;
+  }
+  /* phone glows — 660×600 ellipse masks, fill 45%: right warm (both themes);
+     left cool in light, warm in dark */
+  .g-phone-r,
+  .g-phone-l {
+    --a: 0.45;
+    --cy: 865.5px;
+    --rx: 330px;
+    --ry: 300px;
+  }
+  .g-phone-r {
+    --c: var(--glow-warm-rgb);
+    --cx: 792px;
+  }
+  .g-phone-l {
+    --cx: 632px;
+  }
+  :global([data-theme='dark']) .g-phone-l {
+    --c: var(--glow-warm-rgb);
+  }
+  /* ---- Figma parity (Light 1338:33315 / Dark 1113:5768) ---- */
+  .pile-fade {
+    left: calc(-1 * var(--b));
+    top: 828px;
+    width: calc(1424px + 2 * var(--b));
+    height: 180px;
+    background: linear-gradient(180deg, rgb(243 243 244 / 0) 0%, rgb(243 243 244 / 0.85) 100%);
+    pointer-events: none;
+  }
+  :global([data-theme='dark']) .pile-fade {
+    background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--app-bg) 85%, transparent) 100%);
+  }
+  /* the wisps are not visible in the Figma light frame either */
+  .wisps {
+    display: none;
+  }
+  /* dark mist: Figma "mist smoke-gl" — 16%, Screen, desaturated, faded out by 62% */
+  :global([data-theme='dark']) .scene .mist.smoke-gl,
+  :global([data-theme='dark']) .scene:not(.smoke-gl-on) img.mist.only-light {
+    filter: grayscale(1);
+    opacity: 0.16;
+  }
+  /* dark: Figma "tile drop (zombie hint)" — the first two falling greys carry a coral halo
+     (drop shadow 0 0 16 −2, #FF6B5A 45%); drawn after the darkening so it stays bright */
+  :global([data-theme='dark']) .falling .half.below :global(.tile:nth-child(-n + 2)) {
+    filter: brightness(0.42) contrast(1.05) drop-shadow(0 0 14px color-mix(in srgb, var(--app-zombie) 45%, transparent));
   }
 </style>
 

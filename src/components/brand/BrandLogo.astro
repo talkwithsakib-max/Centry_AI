@@ -36,6 +36,9 @@ const duo = brand === 'duolingo' ? await getImage({ src: duolingoPng, width: 400
     )
   }
   {brand === 'headspace' && <img class="headspace" src={brandLogos.headspace} alt="" />}
+  {brand === 'youtube' && <img class="youtube" src={brandLogos.youtube} alt="" />}
+  {brand === 'disney-plus' && <img class="disney" src={brandLogos.disneyPlus} alt="" />}
+  {brand === 'icloud' && <img class="icloud" src={brandLogos.icloud} alt="" />}
   {
     brand === 'midjourney' && (
       <span class="mj">
@@ -122,11 +125,32 @@ const duo = brand === 'duolingo' ? await getImage({ src: duolingoPng, width: 400
     left: -16.7%;
     top: -15.82%;
   }
+  /* Figma: 38 × 29.56 on a 76 tile, centred → 50 × 38.89 in 100-units */
+  .youtube {
+    left: calc(7 * var(--u));
+    top: calc(12.6 * var(--u));
+    width: calc(50 * var(--u));
+    height: calc(38.89 * var(--u));
+  }
   .headspace {
     left: calc(5 * var(--u));
     top: calc(5 * var(--u));
     width: calc(54 * var(--u));
     height: calc(54 * var(--u));
+  }
+  /* Figma "Disney+ mark" 20.8 × 11.76 at (2.4, 7.32) in the 25.6 logo box → ×2.5 */
+  .disney {
+    left: calc(6 * var(--u));
+    top: calc(18.3 * var(--u));
+    width: calc(52.5 * var(--u));
+    height: calc(30 * var(--u));
+  }
+  /* Figma "Cloud mark" 19.2 at (3.2, 2.4) in the 25.6 logo box → ×2.5 */
+  .icloud {
+    left: calc(8 * var(--u));
+    top: calc(6 * var(--u));
+    width: calc(48 * var(--u));
+    height: calc(48 * var(--u));
   }
   .mj {
     position: absolute;

@@ -1,7 +1,7 @@
 ---
 /**
  * Screen 2 "Every subscription" — redesign (light + dark, follows site theme) (2026-11-14).
- * Follows the site system: Geist, neutral blacks (#07090f / #0e1424),
+ * Follows the site system: Geist, neutral blacks (#060606 / #121317),
  * mint brand + glossy mint badge, top-edge highlights. Hero = radar orb, from the
  * CentryMark's radar sweep (mint→blue): subscriptions are blips, zombies glow red.
  * Layout refs (Mobbin): Orbit (orb hero + count / yearly total),
@@ -16,7 +16,7 @@ import type { Brand } from '../brand/brands';
 import { scoreTone } from '../../data/score';
 import badge from '../../assets/icons/badges/sparkle-24.svg?url';
 import { getImage } from 'astro:assets';
-import markPng from '../../assets/images/centry-mark-indigo.png';
+import markPng from '../../assets/images/centry-mark-azure.png';
 const mark = await getImage({ src: markPng, width: 88, format: 'webp' });
 
 type Row = { b: Brand; name: string; meta: string; price: string; score: number; bg?: string };
@@ -28,7 +28,7 @@ const zombies: Row[] = [
 const active: Row[] = [
   { b: 'netflix', name: 'Netflix', meta: 'Renews Nov 5', price: '$15.49', score: 12 },
   { b: 'prime-video', name: 'Prime Video', meta: 'Renews Nov 8', price: '$8.99', score: 8 },
-  { b: 'hbo-max', name: 'HBO Max', meta: 'Renews Nov 27', price: '$15.99', score: 35, bg: '#5a17d6' },
+  { b: 'hbo-max', name: 'HBO Max', meta: 'Renews Nov 27', price: '$15.99', score: 35, bg: '#1f63e0' },
 ];
 /* Dot globe: Fibonacci sphere, orthographic, tilted toward the viewer.
    Lit from the top-left; colour runs mint (top) → sky blue (bottom) like the CentryMark.
@@ -50,7 +50,7 @@ function globeDots(spin: number) {
     const front = z > 0;
     const lit = Math.max(0, (x * L[0] + y * L[1] + z * L[2]) / ll);
     const t = (y + 1) / 2;
-    const r = Math.round(103 + (139 - 103) * t), g = Math.round(93 + (131 - 93) * t), b = Math.round(249 + (255 - 249) * t);
+    const r = Math.round(47 + (90 - 47) * t), g = Math.round(123 + (174 - 123) * t), b = 255; // brand #2F7BFF → brand light #5AAEFF
     out.push({
       x: +(G.c + x * G.r).toFixed(2),
       y: +(G.c + y * G.r).toFixed(2),
@@ -110,8 +110,8 @@ const blips: { b?: Brand; x: number; y: number; z?: boolean; bg?: string }[] = [
         <svg class="globe" viewBox="0 0 150 150" data-globe aria-hidden="true">
           <defs>
             <radialGradient id="globe-shade" cx="0.42" cy="0.36" r="0.62">
-              <stop offset="0" stop-color="#675df9" stop-opacity="0.14" />
-              <stop offset="1" stop-color="#675df9" stop-opacity="0" />
+              <stop offset="0" stop-color="#2f7bff" stop-opacity="0.14" />
+              <stop offset="1" stop-color="#2f7bff" stop-opacity="0" />
             </radialGradient>
           </defs>
           <circle cx="75" cy="75" r="64" fill="url(#globe-shade)" />
@@ -394,7 +394,7 @@ const blips: { b?: Brand; x: number; y: number; z?: boolean; bg?: string }[] = [
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff 0%, #b9b4ff 35%, rgb(var(--brand-rgb)) 100%);
+    background: radial-gradient(circle at 35% 30%, #fff 0%, #7dd8ff 35%, rgb(var(--brand-rgb)) 100%);
     box-shadow: 0 0 0 1.5px var(--bg), 0 0 8px rgb(var(--brand-rgb) / 0.8);
   }
   .blip.z {

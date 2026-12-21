@@ -1,0 +1,25 @@
+---
+/* Dev-only QA board for the Centry app screens (Figma 2026-11-17). Not linked anywhere. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IPhone from '../components/devices/IPhone.astro';
+import HomeScreen from '../components/screens/centry/HomeScreen.astro';
+import InsightsScreen from '../components/screens/centry/InsightsScreen.astro';
+import SubscriptionsScreen from '../components/screens/centry/SubscriptionsScreen.astro';
+import CalendarScreen from '../components/screens/centry/CalendarScreen.astro';
+import AskScreen from '../components/screens/centry/AskScreen.astro';
+import ScanScreen from '../components/screens/centry/ScanScreen.astro';
+import DetailScreen from '../components/screens/centry/DetailScreen.astro';
+---
+
+<BaseLayout title="QA — Centry app screens">
+  <main style="display:flex;flex-wrap:wrap;gap:60px;justify-content:center;align-items:flex-start;padding:40px">
+    <div id="qa-home"><IPhone width={300}><HomeScreen /></IPhone></div>
+    <div id="qa-insights"><IPhone width={300}><InsightsScreen /></IPhone></div>
+    <div id="qa-subs"><IPhone width={300}><SubscriptionsScreen /></IPhone></div>
+    <div id="qa-calendar"><IPhone width={300}><CalendarScreen /></IPhone></div>
+    <div id="qa-ask"><IPhone width={300}><AskScreen /></IPhone></div>
+    <div id="qa-scan"><IPhone width={300}><ScanScreen /></IPhone></div>
+    <div id="qa-detail"><IPhone width={300}><DetailScreen /></IPhone></div>
+    <div id="qa-canceled"><IPhone width={300}><SubscriptionsScreen canceled /></IPhone></div>
+  </main>
+</BaseLayout>

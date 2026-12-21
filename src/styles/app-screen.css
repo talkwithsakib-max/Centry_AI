@@ -14,26 +14,26 @@
   -webkit-font-smoothing: antialiased;
   /* Light (default) — follows the site theme; dark overrides at the bottom */
   --bg: #f1f3f8;
-  --ink: #0b1020;
+  --ink: #0a0a0c;
   --ink-2: var(--color-ink-2);
   --ink-3: var(--color-ink-3);
   --glass: #ffffff;
-  --glass-line: rgba(11, 16, 32, 0.1);
-  --card-shadow: 0 1px 2px rgba(28, 36, 70, 0.05), 0 6px 16px -6px rgba(28, 36, 70, 0.1), inset 0 1px 0 #fff;
-  --sep: rgba(11, 16, 32, 0.12);
+  --glass-line: rgba(10, 10, 12, 0.1);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 16px -6px rgba(0, 0, 0, 0.1), inset 0 1px 0 #fff;
+  --sep: rgba(10, 10, 12, 0.12);
   --status: #000;
   --btn-bg: linear-gradient(180deg, #ffffff 0%, #eef0f2 100%);
-  --btn-shadow: 0 1px 2px rgba(28, 36, 70, 0.1), 0 3px 8px -2px rgba(28, 36, 70, 0.12), inset 0 1px 0 #fff;
-  --meter: rgba(11, 16, 32, 0.08);
+  --btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 3px 8px -2px rgba(0, 0, 0, 0.12), inset 0 1px 0 #fff;
+  --meter: rgba(10, 10, 12, 0.08);
   --tab-bg: rgba(255, 255, 255, 0.82);
-  --tab-shadow: inset 0 0.5px 0 #fff, inset 0 0 0 0.5px rgba(11, 16, 32, 0.08), 0 12px 28px -8px rgba(28, 36, 70, 0.22);
+  --tab-shadow: inset 0 0.5px 0 #fff, inset 0 0 0 0.5px rgba(10, 10, 12, 0.08), 0 12px 28px -8px rgba(0, 0, 0, 0.22);
   --tab-ink: var(--color-ink-3);
   --tab-on: linear-gradient(90deg, rgb(var(--brand-rgb) / 0.26) 0%, rgb(var(--brand-light-rgb) / 0.2) 100%);
   --home: #111;
   --lg-fill: #ffffff;
-  --lg-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 0.5px rgba(11, 16, 32, 0.07), 0 10px 26px -10px rgba(28, 36, 70, 0.28), 0 2px 6px rgba(28, 36, 70, 0.06);
-  --lg-lens: rgba(82, 70, 232, 0.09);
-  --lg-lens-shadow: inset 0 0 0 0.5px rgba(82, 70, 232, 0.14);
+  --lg-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 0.5px rgba(10, 10, 12, 0.07), 0 10px 26px -10px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --lg-lens: rgba(47, 123, 255, 0.09);
+  --lg-lens-shadow: inset 0 0 0 0.5px rgba(47, 123, 255, 0.14);
   --ask-bloom: 0.35;
   --orb-bg:
     radial-gradient(circle at 50% 120%, rgb(var(--brand-light-rgb) / 0.3), transparent 55%),
@@ -41,7 +41,7 @@
   --orb-shadow:
     inset 0 -16px 30px rgb(var(--brand-light-rgb) / 0.18),
     inset 0 12px 30px rgb(var(--brand-rgb) / 0.14),
-    0 22px 44px -14px rgba(28, 36, 70, 0.28),
+    0 22px 44px -14px rgba(0, 0, 0, 0.28),
     0 0 40px rgb(var(--brand-rgb) / 0.22);
   --globe-filter: saturate(1.5) brightness(0.68);
   --pulse-line: rgb(var(--brand-rgb) / 0.55);
@@ -221,11 +221,11 @@
   border-radius: 50%;
   background:
     radial-gradient(60% 42% at 50% 10%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(90% 70% at 50% 100%, #a9a3ff 0%, rgba(169, 163, 255, 0) 60%),
-    linear-gradient(160deg, #7b72ff 0%, #5a50ec 50%, #3b31c2 100%);
+    radial-gradient(90% 70% at 50% 100%, #7dd8ff 0%, rgba(125, 216, 255, 0) 60%),
+    linear-gradient(160deg, #2f7bff 0%, #2f7bff 50%, #1f63e0 100%);
   box-shadow:
     inset 0 0 0 0.5px rgba(255, 255, 255, 0.35),
-    inset 0 -4px 8px rgba(24, 16, 110, 0.5),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.5),
     0 2px 5px -1px rgb(var(--brand-rgb) / 0.55);
   animation: ask-breathe 3.2s ease-in-out infinite;
 }
@@ -233,7 +233,7 @@
   position: relative;
   width: 19px;
   height: 19px;
-  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7)) drop-shadow(0 1px 1px rgba(24, 16, 110, 0.5));
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
   animation: ask-twinkle 3.2s ease-in-out infinite;
 }
 .mg .tabbar .ask svg path {
@@ -267,15 +267,15 @@
   /* The IPhone wrapper is .theme-light (old screens stay light), which pins light
      token values inside the phone. The redesigned screens follow the site theme, so
      the dark tokens are re-declared here. */
-  --color-ink: #eceef4;
-  --color-ink-2: #9aa3be;
-  --color-ink-3: #7a84a6;
-  --color-brand: #675df9;
-  --color-brand-text: #8b83ff;
-  --color-brand-light: #8b83ff;
-  --color-brand-deep: #4a3fd6;
-  --color-brand-soft: rgba(103, 93, 249, 0.16);
-  --color-brand-tint: #171a3d;
+  --color-ink: #f2f2f2;
+  --color-ink-2: #acafb9;
+  --color-ink-3: #6e717b;
+  --color-brand: #2f7bff;
+  --color-brand-text: #5aaeff;
+  --color-brand-light: #5aaeff;
+  --color-brand-deep: #1f63e0;
+  --color-brand-soft: rgba(47, 123, 255, 0.16);
+  --color-brand-tint: #0c1a33;
   --brand-rgb: 103 93 249;
   --brand-light-rgb: 139 131 255;
   --color-success: #34d399;
@@ -291,8 +291,8 @@
   --color-warning-text: #f5b54a;
   --glass-fill: rgba(255, 255, 255, 0.06);
   --glass-border: rgba(255, 255, 255, 0.1);
-  --bg: #07090f;
-  --ink: #eceef4;
+  --bg: #060606;
+  --ink: #f2f2f2;
   --ink-2: var(--color-ink-2);
   --ink-3: var(--color-ink-3);
   /* glass card tokens: 6% white fill, 10% white 1px border */
@@ -303,22 +303,22 @@
   --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), inset 0 0 0 0.5px rgb(255 255 255 / 0.08), 0 18px 32px -18px rgb(0 0 0 / 0.95);
   --sep: rgba(255, 255, 255, 0.06);
   --status: #fff;
-  --btn-bg: linear-gradient(180deg, #232c47 0%, #131a2e 100%);
+  --btn-bg: linear-gradient(180deg, #232429 0%, #16171b 100%);
   --btn-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.4);
   --meter: rgba(255, 255, 255, 0.08);
-  --tab-bg: rgba(19, 26, 46, 0.8);
+  --tab-bg: rgba(22, 23, 27, 0.8);
   --tab-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 0.5px rgba(255, 255, 255, 0.06), 0 12px 28px -6px rgba(0, 0, 0, 0.6);
   --tab-ink: var(--color-ink-3);
   --tab-on: linear-gradient(90deg, rgb(var(--brand-rgb) / 0.2) 0%, rgb(var(--brand-light-rgb) / 0.14) 100%);
   --home: rgba(255, 255, 255, 0.85);
-  --lg-fill: linear-gradient(180deg, #1a2036 0%, #121729 100%);
+  --lg-fill: linear-gradient(180deg, #1f2024 0%, #16171b 100%);
   --lg-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1), inset 0 -8px 16px -10px rgba(0, 0, 0, 0.5), 0 14px 30px -10px rgba(0, 0, 0, 0.75);
   --lg-lens: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%);
   --lg-lens-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
   --ask-bloom: 0.55;
   --orb-bg:
     radial-gradient(circle at 50% 120%, rgb(var(--brand-light-rgb) / 0.28), transparent 55%),
-    radial-gradient(circle at 50% 45%, #141737 0%, #0a0d17 55%, #0a0d17 100%);
+    radial-gradient(circle at 50% 45%, #18191d 0%, #0a0a0c 55%, #0a0a0c 100%);
   --orb-shadow:
     inset 0 -16px 30px rgb(var(--brand-light-rgb) / 0.12),
     inset 0 12px 30px rgb(var(--brand-rgb) / 0.12),
@@ -339,6 +339,6 @@
 /* dark: a soft indigo light at the top of every screen (2026-11-16) */
 [data-theme='dark'] .mg {
   background:
-    radial-gradient(130% 42% at 50% -6%, rgb(103 93 249 / 0.2) 0%, rgb(103 93 249 / 0.06) 45%, rgb(103 93 249 / 0) 70%),
+    radial-gradient(130% 42% at 50% -6%, rgb(47 123 255 / 0.2) 0%, rgb(47 123 255 / 0.06) 45%, rgb(47 123 255 / 0) 70%),
     var(--bg);
 }

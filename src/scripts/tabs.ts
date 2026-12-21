@@ -6,17 +6,22 @@
  * Smooth switch (user, 2026-11-10): the old phone screen cross-fades out on top
  * while the new screen's content rises in from top to bottom (each item / list
  * row in turn); the detail text staggers in beside it. Reduced motion → instant.
+ *
+ * Scroll-driven (user, 2026-11-17): a [data-scroll-tabs] box inside a pinned section
+ * (App preview, desktop) follows the page scroll — the section's .track is split into
+ * one step per tab. Clicks / keys scroll to that tab's step, so both stay in sync.
  */
+const PIN_MQ = '(min-width: 1200px) and (min-height: 760px)';
 const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Items of a phone screen in reading order: top-level pieces, with list cards split into rows. */
 function screenItems(panel: HTMLElement) {
-  const scr = panel.querySelector<HTMLElement>('.scr');
+  const scr = panel.querySelector<HTMLElement>('.scr, .ca');
   if (!scr) return [];
   const items: HTMLElement[] = [];
   for (const el of Array.from(scr.children) as HTMLElement[]) {
-    const rows = el.classList.contains('row-card') ? (Array.from(el.children) as HTMLElement[]) : [];
+    const rows = el.classList.contains('row-card') || el.hasAttribute('data-rows') ? (Array.from(el.children) as HTMLElement[]) : [];
     if (rows.length > 1) {
       items.push(el, ...rows);
     } else {
@@ -33,7 +38,7 @@ function animateScreenIn(panel: HTMLElement) {
   for (const { el, y, row } of items) {
     el.getAnimations().forEach((a) => a.cancel());
     // a list card itself only fades (its rows rise inside it)
-    const isCard = el.classList.contains('row-card') && el.children.length > 1;
+    const isCard = (el.classList.contains('row-card') || el.hasAttribute('data-rows')) && el.children.length > 1;
     const delay = 120 + Math.max(0, Math.min(1, y / h)) * 360;
     el.animate(
       isCard
@@ -68,6 +73,32 @@ export function initTabs(root: ParentNode = document) {
     const panels = Array.from(box.querySelectorAll<HTMLElement>('[data-panel]'));
     let current = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
 
+    // ---- scroll-driven tabs (pinned section) ----
+    const section = box.hasAttribute('data-scroll-tabs') ? box.closest<HTMLElement>('section') : null;
+    const track = section?.querySelector<HTMLElement>('.track') ?? null;
+    const mq = window.matchMedia(PIN_MQ);
+    const pinned = () => !!track && mq.matches;
+    let target = -1; // tab a click is scrolling to: ignore the steps passed on the way
+    let settle = 0;
+    /** page scroll position whose step is tab i (middle of the step) */
+    const stepY = (i: number) => {
+      const r = section!.getBoundingClientRect();
+      const top = r.top + window.scrollY + parseFloat(getComputedStyle(section!).paddingTop);
+      return top + ((i + 0.5) * track!.offsetHeight) / tabs.length;
+    };
+    const fromScroll = () => {
+      const r = section!.getBoundingClientRect();
+      const start = r.top + parseFloat(getComputedStyle(section!).paddingTop);
+      const p = Math.min(0.9999, Math.max(0, -start / track!.offsetHeight));
+      return Math.floor(p * tabs.length);
+    };
+    const goTo = (i: number, focus = false) => {
+      if (!pinned()) return select(i, focus);
+      target = i;
+      select(i, focus);
+      window.scrollTo({ top: stepY(i), behavior: reduced() ? 'auto' : 'smooth' });
+    };
+
     const select = (i: number, focus = false) => {
       tabs.forEach((t, k) => {
         const on = k === i;
@@ -75,7 +106,8 @@ export function initTabs(root: ParentNode = document) {
         t.tabIndex = on ? 0 : -1;
         if (on && focus) t.focus();
       });
-      tabs[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+      // horizontal tab strip (tablet/mobile) only: never nudge the page while pinned
+      if (!pinned()) tabs[i]?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
       if (i === current) return;
       const prev = current;
       current = i;
@@ -106,8 +138,30 @@ export function initTabs(root: ParentNode = document) {
       });
     };
 
+    if (track) {
+      let raf = 0;
+      const onScroll = () => {
+        if (raf || !pinned()) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const i = fromScroll();
+          if (target >= 0) {
+            // a click is scrolling us there: wait until it arrives (or the scroll stops)
+            clearTimeout(settle);
+            settle = window.setTimeout(() => (target = -1), 160);
+            if (i !== target) return;
+            target = -1;
+          }
+          if (i !== current) select(i);
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      onScroll();
+    }
+
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(i));
+      t.addEventListener('click', () => goTo(i));
       t.addEventListener('keydown', (e) => {
         const last = tabs.length - 1;
         const map: Record<string, number> = {
@@ -120,7 +174,7 @@ export function initTabs(root: ParentNode = document) {
         };
         if (e.key in map) {
           e.preventDefault();
-          select(map[e.key], true);
+          goTo(map[e.key], true);
         }
       });
     });
